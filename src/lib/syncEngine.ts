@@ -1,0 +1,142 @@
+import type { PersistedGuideState, SyncConflict } from '../types/guide';
+import {
+  MAX_NOTES_LENGTH,
+  sanitizeChecked,
+  sanitizeNotes,
+  sanitizeState,
+} from './storage';
+
+function safeSlice(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  if (maxLen <= 0) return '';
+  const lastCode = text.charCodeAt(maxLen - 1);
+  if (lastCode >= 0xd800 && lastCode <= 0xdbff) {
+    return text.slice(0, maxLen - 1);
+  }
+  return text.slice(0, maxLen);
+}
+
+export function hashState(state: PersistedGuideState): string {
+  const clean = sanitizeState(state);
+  const checkedKeys = Object.keys(clean.checked).sort();
+  return JSON.stringify({
+    v: clean.schemaVersion,
+    g: clean.guideSlug,
+    c: checkedKeys,
+    p: {
+      theme: clean.preferences.theme,
+      spoilerSafe: clean.preferences.spoilerSafe,
+      platform: clean.preferences.platform,
+    },
+    n: clean.notes,
+  });
+}
+
+export function statesDiffer(
+  a: PersistedGuideState,
+  b: PersistedGuideState,
+): boolean {
+  return hashState(a) !== hashState(b);
+}
+
+export function isSameProgress(
+  a: PersistedGuideState,
+  b: PersistedGuideState,
+): boolean {
+  const cleanA = sanitizeState(a);
+  const cleanB = sanitizeState(b);
+  if (cleanA.notes !== cleanB.notes) return false;
+
+  const aKeys = Object.keys(cleanA.checked).sort();
+  const bKeys = Object.keys(cleanB.checked).sort();
+  if (aKeys.length !== bKeys.length) return false;
+
+  for (let i = 0; i < aKeys.length; i += 1) {
+    if (aKeys[i] !== bKeys[i]) return false;
+  }
+  return true;
+}
+
+export function hasMeaningfulProgress(state: PersistedGuideState): boolean {
+  const clean = sanitizeState(state);
+  return Object.keys(clean.checked).length > 0 || clean.notes.trim().length > 0;
+}
+
+export function buildSyncConflict(
+  localState: PersistedGuideState,
+  cloudState: PersistedGuideState,
+): SyncConflict {
+  const local = sanitizeState(localState);
+  const cloud = sanitizeState(cloudState);
+
+  const onlyLocalIds = Object.keys(local.checked)
+    .filter((id) => !Object.prototype.hasOwnProperty.call(cloud.checked, id))
+    .sort();
+
+  const onlyCloudIds = Object.keys(cloud.checked)
+    .filter((id) => !Object.prototype.hasOwnProperty.call(local.checked, id))
+    .sort();
+
+  return {
+    localState: local,
+    cloudState: cloud,
+    onlyLocalIds,
+    onlyCloudIds,
+  };
+}
+
+function mergeNoteStrings(localNote: string, cloudNote: string): string {
+  const localTrim = localNote.trim();
+  const cloudTrim = cloudNote.trim();
+
+  if (!localTrim) return cloudNote;
+  if (!cloudTrim) return localNote;
+  if (localTrim === cloudTrim) return localNote;
+  if (localTrim.includes(cloudTrim)) return localNote;
+  if (cloudTrim.includes(localTrim)) return cloudNote;
+
+  const separator = '\n---\n';
+  const budget = MAX_NOTES_LENGTH - separator.length;
+  const maxHalf = Math.floor(budget / 2);
+
+  let combined: string;
+  if (localTrim.length + cloudTrim.length <= budget) {
+    combined = `${localTrim}${separator}${cloudTrim}`;
+  } else if (localTrim.length <= maxHalf) {
+    combined = `${localTrim}${separator}${safeSlice(cloudTrim, budget - localTrim.length)}`;
+  } else if (cloudTrim.length <= maxHalf) {
+    combined = `${safeSlice(localTrim, budget - cloudTrim.length)}${separator}${cloudTrim}`;
+  } else {
+    combined = `${safeSlice(localTrim, maxHalf)}${separator}${safeSlice(cloudTrim, budget - maxHalf)}`;
+  }
+
+  return sanitizeNotes(combined);
+}
+
+export function mergeStates(
+  localState: PersistedGuideState,
+  cloudState: PersistedGuideState,
+): PersistedGuideState {
+  const local = sanitizeState(localState);
+  const cloud = sanitizeState(cloudState);
+
+  const mergedCheckedRaw: Record<string, boolean> = {};
+  for (const key of Object.keys(local.checked)) {
+    mergedCheckedRaw[key] = true;
+  }
+  for (const key of Object.keys(cloud.checked)) {
+    mergedCheckedRaw[key] = true;
+  }
+
+  const mergedNotes = mergeNoteStrings(local.notes, cloud.notes);
+  const updatedAt = Date.now();
+
+  return sanitizeState({
+    schemaVersion: 2,
+    guideSlug: 'ff2',
+    checked: sanitizeChecked(mergedCheckedRaw),
+    preferences: { ...local.preferences },
+    notes: mergedNotes,
+    updatedAt,
+  });
+}

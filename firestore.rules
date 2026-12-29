@@ -47,7 +47,7 @@ service cloud.firestore {
         && data.schemaVersion == 2
         && validChecked(data.checked)
         && data.updatedAt == request.time
-        && (!('clientUpdatedAt' in data) || (data.clientUpdatedAt is int && data.clientUpdatedAt >= 0))
+        && (!('clientUpdatedAt' in data) || (data.clientUpdatedAt is int && data.clientUpdatedAt >= 0 && data.clientUpdatedAt <= 8640000000000000))
         && (!('notes' in data) || (data.notes is string && data.notes.size() <= 8000))
         && (!('preferences' in data) || validPreferences(data.preferences));
     }
