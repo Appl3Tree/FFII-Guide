@@ -10,7 +10,10 @@ import {
   hashState,
   isSameProgress,
   mergeStates,
+  runSessionScopedWrite,
+  shouldPushLocalPreferences,
   statesDiffer,
+  type WriteSessionOwner,
 } from '../src/lib/syncEngine';
 
 describe('FF II syncEngine hashing, conflict diffing, and deterministic merge', () => {
@@ -193,5 +196,77 @@ describe('FF II syncEngine hashing, conflict diffing, and deterministic merge', 
     expect(merged.notes).toContain('L');
     expect(merged.notes).toContain('C');
     expect(merged.notes).toContain('\n---\n');
+  });
+
+  it('scopes the single-flight write lock to (uid, gen) so session switches never drop or stall new-user writes', async () => {
+    const lock = {
+      inFlight: { current: false },
+      pending: { current: false },
+      activePromise: { current: null as Promise<void> | null },
+      activeOwner: { current: null as WriteSessionOwner | null },
+    };
+
+    let currentSession: WriteSessionOwner = { uid: 'uidA', gen: 1 };
+    const drainedSessions: string[] = [];
+
+    let markUserAStarted!: () => void;
+    const userAStarted = new Promise<void>((resolve) => {
+      markUserAStarted = resolve;
+    });
+    let releaseUserA!: () => void;
+    const userAGate = new Promise<void>((resolve) => {
+      releaseUserA = resolve;
+    });
+
+    const writeA = runSessionScopedWrite(
+      lock,
+      { uid: 'uidA', gen: 1 },
+      () => currentSession.uid === 'uidA' && currentSession.gen === 1,
+      async () => {
+        drainedSessions.push('uidA:1:start');
+        markUserAStarted();
+        await userAGate;
+        drainedSessions.push('uidA:1:end');
+      },
+    );
+
+    await userAStarted;
+
+    currentSession = { uid: 'uidB', gen: 2 };
+    lock.pending.current = false;
+
+    const writeB1 = runSessionScopedWrite(
+      lock,
+      { uid: 'uidB', gen: 2 },
+      () => currentSession.uid === 'uidB' && currentSession.gen === 2,
+      async () => {
+        drainedSessions.push('uidB:2');
+      },
+    );
+
+    const writeB2 = runSessionScopedWrite(
+      lock,
+      { uid: 'uidB', gen: 2 },
+      () => currentSession.uid === 'uidB' && currentSession.gen === 2,
+      async () => {
+        drainedSessions.push('uidB:2:duplicate');
+      },
+    );
+
+    releaseUserA();
+    await Promise.all([writeA, writeB1, writeB2]);
+
+    expect(drainedSessions).toEqual(['uidA:1:start', 'uidA:1:end', 'uidB:2']);
+    expect(lock.inFlight.current).toBe(false);
+    expect(lock.activePromise.current).toBeNull();
+    expect(lock.activeOwner.current).toBeNull();
+  });
+
+  it('guards against stale local UID caches overwriting newer cloud preferences when progress matches', () => {
+    expect(shouldPushLocalPreferences(false, true, 1000, 2000)).toBe(false);
+    expect(shouldPushLocalPreferences(false, true, 2000, 2000)).toBe(false);
+    expect(shouldPushLocalPreferences(false, false, 5000, 1000)).toBe(false);
+    expect(shouldPushLocalPreferences(false, true, 3000, 2000)).toBe(true);
+    expect(shouldPushLocalPreferences(true, false, 1000, 2000)).toBe(true);
   });
 });
