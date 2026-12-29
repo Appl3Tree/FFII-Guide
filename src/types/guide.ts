@@ -1,0 +1,262 @@
+export type ActiveView =
+  | 'rebellion'
+  | 'walkthrough'
+  | 'chests'
+  | 'magic'
+  | 'keywords'
+  | 'bestiary'
+  | 'achievements';
+
+export type PlaystyleMode = 'story' | 'platinum' | '100%';
+export type GuideTheme = 'dark' | 'light';
+export type GuidePlatform = 'pixel-remaster' | 'gba-psp';
+
+export type RecoveryStatus =
+  | 'permanent-missable'
+  | 'pre-cyclone-cutoff'
+  | 'revisitable'
+  | 'gba-psp-bonus';
+
+export interface GuidePreferences {
+  theme: GuideTheme;
+  spoilerSafe: boolean;
+  platform: GuidePlatform;
+}
+
+export interface PersistedGuideState {
+  schemaVersion: 2;
+  guideSlug: 'ff2';
+  checked: Record<string, boolean>;
+  preferences: GuidePreferences;
+  notes: string;
+  updatedAt: number;
+}
+
+export interface CompanionState {
+  playstyle: PlaystyleMode;
+  focusMode: boolean;
+  currentLabel: string;
+  nextCutoff: string;
+  updatedAt: number;
+}
+
+export type SyncStatus =
+  | 'local-only'
+  | 'signed-out'
+  | 'syncing'
+  | 'synced'
+  | 'conflict'
+  | 'error';
+
+export interface SyncConflict {
+  localState: PersistedGuideState;
+  cloudState: PersistedGuideState;
+  onlyLocalIds: string[];
+  onlyCloudIds: string[];
+}
+
+export interface BossQuickCard {
+  id: string;
+  bestiaryNo: string;
+  name: string;
+  spoilerName?: string;
+  hp: string;
+  weaknesses: string;
+  elementalResistances: string;
+  statusImmunities: string;
+  keyPrep: string;
+  killMoveWarning: string;
+  tactics: string;
+  recovery: RecoveryStatus;
+}
+
+export interface InlineShopBuy {
+  name: string;
+  cost: string;
+  note: string;
+  priority: 'essential' | 'recommended' | 'optional';
+}
+
+export interface InlineShopStop {
+  town: string;
+  targetShopId?: string;
+  shopKinds: string;
+  cutoffWarning?: string;
+  recommendedBuys: readonly InlineShopBuy[];
+  tip?: string;
+}
+
+export interface RoutePickupCheck {
+  id: string;
+  label: string;
+  location: string;
+  category: 'chest-sweep' | 'key-item' | 'keyword' | 'missable-bestiary' | 'rare-spawn' | 'gear';
+  recovery: RecoveryStatus;
+  note?: string;
+}
+
+export interface PreCutoffGate {
+  id: string;
+  title: string;
+  warning: string;
+  recovery: RecoveryStatus;
+  isPermanentPonr: boolean;
+  requiredCheckIds: readonly string[];
+}
+
+export interface WalkthroughStep {
+  id: string;
+  order: number;
+  act: 1 | 2 | 3 | 4;
+  actTitle: string;
+  phaseTag: 'rebellion' | 'dreadnought' | 'mysidia' | 'cyclone' | 'pandaemonium';
+  title: string;
+  spoilerTitle?: string;
+  location: string;
+  recommendedStats: string;
+  chestDelta: number;
+  cumulativeChests: number;
+  missableChestCount: number;
+  isOneTimeDungeon?: boolean;
+  guestWarning?: string;
+  summary: string;
+  directions: readonly string[];
+  inlineShops?: readonly InlineShopStop[];
+  bossCards?: readonly BossQuickCard[];
+  linkedBestiaryNos?: readonly string[];
+  linkedSpellIds?: readonly string[];
+  linkedChestLocationIds?: readonly string[];
+  linkedKeywordIds?: readonly string[];
+  linkedAchievementIds?: readonly string[];
+  pickupChecks: readonly RoutePickupCheck[];
+  gate?: PreCutoffGate;
+  editionNote?: string;
+  checkId: string;
+}
+
+export interface BestiaryDrop {
+  item: string;
+  note?: string;
+}
+
+export interface BestiaryEntry {
+  no: string;
+  id: string;
+  name: string;
+  spoilerName?: string;
+  hp: string;
+  gil: string;
+  attack: number;
+  defense: number;
+  locations: string;
+  weaknesses: string;
+  elementalResistances: string;
+  statusImmunities: string;
+  drops: readonly BestiaryDrop[];
+  notes: string;
+  isBoss?: boolean;
+  isMissable?: boolean;
+  missableCutoff?: string;
+  isRare?: boolean;
+  rareRate?: string;
+  act: 1 | 2 | 3 | 4;
+}
+
+export type ItemCatalogCategory = 'weapon' | 'armor' | 'consumable' | 'key-item';
+
+export interface ItemEncyclopediaEntry {
+  id: string;
+  name: string;
+  category: ItemCatalogCategory;
+  subCategory: string;
+  stats: string;
+  cost: string;
+  effect: string;
+  sources: string;
+  droppedByNos: readonly string[];
+  recovery: RecoveryStatus;
+}
+
+export interface MagicTome {
+  id: string;
+  school: 'white' | 'black';
+  name: string;
+  cost: string;
+  sources: string;
+  effect: string;
+  recommended: boolean;
+  droppedByNos: readonly string[];
+}
+
+export interface TownShopEntry {
+  id: string;
+  town: string;
+  act: 1 | 2 | 3 | 4;
+  destroyedByCyclone: boolean;
+  weapons: readonly { name: string; cost: number; note?: string }[];
+  armor: readonly { name: string; cost: number; note?: string }[];
+  items: readonly { name: string; cost: number; note?: string }[];
+  magic: readonly { name: string; cost: number; note?: string }[];
+}
+
+export interface ChestLocation {
+  id: string;
+  name: string;
+  spoilerName?: string;
+  act: 1 | 2 | 3 | 4;
+  chestCount: number;
+  missableCount: number;
+  notableLoot: readonly string[];
+  walkthroughStepId: string;
+  notes: string;
+  recovery: RecoveryStatus;
+}
+
+export interface KeyTermEntry {
+  id: string;
+  term: string;
+  order: number;
+  learnedFrom: string;
+  usedOn: string;
+  missable: boolean;
+  cutoffNote?: string;
+  walkthroughStepId: string;
+}
+
+export interface GrowthTipEntry {
+  id: string;
+  title: string;
+  category: 'Weapons & Shields' | 'Magic & Ultima' | 'Stats & Evasion' | 'Guest Characters';
+  summary: string;
+  details: readonly string[];
+}
+
+export interface AchievementEntry {
+  id: string;
+  name: string;
+  trophyGrade: 'Platinum' | 'Gold' | 'Silver' | 'Bronze';
+  condition: string;
+  category: 'story' | 'collectible' | 'bestiary' | 'mastery' | 'keywords';
+  missable: boolean;
+  xboxIncluded: boolean;
+  linkedStepId?: string;
+  tip: string;
+}
+
+export interface EditionDeltaEntry {
+  id: string;
+  title: string;
+  editions: string;
+  pixelRemasterStatus: string;
+  details: string;
+}
+
+export interface SearchResultItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: 'Walkthrough' | 'Bestiary' | 'Magic & Shops' | 'Chests & Items' | 'Key Terms & Growth' | 'Achievements';
+  view: ActiveView;
+  targetId: string;
+  keywords: string;
+}
