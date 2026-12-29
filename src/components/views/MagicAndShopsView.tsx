@@ -242,9 +242,90 @@ export function MagicAndShopsView({
               </span>
             </div>
             <p className="leading-relaxed text-ink-secondary">
-              Any hero can learn up to <strong className="text-ink">16 spells</strong> (MP cost = current spell Lv.1–16; forgetting resets a spell to Lv.1, and <strong className="text-ink">Ultima Tome</strong> is 1-of-1 from Mysidian Tower 10F). Pixel Remaster restores <strong className="text-ink">Magic Interference</strong> on weapons, shields, and heavy armor—give casters Knives (5%), Staves, Unarmed (0%), Robes, and Ribbons. <strong className="text-ink">Ultima</strong> ignores both Magic Defense and Magic Interference and scales from the <strong className="text-ink">sum of all 8 weapon + 16 spell levels</strong> (every +24 total levels raises its damage tier).
+              Any hero can learn up to <strong className="text-ink">16 spells</strong> (MP cost = current spell Lv.1–16; forgetting resets a spell to Lv.1, and <strong className="text-ink">Ultima Tome</strong> is 1-of-1 from Mysidian Tower 10F). Pixel Remaster restores <strong className="text-ink">Magic Interference</strong> on weapons, shields (70%), and heavy armor—give casters Unarmed (0%), Knives/Staves (5%), Robes/Ribbons (0%), or Cuirasses (1%). <strong className="text-ink">Ultima</strong> ignores both M.DEF and M.Int: <span className="font-mono text-ink">Levels = Σ8 weapons/shield + Σ16 spell slots (empty = 0)</span>, <span className="font-mono text-ink">Tier = floor(Levels/24)</span>, <span className="font-mono text-ink">Base = Lv × (Tier + floor(Tier/2))² + 100</span> (all-target ÷4; 5% crit ×2; <strong className="text-ink">9,316</strong> max base at all Lv.16).
             </p>
           </div>
+
+          {activeTab === 'tomes' && (
+            <details className="ff2-details">
+              <summary className="text-xs text-ink">
+                <span className="flex flex-wrap items-center gap-2">
+                  <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                  <span>
+                    Exact PR Cure Breakpoints: Esuna (Lv.7 Single / Lv.8 All-Target KO!) &amp; Basuna (No Penalty) + Barrier Tiers
+                  </span>
+                </span>
+                <span className="ff2-details-chevron font-mono text-[11px] text-ink-muted">▾</span>
+              </summary>
+              <div className="space-y-3 p-3.5 text-xs">
+                <div className="overflow-x-auto rounded-md border ff2-divider">
+                  <table className="w-full min-w-[540px] border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="border-b ff2-divider bg-black/5 font-mono text-[11px] text-ink dark:bg-white/5">
+                        <th scope="col" className="px-2.5 py-2">Spell / Target</th>
+                        <th scope="col" className="px-2 py-2">Lv.1</th>
+                        <th scope="col" className="px-2 py-2">Lv.2</th>
+                        <th scope="col" className="px-2 py-2">Lv.3</th>
+                        <th scope="col" className="px-2 py-2">Lv.4</th>
+                        <th scope="col" className="px-2 py-2">Lv.5</th>
+                        <th scope="col" className="px-2 py-2">Lv.6</th>
+                        <th scope="col" className="px-2 py-2">Lv.7</th>
+                        <th scope="col" className="px-2 py-2">Lv.8</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y ff2-divider text-ink-secondary">
+                      <tr>
+                        <th scope="row" className="px-2.5 py-2 font-semibold text-ink">
+                          Esuna (Single)
+                        </th>
+                        <td className="px-2 py-2">Blind</td>
+                        <td className="px-2 py-2">Venom</td>
+                        <td className="px-2 py-2">Curse</td>
+                        <td className="px-2 py-2">Amnesia</td>
+                        <td className="px-2 py-2">Toad</td>
+                        <td className="px-2 py-2">Stone</td>
+                        <td className="px-2 py-2 font-bold text-rose-800 dark:text-rose-300">KO</td>
+                        <td className="px-2 py-2 text-ink-muted">—</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="px-2.5 py-2 font-semibold text-ink">
+                          Esuna (All-Target, −1 tier)
+                        </th>
+                        <td className="px-2 py-2 text-ink-muted">—</td>
+                        <td className="px-2 py-2">Blind</td>
+                        <td className="px-2 py-2">Venom</td>
+                        <td className="px-2 py-2">Curse</td>
+                        <td className="px-2 py-2">Amnesia</td>
+                        <td className="px-2 py-2">Toad</td>
+                        <td className="px-2 py-2">Stone</td>
+                        <td className="px-2 py-2 font-bold text-rose-800 dark:text-rose-300">KO</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="px-2.5 py-2 font-semibold text-ink">
+                          Basuna (Single / All)
+                        </th>
+                        <td className="px-2 py-2">Poison</td>
+                        <td className="px-2 py-2">Sleep</td>
+                        <td className="px-2 py-2">Silence</td>
+                        <td className="px-2 py-2">Mini</td>
+                        <td className="px-2 py-2">Paralysis</td>
+                        <td className="px-2 py-2">Confuse</td>
+                        <td className="px-2 py-2 text-ink-muted">—</td>
+                        <td className="px-2 py-2 text-ink-muted">—</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="leading-relaxed text-ink-secondary">
+                  <strong className="text-ink">Key PR Spell Rules:</strong>{' '}
+                  <strong className="text-ink">Barrier</strong> grants resistances per successful hit in fixed order (<span className="font-mono text-ink">1 Changeable · 2 Fire · 3 Spectral · 4 Lightning · 5 Instant Death · 6 Poison · 7 Psychic · 8 Ice</span>).{' '}
+                  <strong className="text-ink">Berserk</strong> stacks ATK without removing player control.{' '}
+                  <strong className="text-ink">Toad</strong> causes enemies to flee (forfeiting drops!) and cures frogged allies; <strong className="text-ink">Mini</strong> also cures shrunk allies.{' '}
+                  <strong className="text-ink">Teleport</strong> field casts leave <span className="font-mono text-ink">Remaining HP = Current HP ÷ (17 − Lv)</span> (1/16 left at Lv.1; no HP lost at Lv.16).
+                </p>
+              </div>
+            </details>
+          )}
 
           <div className="space-y-1">
             <div className="flex items-center justify-between text-xs">

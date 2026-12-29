@@ -201,6 +201,15 @@ assert.ok(searchGuide('Ultima Tome', true).some((r) => r.targetId === 'tome-whit
 assert.ok(searchGuide('Rebel Camp', true).some((r) => r.targetId === 'step-10-coliseum-rebel-camp'));
 assert.ok(searchGuide('Yoichi Bow', true).some((r) => r.targetId === 'item-weapon-yoichi-bow'));
 assert.ok(searchGuide("Hermes's Shoes", true).some((r) => r.targetId === 'item-battle-hermess-shoes'));
+assert.ok(searchGuide('Minwu', true).some((r) => r.targetId === 'guest-minwu'));
+assert.ok(searchGuide('Gordon 154%', true).some((r) => r.targetId === 'guest-gordon'));
+assert.ok(searchGuide('Leila', true).some((r) => r.targetId === 'guest-leila'));
+assert.ok(searchGuide('Leon', true).some((r) => r.targetId === 'guest-leon'));
+assert.ok(searchGuide('Magic Interference', true).some((r) => r.targetId === 'ref-magic-interference'));
+assert.ok(searchGuide('860', true).some((r) => r.targetId === 'ref-stat-growth-xp'));
+assert.ok(searchGuide('Reusable Battle-Cast', true).some((r) => r.targetId === 'ref-reusable-cast-weapons'));
+assert.ok(searchGuide('Rare Drop Farming', true).some((r) => r.targetId === 'ref-rare-drop-farming'));
+assert.ok(searchGuide('Esuna Lv.8 KO', true).some((r) => r.targetId === 'tome-white-esuna'));
 assert.ok(searchGuide('Dragon Shield', true).some((r) => r.targetId === 'item-armor-dragon-shield'));
 
 console.log(

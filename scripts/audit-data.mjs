@@ -42,7 +42,23 @@ const { WALKTHROUGH_STEPS, WALKTHROUGH_BY_ID } = walkthroughMod;
 const { BESTIARY, BESTIARY_BY_NO } = bestiaryMod;
 const { ITEMS_ENCYCLOPEDIA, ITEM_BY_ID } = itemsMod;
 const { MAGIC_TOMES, TOME_BY_ID, TOWN_SHOPS, TOWN_SHOP_BY_ID } = magicMod;
-const { CHEST_LOCATIONS, CHEST_LOCATION_BY_ID, KEY_TERMS, KEY_TERM_BY_ID, GROWTH_TIPS } = chestsMod;
+const {
+  CHEST_LOCATIONS,
+  CHEST_LOCATION_BY_ID,
+  KEY_TERMS,
+  KEY_TERM_BY_ID,
+  GROWTH_TIPS,
+  GUEST_DOSSIERS,
+  GUEST_DOSSIER_BY_ID,
+  MAGIC_INTERFERENCE_WEAPONS,
+  MAGIC_INTERFERENCE_ARMOR,
+  PR_STAT_GROWTH_RULES,
+  SKILL_MASTERY_THRESHOLDS,
+  SKILL_MASTERY_FORMULA,
+  PR_ULTIMA_BREAKDOWN,
+  REUSABLE_CAST_WEAPONS,
+  RARE_DROP_FARMING_MATRIX,
+} = chestsMod;
 const { ACHIEVEMENTS, ACHIEVEMENT_BY_ID, EDITION_DELTAS } = achMod;
 const { ALL_PROGRESS_IDS, PROGRESS_LABELS, getPlaystyleIds } = progressMod;
 
@@ -316,6 +332,122 @@ for (let i = 0; i < 15; i += 1) {
 }
 assert.ok(GROWTH_TIPS.length >= 5, `Expected >= 5 growth tips, got ${GROWTH_TIPS.length}`);
 
+// 4b. Gate 0 GameFAQs Parity Assertions: 6 Guest Dossiers, M.Int Tables, PR Growth/XP/Ultima, Reusable Weapons, Rare Drops, Spell Breakpoints
+assert.equal(GUEST_DOSSIERS.length, 6, `Expected 6 Guest Dossiers, got ${GUEST_DOSSIERS.length}`);
+assert.deepEqual(
+  GUEST_DOSSIERS.map((g) => g.name),
+  ['Minwu', 'Josef', 'Gordon', 'Leila', 'Ricard Highwind', 'Leon'],
+  'Guest dossiers must list Minwu, Josef, Gordon, Leila, Ricard Highwind, and Leon in chronological order',
+);
+assert.equal(GUEST_DOSSIER_BY_ID['guest-minwu'].startingSpells.length, 16, 'Minwu must list all 16 starting spells');
+assert.equal(GUEST_DOSSIER_BY_ID['guest-gordon'].defaultMIntPercent, 154, 'Gordon default M.Int trap must be 154%');
+assert.equal(GUEST_DOSSIER_BY_ID['guest-leila'].handedness, 'Left-Handed', 'Leila must be Left-Handed');
+assert.ok(
+  GUEST_DOSSIER_BY_ID['guest-leila'].startingSpells.some((s) => /Thunder 4/i.test(s)),
+  'Leila must document PR Thunder Lv.4',
+);
+assert.equal(GUEST_DOSSIER_BY_ID['guest-leon'].handedness, 'Left-Handed', 'Leon must be Left-Handed');
+assert.equal(GUEST_DOSSIER_BY_ID['guest-leon'].startingSpells.length, 0, 'Leon starts with 0 spells');
+for (const guest of GUEST_DOSSIERS) {
+  assert.equal(GUEST_DOSSIER_BY_ID[guest.id], guest, `GUEST_DOSSIER_BY_ID missing ${guest.id}`);
+  assert.ok(WALKTHROUGH_BY_ID[guest.walkthroughStepId], `Broken walkthroughStepId on ${guest.id}`);
+  assert.ok(
+    !guest.buildAdvice.toLowerCase().includes('pandaemonium'),
+    `Spoiler leak in safe guest dossier ${guest.id}`,
+  );
+}
+
+// Magic Interference tables
+assert.deepEqual(
+  MAGIC_INTERFERENCE_WEAPONS.map((r) => r.mIntPercent),
+  [0, 5, 20, 30, 40, 50, 70, 100],
+  'Weapon/Shield M.Int tiers must match exact PR values [0, 5, 20, 30, 40, 50, 70, 100]',
+);
+assert.ok(
+  MAGIC_INTERFERENCE_ARMOR.length >= 19,
+  `Expected >= 19 armor M.Int breakpoints, got ${MAGIC_INTERFERENCE_ARMOR.length}`,
+);
+assert.equal(MAGIC_INTERFERENCE_ARMOR[0].mIntPercent, 0, 'Armor M.Int table must start at 0%');
+assert.equal(
+  MAGIC_INTERFERENCE_ARMOR[MAGIC_INTERFERENCE_ARMOR.length - 1].mIntPercent,
+  100,
+  'Armor M.Int table must end at 100%',
+);
+for (let i = 1; i < MAGIC_INTERFERENCE_ARMOR.length; i += 1) {
+  assert.ok(
+    MAGIC_INTERFERENCE_ARMOR[i].mIntPercent >= MAGIC_INTERFERENCE_ARMOR[i - 1].mIntPercent,
+    'MAGIC_INTERFERENCE_ARMOR must be sorted in non-decreasing M.Int% order',
+  );
+}
+
+// PR Stat Growth, Skill Mastery Lv.1-16 XP, & Ultima Breakdown
+assert.ok(PR_STAT_GROWTH_RULES.length >= 9, `Expected >= 9 PR stat growth rules, got ${PR_STAT_GROWTH_RULES.length}`);
+assert.deepEqual(
+  SKILL_MASTERY_THRESHOLDS.map((t) => t.cumulativeXp),
+  [0, 20, 45, 70, 100, 135, 175, 220, 270, 330, 400, 480, 570, 660, 760, 860],
+  'SKILL_MASTERY_THRESHOLDS must match exact PR Lv.1-16 cumulative XP [0..860]',
+);
+assert.equal(SKILL_MASTERY_FORMULA.weaponTracks.length, 8, 'Must list all 8 weapon/shield tracks');
+assert.equal(PR_ULTIMA_BREAKDOWN.maxLevels, 384, 'PR Ultima maxLevels must be 384');
+assert.equal(PR_ULTIMA_BREAKDOWN.maxTier, 16, 'PR Ultima maxTier must be 16');
+assert.equal(PR_ULTIMA_BREAKDOWN.maxBaseDamage, 9316, 'PR Ultima maxBaseDamage must be 9,316');
+
+// Reusable Battle-Cast Weapons (exact 8: 7 item-menu + Healing Staff attack-trigger)
+assert.equal(
+  REUSABLE_CAST_WEAPONS.length,
+  8,
+  `Expected exact 8 REUSABLE_CAST_WEAPONS, got ${REUSABLE_CAST_WEAPONS.length}`,
+);
+assert.equal(
+  REUSABLE_CAST_WEAPONS.filter((w) => w.castMode === 'item-menu').length,
+  7,
+  'Expected 7 Item-menu reusable battle-cast weapons',
+);
+assert.equal(
+  REUSABLE_CAST_WEAPONS.find((w) => w.itemId === 'item-weapon-healing-staff')?.castMode,
+  'attack-trigger',
+  'Healing Staff must be categorized as attack-trigger',
+);
+for (const w of REUSABLE_CAST_WEAPONS) {
+  assert.ok(ITEM_BY_ID[w.itemId], `REUSABLE_CAST_WEAPONS references unknown itemId '${w.itemId}'`);
+  for (const no of w.droppedByNos) {
+    assert.ok(BESTIARY_BY_NO[no], `REUSABLE_CAST_WEAPONS '${w.id}' references unknown bestiary no '${no}'`);
+  }
+}
+
+// 10-Target Rare Drop Farming Matrix (spoiler-safe zones!)
+assert.equal(
+  RARE_DROP_FARMING_MATRIX.length,
+  10,
+  `Expected exact 10 RARE_DROP_FARMING_MATRIX targets, got ${RARE_DROP_FARMING_MATRIX.length}`,
+);
+for (const target of RARE_DROP_FARMING_MATRIX) {
+  assert.ok(target.bestiaryNos.length > 0, `Farming target '${target.id}' must link >= 1 bestiaryNo`);
+  for (const no of target.bestiaryNos) {
+    assert.ok(BESTIARY_BY_NO[no], `Farming target '${target.id}' references unknown bestiary no '${no}'`);
+  }
+  assert.ok(
+    !target.zone.toLowerCase().includes('pandaemonium'),
+    `Farming target '${target.id}' safe zone leaked 'Pandaemonium' (put in spoilerZone instead!)`,
+  );
+}
+
+// Exact Esuna Lv.7/Lv.8 KO, Basuna no-penalty, & Ripper PR-verified assertions
+assert.ok(
+  /Lv\.7\s+KO/i.test(TOME_BY_ID['tome-white-esuna'].effect) &&
+    /Lv\.8\s+KO/i.test(TOME_BY_ID['tome-white-esuna'].effect),
+  'tome-white-esuna must document both Lv.7 single-target KO and Lv.8 all-target KO!',
+);
+assert.ok(
+  /NO all-target tier penalty/i.test(TOME_BY_ID['tome-white-basuna'].effect),
+  'tome-white-basuna must document that it has no all-target tier penalty in PR!',
+);
+assert.ok(
+  /PR Verified/i.test(ITEM_BY_ID['item-weapon-ripper'].effect) &&
+    /\+20/.test(ITEM_BY_ID['item-weapon-ripper'].effect),
+  'item-weapon-ripper must include PR-verified +20/hit note!',
+);
+
 // 5. Walkthrough Steps: EXACT 20 chronological stops summing to 234 chests & 48 missable chests
 assert.equal(WALKTHROUGH_STEPS.length, 20, `Expected 20 walkthrough steps, got ${WALKTHROUGH_STEPS.length}`);
 let runningChests = 0;
@@ -400,5 +532,5 @@ assert.ok(
 );
 
 console.log(
-  `[audit-data] PASS — 20 steps (234 chests / 48 missable), ${CHEST_LOCATIONS.length} chest locations (234 / 48 missable), 128 bestiary (12 missable, ${totalBestiaryDrops} drops), ${ITEMS_ENCYCLOPEDIA.length} encyclopedia items (54 weapons / 49 armor / 31 consumables / 14 key items), 40 Magic Tomes across 8 PR town shops, 15 Key Terms (4 missable), 28 achievements (27 Xbox), ${ALL_PROGRESS_IDS.length} unique progress IDs (1:1 True 100% parity).`,
+  `[audit-data] PASS — 20 steps (234 chests / 48 missable), ${CHEST_LOCATIONS.length} chest locations (234 / 48 missable), 128 bestiary (12 missable, ${totalBestiaryDrops} drops), ${ITEMS_ENCYCLOPEDIA.length} encyclopedia items (54 weapons / 49 armor / 31 consumables / 14 key items), 40 Magic Tomes across 8 PR town shops, 15 Key Terms (4 missable), 6 Guest Dossiers, ${MAGIC_INTERFERENCE_WEAPONS.length}+${MAGIC_INTERFERENCE_ARMOR.length} M.Int breakpoints, 16 Skill XP thresholds, ${REUSABLE_CAST_WEAPONS.length} reusable battle-cast weapons, ${RARE_DROP_FARMING_MATRIX.length} rare drop farming targets, 28 achievements (27 Xbox), ${ALL_PROGRESS_IDS.length} unique progress IDs (1:1 True 100% parity).`,
 );

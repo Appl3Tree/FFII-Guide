@@ -23,6 +23,22 @@
 
 ---
 
+## 1b. GameFAQs Top-Guide TOC Parity Matrix
+
+Cross-referenced against [Draspie893's 2025 FF II PR Walkthrough](https://gamefaqs.gamespot.com/pc/323459-final-fantasy-ii-pixel-remaster/faqs/82229), [SneakyHeather's 2026 100% / Guest-Structured Walkthrough](https://gamefaqs.gamespot.com/pc/323459-final-fantasy-ii-pixel-remaster/faqs/82346), [Yoshitora's System FAQ](https://gamefaqs.gamespot.com/pc/323459-final-fantasy-ii-pixel-remaster/faqs/82770), and GCGX/Vorxu PR datamines:
+
+| TOC Reference Area | Status | Verified Pixel Remaster Implementation |
+|---|---|---|
+| **6 Guest Party Member Dossiers** (`Minwu`, `Josef`, `Gordon`, `Leila`, `Ricard`, `Leon`) | **Complete (P0)** | `GUEST_DOSSIERS` in `src/data/chestsAndKeywords.ts` & `KeywordsAndGrowthView.tsx` — handedness (`Leila` & `Leon` Left-Handed), exact PR starting HP/MP/stats/skills, Minwu's 16 spells, Leila's PR `Thunder Lv.4` (vs. FC Lv.2), Gordon's `154%` default M.Int trap, Leon's empty-spell-slot Ultima caveat & `320%` M.Int / `Wt 92` Diamond Armor drag, PR auto-return rule vs. GBA/PSP *Soul of Rebirth* warning. |
+| **Consolidated Magic Interference (M.Int) Table** | **Complete (P0)** | `MAGIC_INTERFERENCE_WEAPONS` (8 tiers: `0%` Unarmed/Masamune → `70%` Bows/All Shields → `100%` Blood Sword) & `MAGIC_INTERFERENCE_ARMOR` (19 breakpoints: `0%` Ribbon/Gold Hairpin/Robes/Protect Ring & `1%` Cuirasses/Power Sash/Black Garb → `40%` Thief's Gloves trap → `100%` Diamond Gloves/Genji Armor/Genji Gloves), indexed in `src/lib/search.ts`. |
+| **Exact PR Stat Growth, Evasion & Lv.1–16 XP Thresholds** | **Complete (P0/P1)** | `PR_STAT_GROWTH_RULES` (HP/STA & MP/MAG `>1/10` cumulative loss threshold with safe mid-battle healing, STR/INT/SPR/AGI, `Evasion Level` [left `#` in `NxYY%`] vs. `Evasion %` [right `#`], `Magic Defense Level`, both Lv.16 at `1,600` XP) + exact `SKILL_MASTERY_THRESHOLDS` (`0, 20, 45, 70, 100, 135, 175, 220, 270, 330, 400, 480, 570, 660, 760, 860`) & formula (`uses + avgRank + mod − currentLv`, max `+1`/battle). |
+| **Exact PR Ultima Formula & Blood Sword Math** | **Complete (P1/P2)** | `PR_ULTIMA_BREAKDOWN` (`Levels = Σ8 weapons/shield + Σ16 magic slots [empty = 0]`, `Tier = floor(Levels/24)`, `Base = UltimaLv × (Tier + floor(Tier/2))² + 100`, all-target `÷4`, random `0…(Base mod 256)`, `5%` crit `×2`, ignores M.DEF & M.Int, `9,316` max base at all Lv.16) + Blood Sword `~Max HP / 16` per hit callout (`~937`/hit on final boss). |
+| **Esuna Lv.7/Lv.8 KO & Exact Spell Mechanics** | **Complete (P0/P1)** | `MAGIC_TOMES` & `MagicAndShopsView.tsx` — Esuna single-target (`Lv.1 Blind → Lv.6 Stone → Lv.7 KO`) vs. all-target 1-tier penalty (`Lv.2 Blind → Lv.8 KO`), Basuna (`Lv.1–6`, no all-target penalty), Barrier 8-element unlock order, Teleport field HP remaining `Current HP / (17 − Lv)` (`0` HP lost at Lv.16), Toad flee-forfeits-drop + ally cure, Mini ally cure, Swap, Berserk (keeps player control!), Haste, Osmose. |
+| **8 Reusable Battle-Cast Weapons & 10-Target Rare Drop Matrix** | **Complete (P1/P2)** | `REUSABLE_CAST_WEAPONS` (7 Item-menu reusable without equipping + attack-triggered `Healing Staff`) & `RARE_DROP_FARMING_MATRIX` (`#124 Iron Giant` 1.6% 5F–7F NOT hidden Masamune room, `#113 Lamia Queen`, `#092 Death Rider`, `#122/#123/#121 Dragons`, `#106 General` missable cutoff, `#033 Gottos`, `#125/#126/#127` guardians, chest-only `Masamune`) + PR weighted-slot drop note + `Ripper` PR-verified `+20`/hit confidence note in `ChestsAndItemsView.tsx` & `KeywordsAndGrowthView.tsx`. |
+| **Snowcraft Concentration & Stardust Rod** | **Explicitly Excluded from PR** | Confirmed non-PR content (removed in Pixel Remaster / *Soul of Rebirth* exclusive); kept strictly inside `EDITION_DELTAS` so PR parity remains 100% pure. |
+
+---
+
 ## 2. Automated Integrity Audits
 
 All data invariants are verified by three Node ESM scripts in `scripts/`:

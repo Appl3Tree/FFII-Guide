@@ -649,11 +649,13 @@ export default function App() {
               {activeView === 'keywords' && (
                 <KeywordsAndGrowthView
                   checked={state.checked}
+                  spoilerSafe={spoilerSafe}
                   platform={platform}
                   highlightId={highlightTarget?.id ?? null}
                   highlightNonce={highlightTarget?.nonce ?? 0}
                   onToggleChecked={toggleChecked}
                   onJumpToStep={(stepId) => navigateTo('walkthrough', stepId)}
+                  onJumpToBestiary={(no) => navigateTo('bestiary', no)}
                 />
               )}
 

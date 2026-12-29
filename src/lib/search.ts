@@ -1,7 +1,21 @@
 import type { SearchResultItem } from '../types/guide';
 import { ACHIEVEMENTS, EDITION_DELTAS } from '../data/achievementsAndEditions';
 import { BESTIARY, BESTIARY_BY_NO } from '../data/bestiary';
-import { CHEST_LOCATIONS, GROWTH_TIPS, KEY_TERMS } from '../data/chestsAndKeywords';
+import {
+  CHEST_LOCATIONS,
+  GROWTH_TIPS,
+  GUEST_DOSSIERS,
+  KEY_TERMS,
+  MAGIC_INTERFERENCE_ARMOR,
+  MAGIC_INTERFERENCE_WEAPONS,
+  PR_DROP_SYSTEM_NOTE,
+  PR_STAT_GROWTH_RULES,
+  PR_ULTIMA_BREAKDOWN,
+  RARE_DROP_FARMING_MATRIX,
+  REUSABLE_CAST_WEAPONS,
+  SKILL_MASTERY_FORMULA,
+  SKILL_MASTERY_THRESHOLDS,
+} from '../data/chestsAndKeywords';
 import { ITEMS_ENCYCLOPEDIA } from '../data/itemsEncyclopedia';
 import { MAGIC_TOMES, TOWN_SHOPS } from '../data/magicAndShops';
 import { WALKTHROUGH_STEPS } from '../data/walkthrough';
@@ -271,6 +285,141 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
       keywords: [tip.title, tip.category, tip.summary, ...tip.details, 'growth leveling mechanics'].join(' '),
     });
   }
+
+  // 5b. Guest Party Member Dossiers (all 6: Minwu, Josef, Gordon, Leila, Ricard, Leon)
+  for (const guest of GUEST_DOSSIERS) {
+    items.push({
+      id: `search-guest-${guest.id}`,
+      title: `Guest Dossier: ${guest.name} (${guest.handedness})`,
+      subtitle: `${guest.role} · HP ${guest.startingStats.hp} / MP ${guest.startingStats.mp} · Default M.Int ${guest.defaultMIntPercent}%`,
+      category: 'Key Terms & Growth',
+      view: 'keywords',
+      targetId: guest.id,
+      keywords: [
+        guest.name,
+        guest.role,
+        guest.handedness,
+        'guest dossier party member',
+        guest.joinWindow,
+        guest.leaveWindow,
+        guest.startingSkills,
+        ...guest.startingSpells,
+        guest.spellNote ?? '',
+        ...guest.startingEquipment,
+        ...guest.carriedItems,
+        `${guest.defaultMIntPercent}%`,
+        guest.defaultMIntNote,
+        guest.buildAdvice,
+        guest.prAutoReturnNote,
+        guest.soulOfRebirthWarning,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    });
+  }
+
+  // 5c. Consolidated Magic Interference (M.Int) Table + Breakpoints
+  items.push({
+    id: 'search-ref-magic-interference',
+    title: 'Magic Interference (M.Int) Complete Weapons & Armor Table',
+    subtitle: 'Additive PR casting penalties: 0% Unarmed/Masamune/Ribbon/Robes -> 70% Shields/Bows -> 100% Blood Sword/Genji',
+    category: 'Key Terms & Growth',
+    view: 'keywords',
+    targetId: 'ref-magic-interference',
+    keywords: [
+      'magic interference m.int mint caster penalty shield armor weapon',
+      ...MAGIC_INTERFERENCE_WEAPONS.map((r) => `${r.mIntPercent}% ${r.items} ${r.whyItMatters}`),
+      ...MAGIC_INTERFERENCE_ARMOR.map((r) => `${r.mIntPercent}% ${r.items} ${r.whyItMatters}`),
+    ].join(' '),
+  });
+
+  for (const row of [...MAGIC_INTERFERENCE_WEAPONS, ...MAGIC_INTERFERENCE_ARMOR]) {
+    items.push({
+      id: `search-mint-${row.id}`,
+      title: `M.Int ${row.mIntPercent}% (${row.category === 'weapon' ? 'Weapon/Shield' : 'Armor'}): ${row.items}`,
+      subtitle: `${row.slot}${row.weightNote ? ` · ${row.weightNote}` : ''} · ${row.whyItMatters}`,
+      category: 'Key Terms & Growth',
+      view: 'keywords',
+      targetId: row.id,
+      keywords: [
+        'magic interference m.int mint',
+        `${row.mIntPercent}%`,
+        row.slot,
+        row.items,
+        row.weightNote ?? '',
+        row.tier,
+        row.whyItMatters,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    });
+  }
+
+  // 5d. Stat Growth, Evasion Level vs. Evasion %, Lv.1-16 XP Thresholds & PR Ultima Breakdown
+  items.push({
+    id: 'search-ref-stat-growth-xp',
+    title: 'PR Stat Growth, Evasion Level vs. Evasion % & Lv.1–16 Mastery XP Table',
+    subtitle: 'HP/MP >1/10 cumulative loss, Evasion/M.DEF 1,600 XP cap, Skill XP 0->860 thresholds',
+    category: 'Key Terms & Growth',
+    view: 'keywords',
+    targetId: 'ref-stat-growth-xp',
+    keywords: [
+      'stat growth evasion level evasion percent magic defense 1600 xp 860 lv16 mastery threshold cumulative loss',
+      SKILL_MASTERY_FORMULA.equation,
+      ...SKILL_MASTERY_FORMULA.weaponTracks,
+      ...SKILL_MASTERY_THRESHOLDS.map((t) => `lv${t.level} ${t.cumulativeXp}`),
+      ...PR_STAT_GROWTH_RULES.map((r) => `${r.stat} ${r.trigger} ${r.prThreshold} ${r.notes}`),
+    ].join(' '),
+  });
+
+  items.push({
+    id: 'search-ref-ultima-farming',
+    title: 'PR Ultima Exact Formula (9,316 Max Base) & Rare Drop Farming',
+    subtitle: `${PR_ULTIMA_BREAKDOWN.tierFormula} · ${PR_ULTIMA_BREAKDOWN.baseFormula}`,
+    category: 'Key Terms & Growth',
+    view: 'keywords',
+    targetId: 'ref-ultima-farming',
+    keywords: [
+      'ultima formula tier 16 9316 empty slots direct sum blood sword max hp 16 rare drop farming',
+      PR_ULTIMA_BREAKDOWN.levelsFormula,
+      PR_ULTIMA_BREAKDOWN.tierFormula,
+      PR_ULTIMA_BREAKDOWN.baseFormula,
+      ...PR_ULTIMA_BREAKDOWN.modifiers,
+    ].join(' '),
+  });
+
+  // 4b. Reusable Battle-Cast Weapons (8) & 10-Target Rare Drop Farming Matrix (Chests & Items view)
+  items.push({
+    id: 'search-ref-reusable-cast-weapons',
+    title: 'All 8 Reusable Battle-Cast Weapons (0 MP Free-Cast Reference)',
+    subtitle: "Mage's Staff, Wizard's Staff, Thunder Spear, Holy Lance, Rune Axe, Yoichi Bow, Masamune + Healing Staff",
+    category: 'Chests & Items',
+    view: 'chests',
+    targetId: 'ref-reusable-cast-weapons',
+    keywords: [
+      'reusable battle cast free cast item menu weapon unequipped 0 mp',
+      ...REUSABLE_CAST_WEAPONS.map(
+        (w) => `${w.weaponName} ${w.battleEffect} ${w.targetScope} ${w.acquisition} ${w.tacticalNote}`,
+      ),
+    ].join(' '),
+  });
+
+  items.push({
+    id: 'search-ref-rare-drop-farming',
+    title: '10-Target Rare Drop & Unique Endgame Farming Matrix',
+    subtitle: 'Iron Giant 1.6%, Lamia Queen/Death Rider Ribbons, Dragon Shield (drop-only), General cutoff, Ripper +20/hit',
+    category: 'Chests & Items',
+    view: 'chests',
+    targetId: 'ref-rare-drop-farming',
+    keywords: [
+      'rare drop farming matrix weighted slot ripper pr verified +20 dragon shield drop only',
+      PR_DROP_SYSTEM_NOTE,
+      ...RARE_DROP_FARMING_MATRIX.map((t) => {
+        const resolvedZone = pickText(t.zone, t.spoilerZone, spoilerSafe);
+        return `${t.targetName} ${t.farmItems.join(' ')} ${resolvedZone} ${t.cutoff} ${t.tactics}`;
+      }),
+    ].join(' '),
+  });
 
   // 6. Achievements (28) & Edition Deltas (6)
   for (const ach of ACHIEVEMENTS) {

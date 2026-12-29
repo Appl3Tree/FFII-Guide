@@ -231,6 +231,96 @@ export interface GrowthTipEntry {
   details: readonly string[];
 }
 
+export interface GuestStartingStats {
+  hp: number;
+  mp: number;
+  str: number;
+  sta: number;
+  agi: number;
+  int: number;
+  spr: number;
+  mag: number;
+}
+
+export interface GuestDossier {
+  id: string;
+  name: string;
+  role: string;
+  handedness: 'Right-Handed' | 'Left-Handed';
+  joinWindow: string;
+  leaveWindow: string;
+  startingStats: GuestStartingStats;
+  startingSkills: string;
+  startingSpells: readonly string[];
+  spellNote?: string;
+  startingEquipment: readonly string[];
+  carriedItems: readonly string[];
+  defaultMIntPercent: number;
+  defaultMIntNote: string;
+  buildAdvice: string;
+  prAutoReturnNote: string;
+  soulOfRebirthWarning: string;
+  walkthroughStepId: string;
+}
+
+export type MagicInterferenceTier =
+  | 'caster-safe'
+  | 'light'
+  | 'moderate'
+  | 'heavy'
+  | 'crippling';
+
+export interface MagicInterferenceRow {
+  id: string;
+  category: 'weapon' | 'armor';
+  slot: string;
+  items: string;
+  mIntPercent: number;
+  weightNote?: string;
+  tier: MagicInterferenceTier;
+  whyItMatters: string;
+}
+
+export interface StatGrowthRule {
+  id: string;
+  stat: string;
+  trigger: string;
+  prThreshold: string;
+  notes: string;
+}
+
+export interface SkillMasteryThreshold {
+  level: number;
+  cumulativeXp: number;
+  deltaXp: number;
+}
+
+export interface ReusableCastWeaponEntry {
+  id: string;
+  itemId: string;
+  weaponName: string;
+  subCategory: string;
+  castMode: 'item-menu' | 'attack-trigger';
+  battleEffect: string;
+  targetScope: string;
+  acquisition: string;
+  droppedByNos: readonly string[];
+  tacticalNote: string;
+}
+
+export interface RareDropFarmTarget {
+  id: string;
+  targetName: string;
+  bestiaryNos: readonly string[];
+  farmItems: readonly string[];
+  zone: string;
+  spoilerZone?: string;
+  encounterRate: string;
+  cutoff: string;
+  recovery: RecoveryStatus;
+  tactics: string;
+}
+
 export interface AchievementEntry {
   id: string;
   name: string;
