@@ -391,6 +391,12 @@ export function useGuideProgress(): {
 
               if (result.status === 'already-synced') {
                 lastSyncedHashRef.current = result.remoteHash;
+                if (
+                  hashState(stateRef.current) !== result.remoteHash ||
+                  writePendingRef.current
+                ) {
+                  continue;
+                }
                 setSyncStatus('synced');
                 break;
               }
