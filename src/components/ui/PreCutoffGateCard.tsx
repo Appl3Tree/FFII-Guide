@@ -8,6 +8,7 @@ interface PreCutoffGateCardProps {
   gate: PreCutoffGate;
   playstyle: PlaystyleMode;
   checked: Record<string, boolean>;
+  isOneTimeDungeon?: boolean;
   onToggleChecked: (id: string) => void;
 }
 
@@ -15,6 +16,7 @@ export function PreCutoffGateCard({
   gate,
   playstyle,
   checked,
+  isOneTimeDungeon = false,
   onToggleChecked,
 }: PreCutoffGateCardProps) {
   const { remainingIds, completedIds, isSafe } = evaluateGate(gate, playstyle, checked);
@@ -23,7 +25,7 @@ export function PreCutoffGateCard({
 
   const shellClass = safeToAdvance
     ? 'ff2-gate-safe'
-    : gate.isPermanentPonr
+    : isOneTimeDungeon
       ? 'ff2-gate-ponr'
       : 'ff2-gate-pending';
 
@@ -41,7 +43,13 @@ export function PreCutoffGateCard({
                 <span>Safe to Advance · 0 Remaining</span>
               </span>
             ) : gate.isPermanentPonr ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-red-800 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-rose-500 dark:text-stone-950">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                  isOneTimeDungeon
+                    ? 'bg-red-800 text-white dark:bg-rose-500 dark:text-stone-950'
+                    : 'bg-amber-800 text-white dark:bg-amber-400 dark:text-stone-950'
+                }`}
+              >
                 <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Point of No Return · {remainingIds.length} Remaining</span>
               </span>

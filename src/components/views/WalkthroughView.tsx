@@ -353,14 +353,18 @@ export function WalkthroughView({
             {nextOpenGate ? (
               <div
                 className={`flex min-w-0 flex-col items-start justify-between gap-2 rounded-md p-3 sm:flex-row sm:items-center ${
-                  nextOpenGate.gate.isPermanentPonr ? 'ff2-gate-ponr' : 'ff2-gate-pending'
+                  nextOpenGate.step.isOneTimeDungeon ? 'ff2-gate-ponr' : 'ff2-gate-pending'
                 }`}
               >
                 <div className="w-full min-w-0 space-y-0.5 sm:flex-1">
                   <p className="flex items-start gap-1.5 text-xs font-bold text-ink">
                     {nextOpenGate.gate.isPermanentPonr ? (
                       <AlertTriangle
-                        className="mt-0.5 h-4 w-4 shrink-0 text-rose-700 dark:text-rose-300"
+                        className={`mt-0.5 h-4 w-4 shrink-0 ${
+                          nextOpenGate.step.isOneTimeDungeon
+                            ? 'text-rose-700 dark:text-rose-300'
+                            : 'text-amber-800 dark:text-amber-300'
+                        }`}
                         aria-hidden="true"
                       />
                     ) : (
@@ -671,6 +675,7 @@ export function WalkthroughView({
                         gate={step.gate}
                         playstyle={playstyle}
                         checked={checked}
+                        isOneTimeDungeon={step.isOneTimeDungeon}
                         onToggleChecked={(id) => onToggleChecked(id)}
                       />
                     </div>

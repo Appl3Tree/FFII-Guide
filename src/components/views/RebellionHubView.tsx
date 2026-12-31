@@ -335,7 +335,7 @@ export function RebellionHubView({
                   className={`flex flex-col gap-2 rounded-lg p-3.5 text-left transition-colors ${
                     cleared
                       ? 'ff2-gate-safe'
-                      : 'ff2-gate-ponr hover:border-amber-600 dark:hover:border-amber-300'
+                      : 'ff2-gate-pending hover:border-amber-600 dark:hover:border-amber-300'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -344,7 +344,7 @@ export function RebellionHubView({
                       {cleared ? (
                         <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
                       ) : (
-                        <ShieldAlert className="h-3.5 w-3.5 text-rose-700 dark:text-rose-300" aria-hidden="true" />
+                        <ShieldAlert className="h-3.5 w-3.5 text-amber-800 dark:text-amber-300" aria-hidden="true" />
                       )}
                       <span>
                         {card.done} / {card.total}

@@ -187,6 +187,7 @@ export default function App() {
           title: step.gate.title,
           remaining: res.remainingIds.length,
           isPermanentPonr: step.gate.isPermanentPonr,
+          isOneTimeDungeon: step.isOneTimeDungeon,
         };
       }
     }
@@ -345,13 +346,17 @@ export default function App() {
       {nextGate ? (
         <div
           className={`space-y-2 rounded-lg p-3 text-xs ${
-            nextGate.isPermanentPonr ? 'ff2-gate-ponr' : 'ff2-gate-pending'
+            nextGate.isOneTimeDungeon ? 'ff2-gate-ponr' : 'ff2-gate-pending'
           }`}
         >
           <p className="flex items-center gap-1.5 font-bold text-ink">
             {nextGate.isPermanentPonr ? (
               <AlertTriangle
-                className="h-4 w-4 shrink-0 text-rose-700 dark:text-rose-300"
+                className={`h-4 w-4 shrink-0 ${
+                  nextGate.isOneTimeDungeon
+                    ? 'text-rose-700 dark:text-rose-300'
+                    : 'text-amber-800 dark:text-amber-300'
+                }`}
                 aria-hidden="true"
               />
             ) : (
