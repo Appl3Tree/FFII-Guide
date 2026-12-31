@@ -34,7 +34,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: false,
     xboxIncluded: true,
     linkedStepId: 'step-04-bafsk-cave',
-    tip: 'Automatic story unlock at the end of Bafsk Cave. Remember to re-enter 1F right afterward for the Pass chest.',
+    tip: 'Automatic story unlock at the end of Bafsk Cave. Go back through the launch exit for the Pass chest, then take the warp tile beside it back outside Bafsk.',
   },
   {
     id: 'ach-counterattack',

@@ -10,6 +10,7 @@ import {
   Swords,
 } from 'lucide-react';
 import { BESTIARY } from '../../data/bestiary';
+import { PR_DROP_SYSTEM_NOTE } from '../../data/chestsAndKeywords';
 import { resolveSpoilerText } from '../../lib/spoiler';
 import { CheckBoxRow } from '../ui/CheckBoxRow';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -127,7 +128,7 @@ export function BestiaryView({
               </h1>
               <p className="mt-1 text-xs text-rose-100 sm:text-sm">
                 Complete #001 Leg Eater through{' '}
-                {spoilerSafe ? '#128 Final Boss' : '#128 Emperor (Pandaemonium)'} reference—12 permanent missables + 1.6% rare #124 Iron Giant. Drops roll 100% from 1 table slot (Gil shares the table).
+                {spoilerSafe ? '#128 Final Boss' : '#128 Emperor (Pandaemonium)'} reference—12 permanent missables + 1.6% rare #124 Iron Giant.
               </p>
             </div>
             <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-amber-200">
@@ -149,6 +150,8 @@ export function BestiaryView({
             max={Math.max(stats.total, 1)}
             aria-label="Bestiary completion"
           />
+          <p className="text-xs leading-relaxed text-ink-secondary">{PR_DROP_SYSTEM_NOTE}</p>
+
 
           {/* Permanent Missables & Rare Spawn Watch */}
           {(stats.remainingMissables.length > 0 || stats.remainingRares.length > 0) && (

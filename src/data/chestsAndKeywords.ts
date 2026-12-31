@@ -53,7 +53,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableCount: 0,
     notableLoot: ['Pass (Key)', 'Longsword', 'Longbow'],
     walkthroughStepId: 'step-04-bafsk-cave',
-    notes: 'B1F holds Longsword and Longbow; re-enter 1F right after the Dreadnought launch cutscene to grab the Pass chest.',
+    notes: 'The lower floor holds Longsword and Longbow. After the Dreadnought launches, go back through the launch exit to the upper floor (labeled 1F or B2F on different maps) to get the Pass. The warp tile beside it takes you back outside Bafsk.',
     recovery: 'revisitable',
   },
   {
@@ -130,7 +130,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableCount: 0,
     notableLoot: ['White Mask (Key)', 'Orichalcum', 'Aura / Break / Death / Toad Tomes', 'Flame Shield', 'Flame Armor', 'Power Staff', "Giant's Gloves", 'Betrayal Fang'],
     walkthroughStepId: 'step-11-castle-fynn',
-    notes: '1F (3), 2F (4), 3F (3), 1F Secret Exterior (3), B1F (3), B2F (3), B3F (3), B4F (3), B5F (2 incl. White Mask). Use Ekmet Teloess on 4F NE wall.',
+    notes: '1F (3), 2F (4), 3F (3), 1F Secret Exterior (3), B1F (3), B2F (3), B3F (3), B4F (3), B5F (2 incl. White Mask). Use Ekmet Teloess on 4F NE wall. Teleport and Warp are reported disabled in the Fynn basement (not confirmed in Pixel Remaster) — use the B5F purple warp tile to exit.',
     recovery: 'revisitable',
   },
   {
@@ -299,10 +299,10 @@ export const KEY_TERMS: readonly KeyTermEntry[] = [
     id: 'kw-dragoons',
     term: 'Dragoons',
     order: 7,
-    learnedFrom: 'Gordon (Altair, immediately after Dreadnought) OR Elina (Castle Deist, before Pendant)',
+    learnedFrom: 'Gordon in Altair after the Dreadnought, or Elina when you first meet her on Castle Deist 2F.',
     usedOn: 'Ask Gordon to learn Wyverns. After Castle Palamecia, ask Elina on Castle Deist 2F to get Excalibur and earn Sword of Myth.',
     missable: true,
-    cutoffNote: 'Learn Dragoons before taking the Pendant in Deist Cavern. If you miss it, you can’t earn Memory Lane or get Excalibur from Elina.',
+    cutoffNote: 'Gordon is said to teach it until you get the Wyvern Egg and Elina until you take the Pendant (reported; exact cutoffs not confirmed). Learn it before taking the Pendant to be safe. Missing it blocks Memory Lane and Excalibur.',
     walkthroughStepId: 'step-07-dreadnought',
   },
   {
@@ -1302,4 +1302,4 @@ export const RARE_DROP_FARMING_MATRIX: readonly RareDropFarmTarget[] = [
 ];
 
 export const PR_DROP_SYSTEM_NOTE =
-  'In Pixel Remaster, each enemy with drops gives one reward, which can be an item or Gil. Some rewards are rarer than others. If you want a particular drop from a one-time fight, like Lamia Queen in Altair or a 4F guardian, save before fighting so you can try again.';
+  'In Pixel Remaster, an enemy with a drop table always gives one reward: either an item or Gil. The reported odds for slots 1–8 are 20% / 20% / 20% / 10% / 10% / 10% / 5% / 5% (exact weights not confirmed). Save before a one-time fight if you want a specific drop.';
