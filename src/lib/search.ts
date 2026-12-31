@@ -286,12 +286,12 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
     });
   }
 
-  // 5b. Guest Party Member Dossiers (all 6: Minwu, Josef, Gordon, Leila, Ricard, Leon)
+  // 5b. Guest Party Member Guides (all 6: Minwu, Josef, Gordon, Leila, Ricard, Leon)
   for (const guest of GUEST_DOSSIERS) {
     items.push({
       id: `search-guest-${guest.id}`,
-      title: `Guest Dossier: ${guest.name} (${guest.handedness})`,
-      subtitle: `${guest.role} · HP ${guest.startingStats.hp} / MP ${guest.startingStats.mp} · Default M.Int ${guest.defaultMIntPercent}%`,
+      title: `Guest Guide: ${guest.name} (${guest.handedness})`,
+      subtitle: `${guest.role} · HP ${guest.startingStats.hp} / MP ${guest.startingStats.mp} · Default Magic Interference ${guest.defaultMIntPercent}%`,
       category: 'Key Terms & Growth',
       view: 'keywords',
       targetId: guest.id,
@@ -299,7 +299,7 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
         guest.name,
         guest.role,
         guest.handedness,
-        'guest dossier party member',
+        'guest guide party member',
         guest.joinWindow,
         guest.leaveWindow,
         guest.startingSkills,
@@ -318,11 +318,11 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
     });
   }
 
-  // 5c. Consolidated Magic Interference (M.Int) Table + Breakpoints
+  // 5c. Consolidated Magic Interference Table + Breakpoints
   items.push({
     id: 'search-ref-magic-interference',
-    title: 'Magic Interference (M.Int) Complete Weapons & Armor Table',
-    subtitle: 'Additive PR casting penalties: 0% Unarmed/Masamune/Ribbon/Robes -> 70% Shields/Bows -> 100% Blood Sword/Genji',
+    title: 'Magic Interference Complete Weapons & Armor Table',
+    subtitle: 'Additive Pixel Remaster casting penalties: 0% Unarmed/Masamune/Ribbon/Robes to 70% Shields/Bows and 100% Blood Sword/Genji',
     category: 'Key Terms & Growth',
     view: 'keywords',
     targetId: 'ref-magic-interference',
@@ -355,11 +355,11 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
     });
   }
 
-  // 5d. Stat Growth, Evasion Level vs. Evasion %, Lv.1-16 XP Thresholds & PR Ultima Breakdown
+  // 5d. Stat Growth, Evasion Level vs. Evasion %, Lv.1-16 XP Thresholds & Ultima Breakdown
   items.push({
     id: 'search-ref-stat-growth-xp',
-    title: 'PR Stat Growth, Evasion Level vs. Evasion % & Lv.1–16 Mastery XP Table',
-    subtitle: 'HP/MP >1/10 cumulative loss, Evasion/M.DEF 1,600 XP cap, Skill XP 0->860 thresholds',
+    title: 'Pixel Remaster Stat Growth, Evasion Level vs. Evasion % & Lv.1–16 Mastery XP Table',
+    subtitle: 'HP/MP >1/10 cumulative loss, Evasion & Magic Defense 1,600 XP cap, Skill XP 0–860 thresholds',
     category: 'Key Terms & Growth',
     view: 'keywords',
     targetId: 'ref-stat-growth-xp',
@@ -374,7 +374,7 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
 
   items.push({
     id: 'search-ref-ultima-farming',
-    title: 'PR Ultima Exact Formula (9,316 Max Base) & Rare Drop Farming',
+    title: 'Pixel Remaster Ultima Exact Formula (9,316 Max Base) & Rare Drop Farming',
     subtitle: `${PR_ULTIMA_BREAKDOWN.tierFormula} · ${PR_ULTIMA_BREAKDOWN.baseFormula}`,
     category: 'Key Terms & Growth',
     view: 'keywords',
@@ -412,7 +412,7 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
     view: 'chests',
     targetId: 'ref-rare-drop-farming',
     keywords: [
-      'rare drop farming matrix weighted slot ripper pr verified +20 dragon shield drop only',
+      'rare drop farming matrix weighted slot ripper +20 bonus damage dragon shield drop only',
       PR_DROP_SYSTEM_NOTE,
       ...RARE_DROP_FARMING_MATRIX.map((t) => {
         const resolvedZone = pickText(t.zone, t.spoilerZone, spoilerSafe);

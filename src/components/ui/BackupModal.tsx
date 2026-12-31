@@ -12,6 +12,25 @@ import type { PersistedGuideState } from '../../types/guide';
 
 const UTF8_ENCODER = new TextEncoder();
 
+function toFriendlyBackupError(raw: string): string {
+  if (/exceeds the 1 MB/i.test(raw)) {
+    return 'This backup file is over the 1 MB limit.';
+  }
+  if (/empty/i.test(raw)) {
+    return 'The backup file is empty.';
+  }
+  if (/different guide/i.test(raw)) {
+    return 'This backup belongs to a different guide and cannot be loaded here.';
+  }
+  if (/unsupported save version/i.test(raw)) {
+    return 'This guide cannot load that backup. Try a newer backup file.';
+  }
+  if (/notes exceed/i.test(raw)) {
+    return `Notes in this backup are longer than the ${MAX_NOTES_LENGTH.toLocaleString('en-US')}-character limit.`;
+  }
+  return 'Could not load this backup. Choose an unmodified backup file from this guide.';
+}
+
 interface BackupModalProps {
   open: boolean;
   sessionUid: string | null;
@@ -110,7 +129,9 @@ export function BackupModal({
     } catch (err) {
       setFeedback({
         kind: 'err',
-        text: err instanceof Error ? err.message : 'Unable to export backup JSON.',
+        text: err instanceof Error && err.message.includes('1 MB backup limit')
+          ? 'This backup is over 1 MB. Shorten your notes and try again.'
+          : 'Could not save the backup file.',
       });
     }
   }
@@ -118,11 +139,11 @@ export function BackupModal({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(exportBackupJson(state));
-      setFeedback({ kind: 'ok', text: 'Backup JSON copied to clipboard.' });
+      setFeedback({ kind: 'ok', text: 'Backup text copied to clipboard.' });
     } catch {
       setFeedback({
         kind: 'err',
-        text: 'Clipboard unavailable in this browser context. Use Download Backup instead.',
+        text: 'Clipboard copying is unavailable here. Use Save Backup File instead.',
       });
     }
   }
@@ -130,7 +151,7 @@ export function BackupModal({
   function applyBackup(raw: string) {
     const parsed = parseBackupJson(raw);
     if (!parsed.ok) {
-      setFeedback({ kind: 'err', text: parsed.error });
+      setFeedback({ kind: 'err', text: toFriendlyBackupError(parsed.error) });
       return;
     }
     onReplaceState(parsed.state);
@@ -221,7 +242,7 @@ export function BackupModal({
       >
         <div className="ff2-window-header flex items-center justify-between px-4 py-3">
           <h2 className="font-display text-base font-bold text-white">
-            Save Backup &amp; Rebel Ledger Notes
+            Save Backup &amp; Personal Notes
           </h2>
           <button
             type="button"
@@ -237,28 +258,28 @@ export function BackupModal({
           {/* Export */}
           <section className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-sm font-bold text-ink">Export Progress</h3>
+              <h3 className="font-display text-sm font-bold text-ink">Save Progress Backup</h3>
               <span className="font-mono text-xs text-ink-muted">{checkedCount} items checked</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={handleDownload} className="ff2-btn ff2-btn-primary">
                 <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download JSON Backup</span>
+                <span>Save Backup File</span>
               </button>
               <button type="button" onClick={handleCopy} className="ff2-btn">
                 <Copy className="h-4 w-4" aria-hidden="true" />
-                <span>Copy JSON</span>
+                <span>Copy Backup Text</span>
               </button>
             </div>
           </section>
 
           {/* Import */}
           <section className="space-y-2 border-t ff2-divider pt-4">
-            <h3 className="font-display text-sm font-bold text-ink">Restore Backup</h3>
+            <h3 className="font-display text-sm font-bold text-ink">Load Backup</h3>
             <div className="flex flex-wrap items-center gap-2">
               <label className="ff2-btn cursor-pointer">
                 <FileUp className="h-4 w-4" aria-hidden="true" />
-                <span>Choose JSON File</span>
+                <span>Load Backup File</span>
                 <input
                   type="file"
                   accept="application/json,.json"
@@ -271,9 +292,9 @@ export function BackupModal({
               rows={3}
               value={importText}
               onChange={handleImportTextChange}
-              placeholder="Or paste exported backup JSON here..."
+              placeholder="Or paste saved backup text here..."
               className="ff2-input font-mono text-xs"
-              aria-label="Paste backup JSON"
+              aria-label="Paste saved backup text"
             />
             <button
               type="button"
@@ -281,7 +302,7 @@ export function BackupModal({
               onClick={() => applyBackup(importText)}
               className="ff2-btn ff2-btn-garnet"
             >
-              Restore Pasted JSON
+              Restore Pasted Backup
             </button>
           </section>
 
@@ -305,7 +326,7 @@ export function BackupModal({
               maxLength={MAX_NOTES_LENGTH}
               value={state.notes}
               onChange={(e) => onUpdateNotes(e.target.value)}
-              placeholder="Track weapon/spell proficiency goals, missable bestiary sweeps, or Ultima caster levels..."
+              placeholder="Write down where you left off or what you want to do next…"
               className="ff2-input text-xs"
             />
           </section>

@@ -22,19 +22,19 @@ export const PLAYSTYLE_META: Record<
     label: 'Story / Casual · Zero Missables',
     shortLabel: 'Story',
     description:
-      'All 20 chronological stops, essential key items, and EVERY permanent missable (48 missable chests, 12 missable bestiary entries, 4 missable Key Terms, Blood Sword, Rebel Camp)—zero rare-spawn grinding.',
+      'Follow all 20 stops, collect key items, and get everything you can miss. Includes 48 chests, 12 Bestiary entries, four Key Terms, one weapon, and a location you can’t visit later. No rare enemy hunts required.',
   },
   platinum: {
     label: 'Platinum / Achievements',
     shortLabel: 'Platinum',
     description:
-      'Every requirement for Master of II: all 20 stops, route pickups, 234 chests (48 missable), 15 Key Terms, 128 Bestiary entries (incl. #124 Iron Giant), Excalibur, and 28 achievements.',
+      'Go for Master of II: all 20 stops, route pickups, 234 chests, 15 Key Terms, 128 Bestiary entries (including rare enemies), and all 28 achievements.',
   },
   '100%': {
     label: 'True 100% Completion',
     shortLabel: 'True 100%',
     description:
-      'Everything in Platinum plus all 40 Pixel Remaster Magic Tomes (20 White + 20 Black including Ultima)—1:1 canonical completion count.',
+      'Do everything in Platinum and collect all 40 Pixel Remaster Magic Tomes: 20 White and 20 Black.',
   },
 };
 

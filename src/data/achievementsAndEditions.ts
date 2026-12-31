@@ -45,7 +45,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: false,
     xboxIncluded: true,
     linkedStepId: 'step-07-dreadnought',
-    tip: 'Before triggering this on 5F, double-check all 10 Dreadnought chests (including the hidden 2F Sleep Blade) and #042 Helldiver!',
+    tip: 'Before using Sunfire on the 5F engine, open all 10 Dreadnought chests, including the hidden Sleep Blade on 2F. Find #042 Helldiver before you leave.',
   },
   {
     id: 'ach-a-pirates-mate',
@@ -67,7 +67,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: false,
     xboxIncluded: true,
     linkedStepId: 'step-11-castle-fynn',
-    tip: 'CRITICAL: Visit the Rebel Camp NW of Altair BEFORE finishing this battle, or Adventurous Wayfarer is permanently locked out.',
+    tip: 'Go inside Rebel Camp northwest of Altair before you beat Gottos. If you miss the camp, you can’t earn Adventurous Wayfarer.',
   },
   {
     id: 'ach-last-dragoon',
@@ -78,7 +78,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: false,
     xboxIncluded: true,
     linkedStepId: 'step-14-leviathan',
-    tip: 'Show the Crystal Rod to Ricard on Leviathan 2F. Sweep all 5 Leviathan chests before defeating #073 Roundworm.',
+    tip: 'Show the Crystal Rod to Ricard on Leviathan 2F. Open all five chests before fighting #073 Roundworm.',
   },
   {
     id: 'ach-birth-of-a-wyvern',
@@ -89,7 +89,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: false,
     xboxIncluded: true,
     linkedStepId: 'step-16-pauls-house-blood-sword',
-    tip: 'STOP before using the Pendant on the mirror: ask Paul in Fynn about Cyclone first for the 8 chests including Blood Sword!',
+    tip: 'Before using the Pendant on the mirror, ask Paul in Fynn about Cyclone and open the eight chests in his room, including Blood Sword.',
   },
   {
     id: 'ach-new-palamecia',
@@ -100,7 +100,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: false,
     xboxIncluded: true,
     linkedStepId: 'step-17-cyclone',
-    tip: 'Automatic story unlock after clearing Cyclone 7F. Immediately ask Hilda for the missable Palamecia keyword back at Castle Fynn.',
+    tip: 'Win the fights on Cyclone 7F, then learn the missable Key Term Palamecia from Hilda at Castle Fynn.',
   },
   {
     id: 'ach-allied-offensive',
@@ -111,7 +111,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: false,
     xboxIncluded: true,
     linkedStepId: 'step-18-castle-palamecia',
-    tip: 'Unlocks upon returning to Castle Fynn after Castle Palamecia 8F. Confirm all 17 Palamecia chests & 5 Palamecia bestiary entries first!',
+    tip: 'Earned on returning to Castle Fynn. Before entering the throne room of Castle Palamecia, open all 17 chests and find all five missable enemies.',
   },
   {
     id: 'ach-wars-end',
@@ -122,7 +122,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: false,
     xboxIncluded: true,
     linkedStepId: 'step-20-pandaemonium',
-    tip: 'Clear save adds a star and resumes outside Jade Passage—safe for post-clear cleanup of revisitable Final Citadel/Jade checks.',
+    tip: 'Your cleared save has a star and starts outside Jade Passage. You can go back for anything still available in Jade Passage or the Final Citadel.',
   },
   {
     id: 'ach-sword-of-myth',
@@ -133,7 +133,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: true,
     xboxIncluded: true,
     linkedStepId: 'step-19-excalibur-jade-passage',
-    tip: 'MISSABLE if you skipped the Dragoons keyword! After Castle Palamecia, return to Castle Deist 2F and ask Elina about Dragoons.',
+    tip: 'Learn Dragoons before you take the Pendant. Then return to Castle Deist 2F after Castle Palamecia and ask Elina about Dragoons.',
   },
   {
     id: 'ach-memory-lane',
@@ -144,7 +144,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: true,
     xboxIncluded: true,
     linkedStepId: 'step-18-castle-palamecia',
-    tip: '4 terms are permanently missable: Dragoons (before Pendant), Ultima Tome (Gordon before White Mask), Cyclone (before entering Cyclone), and Palamecia (before finishing Castle Palamecia).',
+    tip: 'Four terms can be missed. Learn Dragoons before taking the Pendant, Ultima Tome from Gordon before opening White Mask, Cyclone before entering the storm, and Palamecia before finishing Castle Palamecia.',
   },
   {
     id: 'ach-weapon-tactics',
@@ -155,7 +155,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: false,
     xboxIncluded: true,
     linkedStepId: 'step-20-pandaemonium',
-    tip: 'Attack Rank 7 high-Defense foes (Mythril Golem, Blue Dragon) from the back row with a weak weapon or Healing Staff; 4x Weapon Boost speeds this dramatically.',
+    tip: 'Attack Rank 7 enemies with high Defense, such as Mythril Golem or Blue Dragon. Fight from the back row with a weak weapon or use Healing Staff. The 4× Weapon Boost setting makes this faster.',
   },
   {
     id: 'ach-magic-tactics',
@@ -166,7 +166,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: false,
     xboxIncluded: true,
     linkedStepId: 'step-20-pandaemonium',
-    tip: 'Cast Cure or Sap repeatedly on your own party in auto-battle, and ALWAYS trigger the final Lv.15 -> Lv.16 level-up IN BATTLE (not in the menu) so the trophy pops cleanly.',
+    tip: 'Cast Cure or Sap on your party in auto-battle. Make sure you go from Lv.15 to Lv.16 in battle, not from the field menu, so the trophy unlocks.',
   },
   {
     id: 'ach-apprentice-warrior',
@@ -227,7 +227,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: true,
     xboxIncluded: true,
     linkedStepId: 'step-20-pandaemonium',
-    tip: '12 permanently missable entries (7 pre-Cyclone World Map + 5 Cyclone/Palamecia) plus ultra-rare #124 Iron Giant (1.6% on Final Citadel 5F–7F, not hidden 5F Masamune room).',
+    tip: 'Find seven missable enemies on land and at sea before the Cyclone, and five in the Cyclone and Castle Palamecia. Iron Giant is not missable, but has a 1.6% encounter rate on Final Citadel 5F–7F. It does not appear in the hidden Masamune room.',
   },
   {
     id: 'ach-thrifty-spender',
@@ -288,7 +288,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: true,
     xboxIncluded: true,
     linkedStepId: 'step-20-pandaemonium',
-    tip: 'The 48 missable chests are Altair (1), Dreadnought (10), Leviathan (5), Paul\'s House (8), Cyclone (7), and Castle Palamecia (17). Key-item chests DO count; Ultima Tome crystal does NOT.',
+    tip: 'The 48 missable chests are in Altair (1), Dreadnought (10), Leviathan (5), Paul’s House (8), Cyclone (7), and Castle Palamecia (17). Chests with key items count. The Ultima Tome crystal doesn’t.',
   },
   {
     id: 'ach-adventurous-wayfarer',
@@ -299,7 +299,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     missable: true,
     xboxIncluded: true,
     linkedStepId: 'step-10-coliseum-rebel-camp',
-    tip: 'MISSABLE! Visit Rebel Camp (NW of Altair) BEFORE retaking Castle Fynn, visit Gatrea/Altair/Paloom/Poft BEFORE Ultima Tome, and do not skip optional Chocobo Forest south of Kashuan Keep.',
+    tip: 'Visit Rebel Camp northwest of Altair before retaking Castle Fynn. Go inside Gatrea, Altair, Paloom, and Poft before taking the Ultima Tome. Also visit the Chocobo Forest south of Kashuan Keep.',
   },
 ];
 
@@ -313,41 +313,41 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     title: 'Soul of Rebirth Epilogue & Machanon',
     editions: 'GBA Dawn of Souls · PSP 20th Anniversary · Legacy Mobile',
     pixelRemasterStatus: 'NOT in Pixel Remaster',
-    details: 'A postgame epilogue campaign starring four guest party members through the Unknown Cave, the town of Machanon, the Chamber of the Seal (Ultima Weapon), and the Unknown Palace / Arubboth. Exclusive gear (Wyvern Lance, Wild Rose sword, Stardust Rod, Bracers) and Machanon shops do not exist in Pixel Remaster.',
+    details: 'After the ending, four returning characters explore the Unknown Cave, Machanon, the Chamber of the Seal (Ultima Weapon), and the Unknown Palace (Arubboth). Machanon shops and exclusive gear such as Wyvern Lance, Wild Rose (sword), Stardust Rod, and Bracers are not in Pixel Remaster.',
   },
   {
     id: 'delta-arcane-labyrinth',
     title: 'Arcane Labyrinth, Arcane Sanctuary & Ultimate Weapons',
     editions: 'PSP 20th Anniversary · Legacy Mobile',
     pixelRemasterStatus: 'NOT in Pixel Remaster',
-    details: 'Procedural bonus dungeon driven by 45 Key Terms culminating in Phrekyos and Deumion (mutually exclusive Revive/Destroy Tomes), rewarding nine character-specific ultimate weapons (Ragnarok, Artemis Bow, Gigantaxe, Longinus, Staff of Light, Dragon Claws, Gungnir, Dancing Dagger, Abel\'s Lance). Absent from Pixel Remaster.',
+    details: 'Use 45 Key Terms to explore the bonus dungeon and reach Phrekyos and Deumion. You can choose either Revive Tome or Destroy Tome, not both. The nine character weapons are Ragnarok, Artemis Bow, Gigantaxe, Longinus, Staff of Light, Dragon Claws, Gungnir, Dancing Dagger, and Abel’s Lance. None are in Pixel Remaster.',
   },
   {
     id: 'delta-snowcraft-concentration',
     title: 'Snowcraft Concentration (Toad Match) Minigame',
-    editions: 'WonderSwan · PS1 Origins · GBA Dawn of Souls · PSP 20th Anniversary',
+    editions: 'WonderSwan · PlayStation Origins · GBA Dawn of Souls · PSP 20th Anniversary',
     pixelRemasterStatus: 'Removed in Pixel Remaster (No Minigame Trophy)',
-    details: 'The hidden 4x4 panel-matching game triggered on the Snowcraft (yielding Masamune/Genji gear in Lv.16 Toad Mode on older ports) was removed in Pixel Remaster. Unlike FF I PR\'s 15-Puzzle, FF II PR has NO minigame trophy.',
+    details: 'The Snowcraft opens a hidden 4×4 matching game in older editions. With Toad Lv.16, you can win Masamune or Genji gear. The game is not in Final Fantasy II Pixel Remaster, so there is no minigame trophy like the 15-Puzzle trophy in Final Fantasy I Pixel Remaster.',
   },
   {
     id: 'delta-guest-auto-unequip',
-    title: 'Guest Party Member Auto-Unequip',
+    title: 'Gear After a Guest Leaves',
     editions: 'Pixel Remaster Exclusive Improvement',
     pixelRemasterStatus: 'Active in Pixel Remaster',
-    details: 'In Pixel Remaster, whenever a temporary guest leaves the party, all equipped gear is automatically returned to your inventory—zero risk of losing rare equipment. On Famicom/Origins/GBA/PSP, leaving gear on guests removes it from the main party (though GBA/PSP carries it into Soul of Rebirth).',
+    details: 'In Pixel Remaster, guests return all equipped gear to your inventory when they leave. In Famicom, PlayStation Origins, GBA, and PSP, remove anything you want to keep. On GBA and PSP, Minwu, Josef, and Ricard bring the gear they are wearing into Soul of Rebirth.',
   },
   {
     id: 'delta-magic-interference-and-stats',
-    title: 'Restored Magic Interference & Removed Stat-Down Penalties',
+    title: 'Magic Interference and Stat Growth',
     editions: 'Pixel Remaster vs. Famicom / GBA / PSP',
     pixelRemasterStatus: 'Active in Pixel Remaster',
-    details: 'Pixel Remaster removes Famicom/PS1 stat-down penalties (raising Strength no longer lowers Intelligence), fixes mid-battle HP/MP growth and the Ultima Tome bug, and restores visible Magic Interference on weapons and shields (which GBA/PSP had disabled).',
+    details: 'In Pixel Remaster, gaining Strength no longer lowers Intelligence as it did on Famicom and PlayStation Origins. Healing in battle no longer cancels HP or MP growth. Ultima damage adds up weapon and spell levels, and weapons and shields once again show their Magic Interference, unlike on GBA and PSP.',
   },
   {
     id: 'delta-shop-prices-and-boosts',
-    title: 'PR Shop Price Tweaks & Boost Menu',
+    title: 'Pixel Remaster Shop Prices & Boost Menu',
     editions: 'Pixel Remaster (All Platforms)',
     pixelRemasterStatus: 'Active in Pixel Remaster',
-    details: 'Cross costs 80 Gil (50 in GBA/PSP) and Axe in Paloom/Poft costs 100 Gil (150 in GBA/PSP). Dragon Shield is strictly drop-only (#122 Blue / #123 Red Dragon). Config -> Boost adds 0x–4x Gil/Skill/Attribute multipliers, Encounter Toggle, and Compensatory HP without disabling any trophies.',
+    details: 'Cross costs 80 Gil (50 on GBA and PSP), and Axe costs 100 Gil in Paloom and Poft (150 on GBA and PSP). Only #122 Blue Dragon and #123 Red Dragon drop Dragon Shield. In Config, use Boost to set 0×–4× Gil, skill, and stat growth, toggle encounters, or turn on Compensatory HP. These options do not disable trophies.',
   },
 ];

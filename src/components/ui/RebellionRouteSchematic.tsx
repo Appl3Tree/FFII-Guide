@@ -131,7 +131,7 @@ export function RebellionRouteSchematic({
         viewBox="0 0 980 564"
         className="h-auto w-full min-w-[700px] select-none"
         role="img"
-        aria-label="Verified Final Fantasy II Progression and Point-of-No-Return Schematic showing all 20 chronological stops and crimson PONR markers"
+        aria-label="Final Fantasy II route map showing all 20 stops in order and crimson cutoff markers"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -170,13 +170,13 @@ export function RebellionRouteSchematic({
 
         {/* Header */}
         <text x="28" y="38" fontSize="14.5" className="svg-title">
-          VERIFIED FF II PROGRESSION &amp; POINT-OF-NO-RETURN SCHEMATIC
+          FF II ROUTE &amp; POINT-OF-NO-RETURN OVERVIEW
         </text>
         <text x="952" y="38" fontSize="10.5" textAnchor="end" className="svg-mono">
-          SCHEMATIC ROUTE · NOT A GEOGRAPHIC MAP
+          STEP-BY-STEP ROUTE · NOT A GEOGRAPHIC MAP
         </text>
         <text x="28" y="58" fontSize="11" className="svg-subtitle">
-          20 Chronological Stops · 234 Pixel Remaster Chests (48 Missable) · Select any stop to jump straight to its dossier
+          20 Story Stops · 234 Pixel Remaster Chests (48 Missable) · Select any stop to jump straight to its guide
         </text>
         <line
           x1="28"
@@ -239,7 +239,7 @@ export function RebellionRouteSchematic({
             : isDone
               ? 'svg-node-box svg-node-done'
               : ponr
-                ? 'svg-node-box svg-node-ponr'
+                ? 'svg-node-box svg-node-cutoff'
                 : 'svg-node-box';
 
           const orderTag = `#${String(step.order).padStart(2, '0')}`;
@@ -266,7 +266,7 @@ export function RebellionRouteSchematic({
               }}
             >
               <title>
-                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/234 chests${ponr ? ' · PERMANENT PONR' : ''}`}
+                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/234 chests${ponr ? ' · PERMANENT CUTOFF' : ''}`}
               </title>
 
               <rect
@@ -279,7 +279,7 @@ export function RebellionRouteSchematic({
                 className={boxClass}
               />
 
-              {/* Top Row: Phase Orb + Order Tag + Optional Crimson PONR Badge */}
+              {/* Top Row: Phase Orb + Order Tag + Optional Crimson Cutoff Badge */}
               <circle cx={x + 13} cy={y + 15} r="4.5" className={phaseOrbClass(step.phaseTag)} />
               <text x={x + 23} y={y + 19} fontSize="10" className="svg-mono">
                 {orderTag}
@@ -288,21 +288,21 @@ export function RebellionRouteSchematic({
               {ponr && (
                 <g aria-hidden="true">
                   <rect
-                    x={x + NODE_W - 46}
+                    x={x + NODE_W - 50}
                     y={y + 7}
-                    width="38"
+                    width="42"
                     height="15"
                     rx="4"
-                    className="svg-ponr-badge"
+                    className="svg-cutoff-badge"
                   />
                   <text
-                    x={x + NODE_W - 27}
+                    x={x + NODE_W - 29}
                     y={y + 17.5}
                     fontSize="8.5"
                     textAnchor="middle"
-                    className="svg-ponr-text"
+                    className="svg-cutoff-text"
                   >
-                    PONR
+                    CUTOFF
                   </text>
                 </g>
               )}
@@ -340,11 +340,11 @@ export function RebellionRouteSchematic({
           opacity="0.55"
         />
 
-        <rect x="28" y="516" width="38" height="16" rx="4" className="svg-ponr-badge" />
-        <text x="47" y="527" fontSize="8.5" textAnchor="middle" className="svg-ponr-text">
-          PONR
+        <rect x="28" y="516" width="42" height="16" rx="4" className="svg-cutoff-badge" />
+        <text x="49" y="527" fontSize="8.5" textAnchor="middle" className="svg-cutoff-text">
+          CUTOFF
         </text>
-        <text x="72" y="528" fontSize="10.5" className="svg-subtitle">
+        <text x="76" y="528" fontSize="10.5" className="svg-subtitle">
           One-Time / Cutoff
         </text>
 

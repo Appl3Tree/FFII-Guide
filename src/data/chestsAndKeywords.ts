@@ -282,7 +282,7 @@ export const KEY_TERMS: readonly KeyTermEntry[] = [
     term: 'Sunfire',
     order: 5,
     learnedFrom: 'Cid in Poft (ask Airship after Bafsk Cave)',
-    usedOn: 'King of Fynn in Altair SE room (teaches Goddess\'s Bell)',
+    usedOn: 'Ask the King of Fynn in Altair’s northeast room to learn Goddess’s Bell.',
     missable: false,
     walkthroughStepId: 'step-04-bafsk-cave',
   },
@@ -290,7 +290,7 @@ export const KEY_TERMS: readonly KeyTermEntry[] = [
     id: 'kw-goddess-bell',
     term: "Goddess's Bell",
     order: 6,
-    learnedFrom: 'King of Fynn (Altair SE room, ask Sunfire)',
+    learnedFrom: 'Ask the King of Fynn about Sunfire in Altair’s northeast room.',
     usedOn: 'Josef in Salamand (recruits him), Giant Beaver on Snow Cavern B5F (reveals hidden wall)',
     missable: false,
     walkthroughStepId: 'step-05-snowcraft-snow-cavern',
@@ -300,9 +300,9 @@ export const KEY_TERMS: readonly KeyTermEntry[] = [
     term: 'Dragoons',
     order: 7,
     learnedFrom: 'Gordon (Altair, immediately after Dreadnought) OR Elina (Castle Deist, before Pendant)',
-    usedOn: 'Gordon (teaches Wyverns); Elina in Castle Deist 2F after Castle Palamecia -> grants Excalibur (Sword of Myth)!',
+    usedOn: 'Ask Gordon to learn Wyverns. After Castle Palamecia, ask Elina on Castle Deist 2F to get Excalibur and earn Sword of Myth.',
     missable: true,
-    cutoffNote: 'MUST learn before obtaining the Pendant / completing Deist Cavern—missing it permanently locks out Memory Lane AND Excalibur!',
+    cutoffNote: 'Learn Dragoons before taking the Pendant in Deist Cavern. If you miss it, you can’t earn Memory Lane or get Excalibur from Elina.',
     walkthroughStepId: 'step-07-dreadnought',
   },
   {
@@ -348,7 +348,7 @@ export const KEY_TERMS: readonly KeyTermEntry[] = [
     learnedFrom: 'Gordon (Castle Fynn, ask Mysidia BEFORE opening White Mask chest)',
     usedOn: 'Mysidia library NPCs (lore; required to learn for Memory Lane trophy)',
     missable: true,
-    cutoffNote: 'MUST ask Gordon about Mysidia BEFORE collecting the White Mask in Castle Fynn B5F!',
+    cutoffNote: 'Ask Gordon about Mysidia before opening the White Mask chest on Castle Fynn B5F.',
     walkthroughStepId: 'step-11-castle-fynn',
   },
   {
@@ -356,9 +356,9 @@ export const KEY_TERMS: readonly KeyTermEntry[] = [
     term: 'Cyclone',
     order: 13,
     learnedFrom: 'Hilda or Gordon (Castle Fynn, after Cyclone appears)',
-    usedOn: 'Paul in SW Fynn house -> opens secret cache with 8 missable chests including Blood Sword!',
+    usedOn: 'Ask Paul in southwest Fynn to open his hidden room, with eight missable chests including Blood Sword.',
     missable: true,
-    cutoffNote: 'CRITICAL: Learn Cyclone and ask Paul BEFORE using Pendant on 3F mirror / entering Cyclone—locks Blood Sword & 8 chests!',
+    cutoffNote: 'Learn Cyclone and open Paul’s eight chests before using the Pendant on Castle Fynn’s 3F mirror.',
     walkthroughStepId: 'step-16-pauls-house-blood-sword',
   },
   {
@@ -368,7 +368,7 @@ export const KEY_TERMS: readonly KeyTermEntry[] = [
     learnedFrom: 'Hilda (Castle Fynn, after defeating Cyclone 7F boss)',
     usedOn: 'Rebellion NPCs (lore; required to learn for Memory Lane trophy)',
     missable: true,
-    cutoffNote: 'MUST learn from Hilda after the Cyclone and BEFORE completing Castle Palamecia 8F!',
+    cutoffNote: 'Learn Palamecia from Hilda after the Cyclone and before entering the Castle Palamecia throne room on 8F.',
     walkthroughStepId: 'step-17-cyclone',
   },
   {
@@ -402,14 +402,14 @@ export const GROWTH_TIPS: readonly GrowthTipEntry[] = [
   },
   {
     id: 'growth-ultima-scaling',
-    title: 'Verified PR Ultima Formula (Why Extra Spells Help!)',
+    title: 'Pixel Remaster Ultima Formula (Why Extra Spells Help)',
     category: 'Magic & Ultima',
-    summary: 'Pixel Remaster fixed Famicom\'s Ultima bug: damage scales off the direct SUM of all 8 weapon/shield tracks + all 16 spell slots (empty slots = 0).',
+    summary: 'Ultima damage scales from the sum of all eight weapon and shield tracks plus all 16 spell slots (empty slots count as 0).',
     details: [
       'Formula: Levels = Sum(All 8 Weapon/Shield Levels incl. Unarmed & Shield) + Sum(All 16 Magic Slots incl. Ultima; empty slots = 0). Tier = floor(Levels / 24).',
       'Base Damage = Ultima Level x (Tier + floor(Tier / 2))^2 + 100; all-target divides Base by 4; random bonus adds 0...(Base mod 256); 5% critical hit doubles Base.',
       'Learning extra spells NEVER dilutes Ultima—each learned Lv.1 spell adds +1 toward the next 24-level Tier (max 384 Levels -> Tier 16 -> 9,316 base single-target damage).',
-      'Ultima is the ONLY spell in PR that completely ignores Magic Defense AND Magic Interference—even a heavy-armor knight casts it at full power.',
+      'Ultima is the only spell in Pixel Remaster that completely ignores Magic Defense and Magic Interference, so even a heavy-armor knight casts it at full power.',
       'Only 1 Ultima Tome exists in the entire game; forgetting it permanently deletes it.',
     ],
   },
@@ -426,21 +426,21 @@ export const GROWTH_TIPS: readonly GrowthTipEntry[] = [
   },
   {
     id: 'growth-armor-weight-evasion',
-    title: 'Armor Weight, Evasion & PR Mid-Battle HP Growth',
+    title: 'Armor Weight, Evasion & Mid-Battle HP Growth',
     category: 'Stats & Evasion',
-    summary: 'Evasion is king in FF II: high Agility + low-Weight armor + Shield skill makes late-game bosses whiff completely.',
+    summary: 'High Agility, low-Weight armor, and Shield skill let you dodge most late-game physical hits.',
     details: [
       'Every armor piece has a hidden Weight that subtracts directly from Evasion%. Ribbon (Wt 0), Black Garb (Wt 0), Cuirasses (Wt 5), Power Sash (Wt 5), and Power Armlet (Wt 3) preserve 99% Evasion far better than Genji Armor (Wt 79).',
-      'Shields carry 0 Weight and boost Evasion multiplier as Shield skill rises—Reaching 8x99% Evasion completely nullifies the final boss\'s HP-draining melee.',
-      'PR HP/MP Growth Fix: Growth tracks CUMULATIVE HP/MP lost across the fight, so healing mid-battle never spoils HP/MP gains.',
-      'Stat-down penalties from the Famicom/PS1 original are completely removed in Pixel Remaster, and Config -> Boost (0x–4x, No Encounters, Compensatory HP) does NOT disable trophies.',
+      'Shields carry 0 Weight and raise your Evasion level as Shield skill grows. Reaching 8×99% Evasion lets you dodge almost every hit from the final boss\'s HP-draining melee.',
+      'Mid-Battle HP/MP Growth: Pixel Remaster tracks cumulative HP and MP lost across the fight, so healing mid-battle never spoils HP or MP gains.',
+      'Stat-down penalties from the Famicom and PlayStation Origins versions are removed in Pixel Remaster, and Config -> Boost (0×–4×, No Encounters, Compensatory HP) does not disable trophies.',
     ],
   },
   {
     id: 'growth-guests-pr',
     title: 'Temporary Guests Auto-Unequip in Pixel Remaster',
     category: 'Guest Characters',
-    summary: 'Leaving guests (Minwu, Josef, Gordon, Leila, Ricard) automatically return all equipped gear to your inventory in PR.',
+    summary: 'Temporary guests (Minwu, Josef, Gordon, Leila, and Ricard) return all equipped gear to your inventory automatically in Pixel Remaster.',
     details: [
       'Unlike Famicom, Origins, GBA Dawn of Souls, and PSP 20th Anniversary, you CANNOT lose equipped items when a temporary guest departs in Pixel Remaster.',
       'Leila brings a Gold Hairpin (AGI +10, 0% M.Int) BOTH times she joins—giving you two free Gold Hairpins by midgame.',
@@ -492,13 +492,11 @@ export const GUEST_DOSSIERS: readonly GuestDossier[] = [
     startingEquipment: ['Staff (5% M.Int)', 'Copper Cuirass (1% M.Int)'],
     carriedItems: ['Conch Shell (casts Shell 16)', 'Ether'],
     defaultMIntPercent: 6,
-    defaultMIntNote: '6% total M.Int (Staff 5% + Copper Cuirass 1%) — already near-optimal caster loadout.',
-    buildAdvice:
-      'Keep Minwu in the Back Row and abuse his 16 pre-leveled spells to carry Act 1. Level his Teleport (Lv.1 -> Lv.3+) to safely farm Fynn #105 Captains early for Golden Armor, Toad Tomes, and Gil while Firion/Maria/Guy build core skills.',
+    defaultMIntNote: '6% total Magic Interference (Staff 5% + Copper Cuirass 1%) — already well suited for casting.',
+    buildAdvice: 'Keep Minwu in the back row and rely on his 16 starting spells through Act 1. Raise his Teleport (Lv.1 to Lv.3 or higher) if you want quick dungeon exits or want to farm #105 Captains in Fynn for Golden Armor, Toad Tomes, and Gil while Firion, Maria, and Guy build skills.',
     prAutoReturnNote:
       'Pixel Remaster auto-unequips all gear safely back into your inventory when Minwu departs — zero risk of losing equipped items.',
-    soulOfRebirthWarning:
-      'GBA / PSP Soul of Rebirth ONLY: Minwu leads the epilogue party and inherits his stats, spells, and equipped gear. Do NOT strip him if playing GBA/PSP for Soul of Rebirth (PR has no Soul of Rebirth).',
+    soulOfRebirthWarning: 'GBA / PSP Soul of Rebirth only: Minwu leads the epilogue party and keeps his stats, spells, and equipped gear. Do not remove his gear if you are playing GBA or PSP for Soul of Rebirth (Pixel Remaster does not include Soul of Rebirth).',
     walkthroughStepId: 'step-02-gatrea-fynn-ring',
   },
   {
@@ -524,9 +522,8 @@ export const GUEST_DOSSIERS: readonly GuestDossier[] = [
     startingEquipment: ['Leather Cap (2% M.Int)', 'Leather Armor (4% M.Int)', 'Leather Gloves (4% M.Int)'],
     carriedItems: ['Garlic', 'Potion'],
     defaultMIntPercent: 10,
-    defaultMIntNote: '10% total M.Int (Unarmed 0% + full Leather 10%) — low Weight keeps Evasion intact.',
-    buildAdvice:
-      'Leave both hands empty so Unarmed Lv.2 hits at full 2-hit ATK (equipping a shield or weapon halves Unarmed ATK). Keep lightweight leather/cuirass gear to preserve Evasion; skip teaching expensive spell tomes in PR.',
+    defaultMIntNote: '10% total Magic Interference (Unarmed 0% + full Leather set 10%) — light Weight preserves his Evasion.',
+    buildAdvice: 'Leave both hands empty so Unarmed Lv.2 deals full two-hit damage (holding a shield or weapon halves Unarmed Attack). Keep lightweight leather or cuirass gear to protect Evasion, and skip teaching expensive spell tomes in Pixel Remaster.',
     prAutoReturnNote:
       'Pixel Remaster auto-returns all equipped gear when Josef leaves after Borghen — no need to unequip him mid-dungeon.',
     soulOfRebirthWarning:
@@ -552,7 +549,7 @@ export const GUEST_DOSSIERS: readonly GuestDossier[] = [
     },
     startingSkills: 'All 8 weapon & shield tracks uniform Lv.2 (lowest guest starting HP at 128)',
     startingSpells: [],
-    spellNote: 'Balanced 22 INT/SPR/MAG looks caster-friendly on paper, but his default gear creates a massive 154% M.Int trap.',
+    spellNote: 'Balanced 22 Intelligence, Spirit, and Magic look caster-friendly, but his starting gear adds up to 154% Magic Interference.',
     startingEquipment: [
       'Spear (40% M.Int)',
       'Bronze Shield (70% M.Int)',
@@ -561,13 +558,11 @@ export const GUEST_DOSSIERS: readonly GuestDossier[] = [
     ],
     carriedItems: ['Potion x2'],
     defaultMIntPercent: 154,
-    defaultMIntNote: '154% M.Int TRAP (Spear 40% + Bronze Shield 70% + Bronze Armor 20% + Bronze Gloves 24%) — zeroes out INT/SPR unless re-geared!',
-    buildAdvice:
-      'Never use Gordon as a spellcaster in his default armor (154% M.Int floors INT/SPR to 0). Either keep him in the Back Row with a Bow or strip the Bronze set/Shield for Knife/Staff + Cuirass if casting Blink/Cure. Remember to talk to him IMMEDIATELY after his 1st departure in Altair to learn missable Dragoons!',
+    defaultMIntNote: '154% Magic Interference trap (Spear 40% + Bronze Shield 70% + Bronze Armor 20% + Bronze Gloves 24%) — cuts effective Intelligence and Spirit to 0 until you change his gear.',
+    buildAdvice: 'Do not cast spells in Gordon\'s default armor (154% Magic Interference floors Intelligence and Spirit to 0). Keep him in the back row with a bow, or swap out the Bronze set and shield for a knife or staff and a cuirass if casting Blink or Cure. Talk to him right after his first departure in Altair to learn the missable Dragoons Key Term.',
     prAutoReturnNote:
       'Pixel Remaster auto-unequips Gordon on both departures (post-Dreadnought and Coliseum B1F).',
-    soulOfRebirthWarning:
-      'GBA / PSP Soul of Rebirth ONLY: Gordon does NOT enter Soul of Rebirth (Scott joins instead), though leaving gear on him on Famicom/GBA/PSP permanently removes it from the main party.',
+    soulOfRebirthWarning: 'GBA / PSP Soul of Rebirth only: Gordon does not join Soul of Rebirth (Scott joins instead), and leaving gear on him on Famicom, GBA, or PSP removes it from the main party.',
     walkthroughStepId: 'step-06-kashuan-keep-chocobo',
   },
   {
@@ -587,9 +582,9 @@ export const GUEST_DOSSIERS: readonly GuestDossier[] = [
       spr: 10,
       mag: 10,
     },
-    startingSkills: 'PR: Knife Lv.4, Sword Lv.4, Bow Lv.3 (all others Lv.1; Evasion 2x59%) · Famicom was 2/2/2 & 150 HP / 26 AGI',
-    startingSpells: ['Thunder 4 (PR / PSP; Thunder 2 in Famicom)'],
-    spellNote: 'PR/PSP upgrades Leila to Thunder Lv.4 (plus 248 HP / 35 MP / 36 AGI) compared to older Famicom guides listing Thunder Lv.2.',
+    startingSkills: 'Pixel Remaster: Knife Lv.4, Sword Lv.4, Bow Lv.3 (all others Lv.1; Evasion 2×59%). Famicom started at 2/2/2 with 150 HP and 26 Agility.',
+    startingSpells: ['Thunder 4 (Pixel Remaster & PSP; Thunder 2 in Famicom)'],
+    spellNote: 'Pixel Remaster and PSP give Leila Thunder Lv.4 (plus 248 HP, 35 MP, and 36 Agility) instead of Famicom\'s Thunder Lv.2.',
     startingEquipment: [
       'Dagger (5% M.Int)',
       'Longsword (50% M.Int)',
@@ -598,13 +593,11 @@ export const GUEST_DOSSIERS: readonly GuestDossier[] = [
     ],
     carriedItems: ['Longbow (70% M.Int)'],
     defaultMIntPercent: 56,
-    defaultMIntNote: '56% M.Int while holding Longsword (50%); drop Longsword to Dagger-only (6% M.Int) when casting Thunder Lv.4.',
-    buildAdvice:
-      'LEFT-HANDED — place her primary weapon in the Left Hand! Because she joins TWICE with fresh gear, you gain TWO free Gold Hairpins (AGI +10, Lightning resist, 0% M.Int). Great Back Row Thunder Lv.4 or Longbow support across Deist, Castle Fynn, and Cave of Mysidia.',
+    defaultMIntNote: '56% Magic Interference while holding Longsword (50%); drop the Longsword to Dagger only (6%) when casting Thunder Lv.4.',
+    buildAdvice: 'Left-Handed: put her main weapon in her Left Hand. Because she joins twice with fresh gear, you earn two free Gold Hairpins (+10 Agility, Lightning resistance, 0% Magic Interference). She works well in the back row with Thunder Lv.4 or a Longbow across Deist, Castle Fynn, and Cave of Mysidia.',
     prAutoReturnNote:
       'Pixel Remaster auto-returns all equipped items on both departures (post-Lamia Queen and Leviathan) — keeping both Gold Hairpins effortless.',
-    soulOfRebirthWarning:
-      'GBA / PSP Note: Leila is NOT part of the Soul of Rebirth roster, so on older non-PR ports you MUST strip her gear before entering Leviathan\'s whirlpool.',
+    soulOfRebirthWarning: 'GBA / PSP note: Leila is not in Soul of Rebirth, so on older editions remove her gear before entering Leviathan.',
     walkthroughStepId: 'step-08-paloom-ship-castle-deist',
   },
   {
@@ -624,7 +617,7 @@ export const GUEST_DOSSIERS: readonly GuestDossier[] = [
       spr: 26,
       mag: 5,
     },
-    startingSkills: 'PR: Sword Lv.7, Spear Lv.7, Shield Lv.4 (all others Lv.1; Evasion 2x56%, M.DEF 2x48%)',
+    startingSkills: 'Pixel Remaster: Sword Lv.7, Spear Lv.7, Shield Lv.4 (all others Lv.1; Evasion 2×56%, Magic Defense 2×48%)',
     startingSpells: [],
     spellNote: 'Knows no spells (5 MP / 5 MAG) — high-STR melee Dragoon with immediate 7-hit Sword/Spear proficiency.',
     startingEquipment: [
@@ -636,9 +629,8 @@ export const GUEST_DOSSIERS: readonly GuestDossier[] = [
     ],
     carriedItems: [],
     defaultMIntPercent: 238,
-    defaultMIntNote: '238% total M.Int & 56 total Armor Weight — heavy default plate slows his Evasion growth.',
-    buildAdvice:
-      'Immediately replace heavy Knight\'s Armor (Wt 26) and Giant\'s Gloves (Wt 17) with Power Sash (Wt 5, STR +10) and Power Armlet (Wt 3, STR +10) looted right inside Leviathan so his Shield Lv.4 + Evasion catches up fast. Teach only spare utility buffs (Blink/Berserk) if desired.',
+    defaultMIntNote: '238% total Magic Interference and 56 total Armor Weight — heavy starting plate slows down his Evasion growth.',
+    buildAdvice: 'Swap out Knight\'s Armor (Weight 26) and Giant\'s Gloves (Weight 17) right away for Power Sash (Weight 5, +10 Strength) and Power Armlet (Weight 3, +10 Strength) found inside Leviathan so his Shield Lv.4 and Evasion climb quickly. Only teach spare support buffs like Blink or Berserk if you want them.',
     prAutoReturnNote:
       'Pixel Remaster auto-returns all equipped gear when Ricard leaves on Castle Palamecia 8F.',
     soulOfRebirthWarning:
@@ -662,11 +654,10 @@ export const GUEST_DOSSIERS: readonly GuestDossier[] = [
       spr: 16,
       mag: 32,
     },
-    startingSkills:
-      'PR: Axe Lv.8, Sword Lv.7, Spear Lv.6, Staff Lv.5, Knife Lv.4, Bow Lv.3, Unarmed Lv.2, Shield Lv.2 (older FC/GBA tables shift +1)',
+    startingSkills: 'Pixel Remaster: Axe Lv.8, Sword Lv.7, Spear Lv.6, Staff Lv.5, Knife Lv.4, Bow Lv.3, Unarmed Lv.2, Shield Lv.2 (older Famicom and GBA tables shift +1)',
     startingSpells: [],
     spellNote:
-      'Knows ZERO spells (0/16 slots filled). Empty spell slots contribute 0 to PR Ultima — his high weapon skills only help Ultima if you intentionally fill and level magic slots!',
+      'Knows zero spells (0 of 16 slots filled). Empty spell slots contribute 0 to Pixel Remaster Ultima, so his high weapon skills only pay off for Ultima if you teach and train spells.',
     startingEquipment: [
       'Flame Sword (50% M.Int)',
       'Poison Axe (50% M.Int)',
@@ -676,9 +667,8 @@ export const GUEST_DOSSIERS: readonly GuestDossier[] = [
     ],
     carriedItems: [],
     defaultMIntPercent: 320,
-    defaultMIntNote: '320% total M.Int & 92 total Armor Weight — catastrophic spell penalty AND severe Evasion drag!',
-    buildAdvice:
-      'LEFT-HANDED — put his primary weapon (Blood Sword, Rune Axe, or Excalibur) in his Left Hand! Strip Diamond Armor (Wt 47) & Diamond Gloves (Wt 27) immediately for Ribbon + Black Garb / Power Sash + Power Armlet + Aegis Shield so his Evasion climbs fast. Save Mysidian Tower 10F +10 stat crystals if you want to boost him right after joining. Only hand him Ultima if you plan to level a full suite of spells (empty slots = 0).',
+    defaultMIntNote: '320% total Magic Interference and 92 total Armor Weight — severe casting penalty and heavy Evasion drag.',
+    buildAdvice: 'Left-Handed: put his main weapon (Blood Sword, Rune Axe, or Excalibur) in his Left Hand. Remove Diamond Armor (Weight 47) and Diamond Gloves (Weight 27) right away for Ribbon, Black Garb or Power Sash, Power Armlet, and Aegis Shield so his Evasion grows quickly. Save the Mysidian Tower 10F +10 stat crystals if you want to boost him after he joins. Only teach him Ultima if you plan to level a full set of spells.',
     prAutoReturnNote:
       'Permanent Act 4 ally — never leaves again after joining, so invest endgame weapons, Ribbons, and Jade Passage B3F waterfall spells freely.',
     soulOfRebirthWarning:
@@ -709,7 +699,7 @@ export const MAGIC_INTERFERENCE_WEAPONS: readonly MagicInterferenceRow[] = [
     items: "All Knives (incl. Ripper, Cat Claws), Staff, Mage's Staff, Wizard's Staff, Healing Staff, Diamond Mace",
     mIntPercent: 5,
     tier: 'caster-safe',
-    whyItMatters: 'Premier caster weapons in PR; dual-wielding two 5% pieces still keeps total hand M.Int at just 10%.',
+    whyItMatters: 'Best caster weapons in Pixel Remaster; holding two 5% weapons keeps total hand Magic Interference at just 10%.',
   },
   {
     id: 'mint-weapon-20',
@@ -754,7 +744,7 @@ export const MAGIC_INTERFERENCE_WEAPONS: readonly MagicInterferenceRow[] = [
     items: 'All Bows (2H) & ALL Shields (Buckler -> Aegis Shield)',
     mIntPercent: 70,
     tier: 'crippling',
-    whyItMatters: 'Biggest PR vs. GBA/PSP trap: shields were 0% M.Int on GBA/PSP but are restored to 70% in Pixel Remaster!',
+    whyItMatters: 'Biggest difference from GBA and PSP: shields had 0% Magic Interference on GBA and PSP, but Pixel Remaster restores them to 70%.',
   },
   {
     id: 'mint-weapon-100',
@@ -787,7 +777,7 @@ export const MAGIC_INTERFERENCE_ARMOR: readonly MagicInterferenceRow[] = [
     mIntPercent: 1,
     weightNote: 'Wt 0–5',
     tier: 'caster-safe',
-    whyItMatters: 'Best hybrid & evasion body pieces in PR: high physical DEF with virtually zero M.Int or Weight penalty.',
+    whyItMatters: 'Strong hybrid and evasion body pieces in Pixel Remaster: solid Defense with almost no Magic Interference or Weight penalty.',
   },
   {
     id: 'mint-armor-2',
@@ -968,21 +958,21 @@ export const PR_STAT_GROWTH_RULES: readonly StatGrowthRule[] = [
     stat: 'HP (Cap 9,999) & Stamina',
     trigger: 'Cumulative HP damage taken during battle',
     prThreshold: 'Cumulative HP lost > 1/10 of Max HP',
-    notes: 'PR tracks CUMULATIVE damage lost across the fight — mid-battle Cure/Potions do NOT spoil HP or Stamina gains! Higher Stamina increases the size of each HP gain (plus optional Config -> Compensatory HP every 10 battles).',
+    notes: 'Pixel Remaster tracks cumulative damage lost across the fight, so healing mid-battle with Cure or Potions does not cancel HP or Stamina gains. Higher Stamina increases each HP gain, and Config -> Boost offers optional Compensatory HP every 10 battles.',
   },
   {
     id: 'stat-mp-magic',
     stat: 'MP (Cap 999) & Magic',
     trigger: 'Cumulative MP spent on casts or lost to drain (Sap/Osmose/Swap)',
     prThreshold: 'Cumulative MP lost > 1/10 of Max MP',
-    notes: 'Mid-battle Ethers or Osmose refills do NOT cancel PR MP/Magic rolls. Higher Magic increases the size of each MP gain.',
+    notes: 'Refilling MP mid-battle with Ethers or Osmose does not cancel MP or Magic growth rolls. Higher Magic increases each MP gain.',
   },
   {
     id: 'stat-strength',
     stat: 'Strength (STR)',
     trigger: 'Selecting the physical Attack command in battle',
     prThreshold: 'Scales with Attack uses per battle',
-    notes: 'No stat-down penalty in PR (raising STR never lowers INT like Famicom/PS1). Dual-wielding or attacking high-DEF foes stacks uses safely.',
+    notes: 'There is no stat-down penalty in Pixel Remaster (raising Strength never lowers Intelligence as it did on Famicom and PlayStation Origins). Dual-wielding or attacking high-Defense foes stacks Attack uses safely.',
   },
   {
     id: 'stat-intelligence',
@@ -1180,7 +1170,7 @@ export const REUSABLE_CAST_WEAPONS: readonly ReusableCastWeaponEntry[] = [
     targetScope: 'Attack Target (Equipped)',
     acquisition: 'Chest: Castle Palamecia 4F (one-visit) · Drop: #121 Green Dragon',
     droppedByNos: ['121'],
-    tacticalNote: 'NOT an Item-menu cast — equip and physically Attack allies (or non-Undead foes) to heal ~30–60 HP/hit (scales with Front Row, Haste, & Berserk). Best Weapon Tactics training tool in PR!',
+    tacticalNote: 'Not an Item-menu cast: equip it and physically Attack allies (or non-Undead foes) to heal about 30–60 HP per hit (scales with Front Row, Haste, and Berserk). Great tool for training Weapon Tactics.',
   },
 ];
 
@@ -1202,7 +1192,7 @@ export const RARE_DROP_FARMING_MATRIX: readonly RareDropFarmTarget[] = [
     id: 'farm-lamia-queen',
     targetName: '#113 Lamia Queen',
     bestiaryNos: ['113'],
-    farmItems: ['Ribbon (earliest in PR!)', 'Protect Ring', 'Diamond Cuirass', 'Gold Hairpin', "Sage's Wisdom"],
+    farmItems: ['Ribbon (earliest chance!)', 'Protect Ring', 'Diamond Cuirass', 'Gold Hairpin', 'Sage\'s Wisdom'],
     zone: 'Altair story boss (earliest save-reset farm!), Castle Palamecia 6F chest, Final Citadel',
     spoilerZone: 'Altair story boss (earliest save-reset farm!), Castle Palamecia 6F chest, Pandaemonium',
     encounterRate: 'Story boss in Act 2 · Random encounter in Final Citadel',
@@ -1220,25 +1210,25 @@ export const RARE_DROP_FARMING_MATRIX: readonly RareDropFarmTarget[] = [
     encounterRate: 'Standard endgame encounter (1F–5F)',
     cutoff: 'Revisitable anytime in Act 4 / post-clear',
     recovery: 'revisitable',
-    tactics: 'Safest, fastest repeatable Ribbon & Thunder Spear farm in PR. Weak to Fire (1,290 HP) — melts to Fire/Flare/Excalibur.',
+    tactics: 'Safest, fastest repeatable Ribbon and Thunder Spear farm in Pixel Remaster. Weak to Fire (1,290 HP) — falls quickly to Fire, Flare, or Excalibur.',
   },
   {
     id: 'farm-blue-dragon',
     targetName: '#122 Blue Dragon',
     bestiaryNos: ['122'],
-    farmItems: ['Dragon Shield (DROP-ONLY in PR!)', 'Dragon Armor', 'Holy Lance', "Wizard's Staff", 'Betrayal Fang'],
+    farmItems: ['Dragon Shield (drop-only)', 'Dragon Armor', 'Holy Lance', 'Wizard\'s Staff', 'Betrayal Fang'],
     zone: 'Jade Passage B2F (Cat Claws chest) & Final Citadel 5F / 8F–10F',
     spoilerZone: 'Jade Passage B2F (Cat Claws chest) & Pandaemonium 5F / 8F–10F',
     encounterRate: 'Guaranteed chest ambush + common endgame encounter',
     cutoff: 'Revisitable anytime in Act 4 / post-clear',
     recovery: 'revisitable',
-    tactics: 'One of only TWO sources of Dragon Shield in PR (no chest exists). Weak to Poison (Scourge / Wizard\'s Staff); absorbs Lightning.',
+    tactics: 'One of only two sources of Dragon Shield in Pixel Remaster (no chest holds it). Weak to Poison (Scourge or Wizard\'s Staff); absorbs Lightning.',
   },
   {
     id: 'farm-red-dragon',
     targetName: '#123 Red Dragon',
     bestiaryNos: ['123'],
-    farmItems: ['Dragon Shield (DROP-ONLY in PR!)', 'Dragon Armor', 'Holy Lance', 'Black Garb', "Hermes's Shoes"],
+    farmItems: ['Dragon Shield (drop-only)', 'Dragon Armor', 'Holy Lance', 'Black Garb', 'Hermes\'s Shoes'],
     zone: 'Jade Passage B4F (Yoichi Bow chest) & Final Citadel 5F / 10F',
     spoilerZone: 'Jade Passage B4F (Yoichi Bow chest) & Pandaemonium 5F / 10F',
     encounterRate: 'Guaranteed chest ambush + endgame encounter',
@@ -1274,13 +1264,13 @@ export const RARE_DROP_FARMING_MATRIX: readonly RareDropFarmTarget[] = [
     id: 'farm-gottos',
     targetName: '#033 Gottos',
     bestiaryNos: ['033'],
-    farmItems: ['Ripper (PR-verified +20/hit)', 'Haste Tome', "Bacchus's Wine (exclusive drop)"],
+    farmItems: ['Ripper (+20 bonus damage/hit)', 'Haste Tome', 'Bacchus\'s Wine (exclusive drop)'],
     zone: 'Castle Fynn 4F boss, Mysidian Tower 8F chest, Cyclone, Castle Palamecia',
     spoilerZone: 'Castle Fynn 4F boss, Mysidian Tower 8F chest, Cyclone, Castle Palamecia',
     encounterRate: 'Story/chest boss + Cyclone/Palamecia encounters',
     cutoff: 'Repeatable farming closes after Castle Palamecia 8F',
     recovery: 'permanent-missable',
-    tactics: 'Only drop source of Ripper (PR-verified +20 DEF-ignoring bonus damage per hit, 5% M.Int) and Bacchus\'s Wine. Save-reset Castle Fynn 4F or farm Cyclone/Palamecia.',
+    tactics: 'Only drop source of Ripper (+20 fixed bonus damage per hit ignoring Defense, 5% Magic Interference) and Bacchus\'s Wine. Save-reset Castle Fynn 4F or farm Cyclone and Castle Palamecia.',
   },
   {
     id: 'farm-four-door-guardians',
@@ -1312,4 +1302,4 @@ export const RARE_DROP_FARMING_MATRIX: readonly RareDropFarmTarget[] = [
 ];
 
 export const PR_DROP_SYSTEM_NOTE =
-  'Pixel Remaster Drop Rule: Every enemy with a drop table always drops ONE item weighted across its drop slots (not independent % rolls per item). Save before one-time bosses (Altair Lamia Queen, 4F Guardians) if targeting a specific slot. Ripper\'s +20/hit bonus damage (ignoring DEF) is PR verified — ignore older Famicom guides claiming it was bugged.';
+  'In Pixel Remaster, each enemy with drops gives one reward, which can be an item or Gil. Some rewards are rarer than others. If you want a particular drop from a one-time fight, like Lamia Queen in Altair or a 4F guardian, save before fighting so you can try again.';

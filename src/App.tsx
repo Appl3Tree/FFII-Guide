@@ -194,16 +194,22 @@ export default function App() {
     return null;
   }, [orderedSteps, companion.playstyle, state.checked]);
 
-  // Publish local-only companion telemetry for the FF-Guides Portal Hub
+  const hideUpcomingGateTitle = Boolean(
+    nextGate && spoilerSafe && currentStep && nextGate.stepOrder > currentStep.order,
+  );
+
+  // Publish local-only companion progress for the FF-Guides Portal Hub
   useEffect(() => {
     const currentLabel = currentStep
       ? `Step #${String(currentStep.order).padStart(2, '0')} · ${currentStep.title}`
       : 'All 20 Walkthrough Stops Cleared';
     const nextCutoff = nextGate
-      ? `${nextGate.title} (${nextGate.remaining} remaining)`
+      ? hideUpcomingGateTitle
+        ? `Upcoming cutoff at Step #${String(nextGate.stepOrder).padStart(2, '0')} (${nextGate.remaining} remaining)`
+        : `${nextGate.title} (${nextGate.remaining} remaining)`
       : 'All Cutoff Gates Cleared';
     publishTelemetry(currentLabel, nextCutoff);
-  }, [currentStep, nextGate, publishTelemetry]);
+  }, [currentStep, nextGate, hideUpcomingGateTitle, publishTelemetry]);
 
   const navItems: readonly NavItem[] = useMemo(() => {
     const stepsDone = orderedSteps.filter((s) => Boolean(state.checked[s.checkId])).length;
@@ -307,7 +313,7 @@ export default function App() {
       {/* Main Wild Rose Command Menu */}
       <nav aria-label="Guide sections" className="ff2-window p-2.5">
         <p className="px-2 pb-2 font-display text-[11px] font-bold uppercase tracking-widest text-gold">
-          Wild Rose Ledger
+          Guide Menu
         </p>
         <ul className="space-y-1">
           {navItems.map((item) => {
@@ -342,11 +348,11 @@ export default function App() {
         </ul>
       </nav>
 
-      {/* Next PONR / Cutoff Gate Quick Status */}
+      {/* Next Cutoff Gate Quick Status */}
       {nextGate ? (
         <div
           className={`space-y-2 rounded-lg p-3 text-xs ${
-            nextGate.isOneTimeDungeon ? 'ff2-gate-ponr' : 'ff2-gate-pending'
+            nextGate.isOneTimeDungeon ? 'ff2-gate-cutoff' : 'ff2-gate-pending'
           }`}
         >
           <p className="flex items-center gap-1.5 font-bold text-ink">
@@ -368,7 +374,9 @@ export default function App() {
             <span>{nextGate.isPermanentPonr ? 'Next Point of No Return' : 'Next Cutoff Gate'}</span>
           </p>
           <p className="text-ink-secondary">
-            Step #{String(nextGate.stepOrder).padStart(2, '0')}: {nextGate.title}
+            {hideUpcomingGateTitle
+              ? `Upcoming cutoff at Step #${String(nextGate.stepOrder).padStart(2, '0')}`
+              : `Step #${String(nextGate.stepOrder).padStart(2, '0')}: ${nextGate.title}`}
           </p>
           <button
             type="button"
@@ -589,7 +597,7 @@ export default function App() {
             <Suspense
               fallback={
                 <div className="ff2-window p-6 text-center font-mono text-xs text-ink-muted">
-                  Loading Wild Rose ledger section…
+                  Loading guide section…
                 </div>
               }
             >

@@ -432,20 +432,22 @@ for (const target of RARE_DROP_FARMING_MATRIX) {
   );
 }
 
-// Exact Esuna Lv.7/Lv.8 KO, Basuna no-penalty, & Ripper PR-verified assertions
+// Exact Esuna Lv.7/Lv.8 KO, Basuna no-penalty, & Ripper +20/hit fact assertions
 assert.ok(
   /Lv\.7\s+KO/i.test(TOME_BY_ID['tome-white-esuna'].effect) &&
     /Lv\.8\s+KO/i.test(TOME_BY_ID['tome-white-esuna'].effect),
   'tome-white-esuna must document both Lv.7 single-target KO and Lv.8 all-target KO!',
 );
 assert.ok(
-  /NO all-target tier penalty/i.test(TOME_BY_ID['tome-white-basuna'].effect),
-  'tome-white-basuna must document that it has no all-target tier penalty in PR!',
+  /no penalty for targeting the whole party|no all-target tier penalty/i.test(
+    TOME_BY_ID['tome-white-basuna'].effect,
+  ),
+  'tome-white-basuna must document that targeting the whole party has no tier penalty!',
 );
 assert.ok(
-  /PR Verified/i.test(ITEM_BY_ID['item-weapon-ripper'].effect) &&
-    /\+20/.test(ITEM_BY_ID['item-weapon-ripper'].effect),
-  'item-weapon-ripper must include PR-verified +20/hit note!',
+  /\+20/.test(ITEM_BY_ID['item-weapon-ripper'].effect) &&
+    /ignoring Defense/i.test(ITEM_BY_ID['item-weapon-ripper'].effect),
+  'item-weapon-ripper must document its +20 damage per hit ignoring Defense!',
 );
 
 // 5. Walkthrough Steps: EXACT 20 chronological stops summing to 234 chests & 48 missable chests

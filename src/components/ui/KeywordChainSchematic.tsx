@@ -83,7 +83,7 @@ export function KeywordChainSchematic({
             markerHeight="6"
             orient="auto"
           >
-            <path d="M 0 1 L 7 4 L 0 7 z" className="svg-ponr-badge" />
+            <path d="M 0 1 L 7 4 L 0 7 z" className="svg-cutoff-badge" />
           </marker>
         </defs>
 
@@ -245,14 +245,14 @@ export function KeywordChainSchematic({
                     width="54"
                     height="15"
                     rx="4"
-                    className="svg-ponr-badge"
+                    className="svg-cutoff-badge"
                   />
                   <text
                     x={x + NODE_W - 35}
                     y={y + 16.5}
                     fontSize="8.5"
                     textAnchor="middle"
-                    className="svg-ponr-text"
+                    className="svg-cutoff-text"
                   >
                     MISSABLE
                   </text>
@@ -318,10 +318,10 @@ export function KeywordChainSchematic({
             className="svg-kw-missable"
           />
           <text x="42" y="394" fontSize="11" className="svg-title">
-            #07 DRAGOONS -&gt; EXCALIBUR (SWORD OF MYTH)
+            #07 DRAGOONS → EXCALIBUR (SWORD OF MYTH)
           </text>
           <text x="42" y="411" fontSize="10" className="svg-subtitle">
-            Learn before Deist Pendant -&gt; Ask Elina after Castle Palamecia
+            Learn before Deist Pendant · Ask Elina after Castle Palamecia
           </text>
         </g>
 
@@ -360,10 +360,10 @@ export function KeywordChainSchematic({
             className="svg-kw-missable"
           />
           <text x="510" y="394" fontSize="11" className="svg-title">
-            #13 CYCLONE -&gt; PAUL&apos;S SECRET CACHE &amp; BLOOD SWORD
+            #13 CYCLONE → PAUL&apos;S SECRET CACHE &amp; BLOOD SWORD
           </text>
           <text x="510" y="411" fontSize="10" className="svg-subtitle">
-            Ask Paul in SW Fynn BEFORE boarding Wyvern · Unlocks 8 Missable Chests!
+            Ask Paul in SW Fynn before using the mirror · Unlocks 8 missable chests
           </text>
         </g>
 

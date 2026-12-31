@@ -36,9 +36,9 @@ interface AuthSyncModalProps {
 }
 
 const STATUS_LABELS: Record<SyncStatus, string> = {
-  'local-only': 'Local Browser Storage Only',
-  'signed-out': 'Signed Out (Local Storage Active)',
-  syncing: 'Syncing with Cloud...',
+  'local-only': 'Saved on This Device Only',
+  'signed-out': 'Signed Out (Saved on This Device)',
+  syncing: 'Syncing with Cloud Account...',
   synced: 'Synced Across Devices',
   conflict: 'Sync Conflict Needs Resolution',
   error: 'Sync Error',
@@ -205,9 +205,9 @@ export function AuthSyncModal({
 
           {!firebaseEnabled ? (
             <div className="ff2-panel-muted space-y-2 p-4 text-sm text-ink-secondary">
-              <p className="font-semibold text-ink">Local Browser Save Active</p>
+              <p className="font-semibold text-ink">Saved on This Device</p>
               <p className="text-xs leading-relaxed">
-                Every checklist item, preference, and personal note is saved automatically on this device. You can also move progress between devices anytime using the Backup &amp; Export window.
+                Every checklist item, setting, and personal note is saved automatically on this device. You can move progress between devices anytime using the Backup window.
               </p>
             </div>
           ) : user ? (
@@ -215,10 +215,10 @@ export function AuthSyncModal({
               <div className="ff2-panel space-y-1.5 p-3.5 text-sm">
                 <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
                   <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="font-semibold">Connected Account</span>
+                  <span className="font-semibold">Connected Cloud Account</span>
                 </div>
                 <p className="font-mono text-xs text-ink">
-                  {user.email ?? user.displayName ?? user.uid}
+                  {user.email ?? user.displayName ?? 'Signed-in account'}
                 </p>
                 <p className="text-xs text-ink-muted">
                   Checklist progress, theme, Spoiler-Safe mode, and notes sync automatically across devices. Focus mode and playstyle choice stay tailored per device.

@@ -450,7 +450,7 @@ export function ChestsAndItemsView({
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="ff2-panel space-y-1 p-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-ink-secondary">Total PR Chests</span>
+                    <span className="font-semibold text-ink-secondary">Total Pixel Remaster Chests</span>
                     <span className="font-mono font-bold text-ink">
                       {totals.doneChests} / {totals.totalChests}
                     </span>
@@ -535,10 +535,10 @@ export function ChestsAndItemsView({
             <>
               <div className="ff2-panel-muted p-3 text-xs">
                 <p className="font-display text-sm font-bold text-ink">
-                  Reusable Battle-Cast Weapons (8) &amp; Rare Drop Farming Matrix (10 Targets)
+                  Weapons That Cast Spells &amp; Where to Find Rare Gear
                 </p>
                 <p className="mt-0.5 leading-relaxed text-ink-secondary">
-                  All 7 Item-menu reusable PR spell-casting weapons (no need to equip!), the attack-triggered Healing Staff, and the 10-target endgame farming guide with exact cutoffs and Ripper PR-verified +20/hit confirmation.
+                  Seven weapons cast spells from the Item menu without being equipped. Healing Staff works when you attack. The rare gear guide covers 10 targets, including how to get Ripper for +20 bonus damage per hit.
                 </p>
               </div>
               <div className="relative">
@@ -737,10 +737,10 @@ export function ChestsAndItemsView({
             <div className="ff2-window-header flex flex-wrap items-center justify-between gap-2 px-3.5 py-3.5 sm:px-5">
               <div className="space-y-0.5">
                 <h2 className="font-display text-base font-bold text-white">
-                  All 8 Reusable Battle-Cast Weapons (0 MP Free-Cast Reference)
+                  All 8 Weapons with Free Battle Effects
                 </h2>
                 <p className="text-xs text-rose-100">
-                  Item-menu weapon casts are reusable in PR and do NOT need to be equipped! Healing Staff is attack-triggered.
+                  Item-menu weapon casts are reusable in Pixel Remaster and do not need to be equipped. Healing Staff heals when you attack with it.
                 </p>
               </div>
               <span className="font-mono text-[11px] text-amber-200">
@@ -852,14 +852,14 @@ export function ChestsAndItemsView({
             <div className="ff2-window-header flex flex-wrap items-center justify-between gap-2 px-3.5 py-3.5 sm:px-5">
               <div className="space-y-0.5">
                 <h2 className="font-display text-base font-bold text-white">
-                  10-Target Rare Drop &amp; Unique Endgame Farming Matrix
+                  Where to Find Rare Gear: 10 Targets
                 </h2>
                 <p className="text-xs text-rose-100">
-                  Operational PR farm zones, permanent cutoffs, and chest-only vs. drop-only distinction (Dragon Shield = drop-only; Masamune = hidden chest).
+                  Find out where to look and when you can no longer return. Dragon Shield comes only from enemy drops; Masamune is in a hidden chest.
                 </p>
               </div>
               <span className="font-mono text-[11px] text-amber-200">
-                Ripper +20/hit PR Verified
+                Ripper: +20 Bonus Damage / Hit
               </span>
             </div>
 

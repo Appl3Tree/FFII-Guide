@@ -11,21 +11,21 @@ const RECOVERY_CONFIG: Record<
   { label: string; shortLabel: string; hint: string; className: string }
 > = {
   'permanent-missable': {
-    label: 'Permanent Missable',
+    label: 'Permanently Missable',
     shortLabel: 'Missable',
-    hint: 'Locked out forever after its one-time dungeon or story trigger closes.',
+    hint: 'You cannot come back for this after the cutoff.',
     className: 'recovery-missable',
   },
   'pre-cyclone-cutoff': {
-    label: 'Pre-Cyclone Cutoff',
-    shortLabel: 'Pre-Cyclone',
-    hint: 'Must be completed before collecting the Ultima Tome / triggering the Cyclone.',
+    label: 'Act 3 Cutoff',
+    shortLabel: 'Act 3 Cutoff',
+    hint: 'Must be completed before a major world change partway through Act 3.',
     className: 'recovery-cyclone',
   },
   revisitable: {
-    label: 'Revisitable',
-    shortLabel: 'Revisitable',
-    hint: 'Can still be revisited later in the run, including from a cleared save outside Jade Passage.',
+    label: 'Can Return',
+    shortLabel: 'Can Return',
+    hint: 'You can come back for this later.',
     className: 'recovery-revisitable',
   },
   'gba-psp-bonus': {

@@ -105,7 +105,7 @@ export function CommandPalette({
             aria-activedescendant={activeOptionId}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 20 stops, 128 monsters, 40 tomes, 15 key terms, 234 chests, or Blood Sword..."
+            placeholder="Search locations, enemies, items, or spells…"
             className="w-full rounded bg-transparent px-1.5 py-0.5 text-sm text-white placeholder:text-rose-100/75 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             aria-label="Search Final Fantasy II guide"
           />
@@ -136,10 +136,7 @@ export function CommandPalette({
               aria-label="Search results"
               className="px-4 py-10 text-center text-sm text-ink-muted"
             >
-              No guide entries matched &ldquo;{deferredQuery}&rdquo;. Try a monster like{' '}
-              <span className="font-mono">#124</span>, a keyword like{' '}
-              <span className="font-mono">Cyclone</span>, or gear like{' '}
-              <span className="font-mono">Blood Sword</span>.
+              No guide entries matched &ldquo;{deferredQuery}&rdquo;. Try Goblin, Wild Rose, or Cure.
             </div>
           ) : (
             <ul id={listboxId} className="space-y-1" role="listbox" aria-label="Search results">

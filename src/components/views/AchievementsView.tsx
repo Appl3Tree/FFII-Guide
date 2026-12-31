@@ -112,7 +112,7 @@ export function AchievementsView({
               Achievements, Trophies &amp; Edition Differences
             </h1>
             <p className="text-xs text-rose-100 sm:text-sm">
-              Complete 28 Pixel Remaster achievements (27 on Xbox omitting Master of II; no Snowcraft minigame trophy in PR) plus verified GBA Soul of Rebirth &amp; PSP Arcane Labyrinth deltas.
+              All 28 Pixel Remaster achievements (27 on Xbox omitting Master of II; no Snowcraft minigame trophy) plus GBA Soul of Rebirth &amp; PSP Arcane Labyrinth edition differences.
             </p>
           </div>
 
@@ -315,7 +315,7 @@ export function AchievementsView({
                 <RecoveryBadge status="gba-psp-bonus" compact />
               </div>
               <p className="font-mono text-[11px] font-semibold text-gold">
-                {delta.editions} · PR: {delta.pixelRemasterStatus}
+                {delta.editions} · Pixel Remaster: {delta.pixelRemasterStatus}
               </p>
               <p className="text-xs leading-relaxed text-ink-secondary">{delta.details}</p>
             </article>

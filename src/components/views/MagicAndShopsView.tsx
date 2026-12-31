@@ -234,7 +234,7 @@ export function MagicAndShopsView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <strong className="font-display text-sm text-ink">
                 {platform === 'gba-psp'
-                  ? 'PR Magic Interference vs. GBA / PSP & Ultima Scaling'
+                  ? 'Pixel Remaster Magic Interference vs. GBA / PSP & Ultima Scaling'
                   : 'Pixel Remaster Magic Interference & Ultima Scaling'}
               </strong>
               <span className="font-mono font-bold text-gold">
@@ -242,7 +242,7 @@ export function MagicAndShopsView({
               </span>
             </div>
             <p className="leading-relaxed text-ink-secondary">
-              Any hero can learn up to <strong className="text-ink">16 spells</strong> (MP cost = current spell Lv.1–16; forgetting resets a spell to Lv.1, and <strong className="text-ink">Ultima Tome</strong> is 1-of-1 from Mysidian Tower 10F). Pixel Remaster restores <strong className="text-ink">Magic Interference</strong> on weapons, shields (70%), and heavy armor—give casters Unarmed (0%), Knives/Staves (5%), Robes/Ribbons (0%), or Cuirasses (1%). <strong className="text-ink">Ultima</strong> ignores both M.DEF and M.Int: <span className="font-mono text-ink">Levels = Σ8 weapons/shield + Σ16 spell slots (empty = 0)</span>, <span className="font-mono text-ink">Tier = floor(Levels/24)</span>, <span className="font-mono text-ink">Base = Lv × (Tier + floor(Tier/2))² + 100</span> (all-target ÷4; 5% crit ×2; <strong className="text-ink">9,316</strong> max base at all Lv.16).
+              Any party member can learn up to <strong className="text-ink">16 spells</strong> (MP cost equals the spell&apos;s current level; forgetting resets a spell to Lv.1, and there is only one <strong className="text-ink">Ultima Tome</strong> on Mysidian Tower 10F). Pixel Remaster restores <strong className="text-ink">Magic Interference</strong> on weapons, shields (70%), and heavy armor—give casters Unarmed (0%), Knives or Staves (5%), Robes or Ribbons (0%), or Cuirasses (1%). <strong className="text-ink">Ultima</strong> ignores both Magic Defense and Magic Interference: <span className="font-mono text-ink">Levels = Σ8 weapons/shield + Σ16 spell slots (empty = 0)</span>, <span className="font-mono text-ink">Tier = floor(Levels/24)</span>, <span className="font-mono text-ink">Base = Lv × (Tier + floor(Tier/2))² + 100</span> (all-target ÷4; 5% crit ×2; <strong className="text-ink">9,316</strong> max base at all Lv.16).
             </p>
           </div>
 
@@ -252,7 +252,7 @@ export function MagicAndShopsView({
                 <span className="flex flex-wrap items-center gap-2">
                   <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                   <span>
-                    Exact PR Cure Breakpoints: Esuna (Lv.7 Single / Lv.8 All-Target KO!) &amp; Basuna (No Penalty) + Barrier Tiers
+                    What Each Level Cures: Esuna &amp; Basuna
                   </span>
                 </span>
                 <span className="ff2-details-chevron font-mono text-[11px] text-ink-muted">▾</span>
@@ -317,7 +317,7 @@ export function MagicAndShopsView({
                   </table>
                 </div>
                 <p className="leading-relaxed text-ink-secondary">
-                  <strong className="text-ink">Key PR Spell Rules:</strong>{' '}
+                  <strong className="text-ink">Key Pixel Remaster Spell Rules:</strong>{' '}
                   <strong className="text-ink">Barrier</strong> grants resistances per successful hit in fixed order (<span className="font-mono text-ink">1 Changeable · 2 Fire · 3 Spectral · 4 Lightning · 5 Instant Death · 6 Poison · 7 Psychic · 8 Ice</span>).{' '}
                   <strong className="text-ink">Berserk</strong> stacks ATK without removing player control.{' '}
                   <strong className="text-ink">Toad</strong> causes enemies to flee (forfeiting drops!) and cures frogged allies; <strong className="text-ink">Mini</strong> also cures shrunk allies.{' '}

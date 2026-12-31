@@ -26,12 +26,12 @@ export function PreCutoffGateCard({
   const shellClass = safeToAdvance
     ? 'ff2-gate-safe'
     : isOneTimeDungeon
-      ? 'ff2-gate-ponr'
+      ? 'ff2-gate-cutoff'
       : 'ff2-gate-pending';
 
   return (
     <section
-      aria-label={`Before you advance gate: ${gate.title}`}
+      aria-label={`Before you continue: ${gate.title}`}
       className={`rounded-lg p-3.5 transition-colors ${shellClass}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -89,7 +89,7 @@ export function PreCutoffGateCard({
         <details className="ff2-details mt-3">
           <summary>
             <span>
-              Completed Gate Checks ({completedIds.length}) — click to review or undo
+              Completed Checks ({completedIds.length})
             </span>
             <ChevronDown className="ff2-details-chevron h-4 w-4 shrink-0" aria-hidden="true" />
           </summary>

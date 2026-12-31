@@ -62,7 +62,7 @@ export function SyncConflictModal({ conflict, onResolve }: SyncConflictModalProp
 
         <div className="space-y-4 overflow-y-auto p-5 text-sm">
           <p className="text-ink-secondary">
-            Your browser and cloud save both have different checklist items marked. Choose how you want to reconcile them.
+            This device and your cloud account have different checklist items marked. Choose how you want to combine them.
           </p>
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -79,7 +79,7 @@ export function SyncConflictModal({ conflict, onResolve }: SyncConflictModalProp
                   </p>
                   <ul className="mt-1 max-h-28 list-disc space-y-0.5 overflow-y-auto pl-4 text-xs text-ink-muted">
                     {conflict.onlyLocalIds.slice(0, 12).map((id) => (
-                      <li key={id}>{PROGRESS_LABELS[id] ?? id}</li>
+                      <li key={id}>{PROGRESS_LABELS[id] ?? 'Checklist item'}</li>
                     ))}
                     {conflict.onlyLocalIds.length > 12 && (
                       <li>+{conflict.onlyLocalIds.length - 12} more</li>
@@ -102,7 +102,7 @@ export function SyncConflictModal({ conflict, onResolve }: SyncConflictModalProp
                   </p>
                   <ul className="mt-1 max-h-28 list-disc space-y-0.5 overflow-y-auto pl-4 text-xs text-ink-muted">
                     {conflict.onlyCloudIds.slice(0, 12).map((id) => (
-                      <li key={id}>{PROGRESS_LABELS[id] ?? id}</li>
+                      <li key={id}>{PROGRESS_LABELS[id] ?? 'Checklist item'}</li>
                     ))}
                     {conflict.onlyCloudIds.length > 12 && (
                       <li>+{conflict.onlyCloudIds.length - 12} more</li>

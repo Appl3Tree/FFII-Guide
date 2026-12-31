@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   Compass,
   KeyRound,
   Package,
@@ -124,7 +125,9 @@ export function RebellionHubView({
       title: 'Missable Chests',
       done: metrics.missableChestsDone,
       total: metrics.missableChestsTotal,
-      detail: 'Altair (1) · Dreadnought (10) · Leviathan (5) · Paul\'s Cache (8) · Cyclone (7) · Palamecia (17)',
+      detail: spoilerSafe
+        ? 'The walkthrough shows where to find all 48 chests you can miss.'
+        : 'Altair (1) · Dreadnought (10) · Leviathan (5) · Paul\'s Cache (8) · Cyclone (7) · Palamecia (17)',
       view: 'chests' as const,
       progressClass: 'ff2-progress-crimson',
     },
@@ -133,7 +136,9 @@ export function RebellionHubView({
       title: 'Missable Bestiary',
       done: metrics.missableBestiaryDone,
       total: metrics.missableBestiaryTotal,
-      detail: '7 Pre-Cyclone Overworld/Sea + 5 Cyclone & Castle Palamecia entries (+ 1.6% #124 Iron Giant)',
+      detail: spoilerSafe
+        ? '12 permanently missable enemies across the World Map and one-time dungeons.'
+        : '7 Pre-Cyclone Overworld/Sea + 5 Cyclone & Castle Palamecia entries (+ 1.6% #124 Iron Giant)',
       view: 'bestiary' as const,
       progressClass: 'ff2-progress-crimson',
     },
@@ -142,7 +147,9 @@ export function RebellionHubView({
       title: 'Missable Key Terms',
       done: metrics.missableKeyTermsDone,
       total: metrics.missableKeyTermsTotal,
-      detail: 'Dragoons (Excalibur), Ultima Tome, Cyclone (Paul\'s Cache & Blood Sword), Palamecia',
+      detail: spoilerSafe
+        ? 'Learn these four terms in time for Memory Lane.'
+        : 'Dragoons (Excalibur), Ultima Tome, Cyclone (Paul\'s Cache & Blood Sword), Palamecia',
       view: 'keywords' as const,
       progressClass: 'ff2-progress-gold',
     },
@@ -151,12 +158,12 @@ export function RebellionHubView({
   const sectionCards = [
     {
       view: 'walkthrough' as const,
-      title: 'Chronological Walkthrough',
+      title: 'Step-by-Step Walkthrough',
       icon: Compass,
       count: `${metrics.stepsDone} / ${orderedSteps.length} stops`,
       value: metrics.stepsDone,
       max: orderedSteps.length,
-      note: '20 verified stops with live Point of No Return gates, boss quick-cards, and inline details.',
+      note: '20 stops in order, with boss tips and checklists for each point of no return.',
     },
     {
       view: 'chests' as const,
@@ -165,7 +172,7 @@ export function RebellionHubView({
       count: `${metrics.chestsDone} / ${metrics.totalChests} chests`,
       value: metrics.chestsDone,
       max: metrics.totalChests,
-      note: 'Every chest sweep (48 missable) plus all 54 weapons, 49 armor, 31 items, and 14 key items.',
+      note: 'Every chest sweep (48 missable) plus all 54 weapons, 49 armor pieces, 31 items, and 14 key items.',
     },
     {
       view: 'magic' as const,
@@ -174,7 +181,7 @@ export function RebellionHubView({
       count: `${metrics.tomesDone} / ${MAGIC_TOMES.length} tomes`,
       value: metrics.tomesDone,
       max: MAGIC_TOMES.length,
-      note: '20 White + 20 Black tomes (incl. Ultima), Magic Interference rules, and 8 town shops.',
+      note: '20 White + 20 Black tomes, Magic Interference rules, and all 8 town shops.',
     },
     {
       view: 'keywords' as const,
@@ -183,7 +190,7 @@ export function RebellionHubView({
       count: `${metrics.keyTermsDone} / ${KEY_TERMS.length} terms`,
       value: metrics.keyTermsDone,
       max: KEY_TERMS.length,
-      note: '15-password Wild Rose chain, Blood Sword/Excalibur branches, and Lv.16 stat-growth tips.',
+      note: 'All 15 Wild Rose passwords, guest party guides, and Lv.16 stat-growth tips.',
     },
     {
       view: 'bestiary' as const,
@@ -192,7 +199,7 @@ export function RebellionHubView({
       count: `${metrics.bestiaryDone} / ${BESTIARY.length} entries`,
       value: metrics.bestiaryDone,
       max: BESTIARY.length,
-      note: 'All 128 PR enemies (#001–#128), 12 permanent missables, and #124 Iron Giant farming.',
+      note: 'All 128 Pixel Remaster enemies (#001–#128), 12 permanent missables, and rare spawns.',
     },
     {
       view: 'achievements' as const,
@@ -201,7 +208,7 @@ export function RebellionHubView({
       count: `${metrics.achievementsDone} / ${ACHIEVEMENTS.length} trophies`,
       value: metrics.achievementsDone,
       max: ACHIEVEMENTS.length,
-      note: '28 PS4/Steam (27 Xbox) achievements plus Soul of Rebirth & Arcane Labyrinth edition notes.',
+      note: '28 PS4/Steam (27 Xbox) achievements plus GBA and PSP edition notes.',
     },
   ] as const;
 
@@ -215,13 +222,13 @@ export function RebellionHubView({
               <WildRoseCrest className="h-12 w-12 shrink-0" decorative={false} />
               <div className="space-y-1">
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-300">
-                  Password: Wild Rose · Zero-Missable Ledger
+                  Password: Wild Rose · Zero-Missable Checklist
                 </p>
                 <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
                   Final Fantasy II · Wild Rose 100% Guide
                 </h1>
                 <p className="max-w-2xl text-xs leading-relaxed text-rose-100 sm:text-sm">
-                  Pixel Remaster baseline tracking all 234 treasure chests (48 permanently missable), 128 bestiary entries (12 missable + #124 Iron Giant), 40 magic tomes, 15 Wild Rose key terms, and 28 achievements—with GBA Dawn of Souls &amp; PSP 20th Anniversary edition notes.
+                  Pixel Remaster guide tracking all 234 treasure chests (48 missable), 128 bestiary entries (12 missable), 40 magic tomes, 15 Wild Rose key terms, and 28 achievements, with GBA Dawn of Souls &amp; PSP 20th Anniversary edition notes.
                 </p>
               </div>
             </div>
@@ -313,14 +320,20 @@ export function RebellionHubView({
                 aria-hidden="true"
               />
               <h2 className="font-display text-base font-bold text-ink">
-                Permanent Missables Watch
+                Missable Items &amp; Entries
               </h2>
             </div>
             <span className="font-mono text-xs text-ink-muted">
-              Also visit Rebel Camp before Castle Fynn · #124 Iron Giant:{' '}
-              <strong className={metrics.ironGiantDone ? 'text-emerald-700 dark:text-emerald-300' : 'text-gold'}>
-                {metrics.ironGiantDone ? 'Logged' : 'Unlogged (1.6%)'}
-              </strong>
+              {spoilerSafe
+                ? 'Every permanent cutoff is checked before you pass it.'
+                : (
+                  <>
+                    Also visit Rebel Camp before Castle Fynn · #124 Iron Giant:{' '}
+                    <strong className={metrics.ironGiantDone ? 'text-emerald-700 dark:text-emerald-300' : 'text-gold'}>
+                      {metrics.ironGiantDone ? 'Logged' : 'Unlogged (1.6%)'}
+                    </strong>
+                  </>
+                )}
             </span>
           </div>
 
@@ -363,25 +376,22 @@ export function RebellionHubView({
             })}
           </div>
 
-          {/* Pixel Remaster Zero-Gear-Loss Guest Auto-Unequip Note */}
-          <div className="ff2-guest-banner flex flex-wrap items-start gap-3 rounded-lg p-3.5 text-xs">
-            <Users className="mt-0.5 h-5 w-5 shrink-0 text-amber-800 dark:text-amber-300" aria-hidden="true" />
-            <div className="min-w-0 flex-1 space-y-1">
-              <p className="flex flex-wrap items-center gap-2 font-bold text-ink">
-                <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
-                <span>Pixel Remaster Guest Auto-Unequip: Zero Permanent Gear Loss</span>
-              </p>
-              <p className="leading-relaxed text-ink-secondary">
-                When temporary fourth party members (<strong className="text-ink">Minwu, Josef, Gordon, Leila,</strong> or{' '}
-                <strong className="text-ink">Ricard</strong>) leave the party in Pixel Remaster, all equipped weapons and armor are automatically stripped and returned to your inventory.
-                {platform === 'gba-psp'
-                  ? spoilerSafe
-                    ? ' In GBA Dawn of Souls and PSP 20th Anniversary, departing guests keep their equipped gear into Soul of Rebirth—so equip departing guests deliberately before they leave the party.'
-                    : ' In GBA Dawn of Souls and PSP 20th Anniversary, guests keep their equipped gear into Soul of Rebirth—so equip Minwu, Josef, and Ricard deliberately before departure.'
-                  : ' (On GBA/PSP versions, guests keep equipped gear into the Soul of Rebirth epilogue.)'}
-              </p>
+          {(!spoilerSafe || currentStep.order >= 2) && (
+            <div className="ff2-guest-banner flex flex-wrap items-start gap-3 rounded-lg p-3.5 text-xs">
+              <Users className="mt-0.5 h-5 w-5 shrink-0 text-amber-800 dark:text-amber-300" aria-hidden="true" />
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="flex flex-wrap items-center gap-2 font-bold text-ink">
+                  <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
+                  <span>Gear After a Guest Leaves</span>
+                </p>
+                <p className="leading-relaxed text-ink-secondary">
+                  When a guest leaves in Pixel Remaster, their gear returns to your inventory. On Famicom, PlayStation Origins, GBA, and PSP, take back anything you want to keep before the guest leaves.
+                  {platform === 'gba-psp' && !spoilerSafe &&
+                    ' On GBA and PSP, Minwu, Josef, and Ricard bring the gear they are wearing into Soul of Rebirth.'}
+                </p>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
@@ -390,10 +400,10 @@ export function RebellionHubView({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-base font-bold text-ink">
-              Choose Your Completion Playstyle
+              Choose Your Goal
             </h2>
             <p className="text-xs text-ink-muted">
-              Scopes live Point of No Return gates and dashboard progress without hiding permanent missable warnings.
+              Your goal sets what counts toward progress. You'll still see warnings for anything you can miss for good.
             </p>
           </div>
         </div>
@@ -406,15 +416,26 @@ export function RebellionHubView({
         />
       </section>
 
-      {/* Interactive 20-Stop Wild Rose Progression & PONR Schematic */}
-      <section className="ff2-window p-4 sm:p-5" aria-label="Progression and Point-of-No-Return schematic">
-        <RebellionRouteSchematic
-          steps={orderedSteps}
-          checked={checked}
-          activeStepId={currentStep?.id}
-          spoilerSafe={spoilerSafe}
-          onSelectStep={(stepId) => onNavigate('walkthrough', stepId)}
-        />
+      {/* Interactive 20-Stop Route & Cutoff Overview */}
+      <section className="ff2-window p-4 sm:p-5" aria-label="Route and Point-of-No-Return overview">
+        <details className="ff2-details" open={!spoilerSafe}>
+          <summary>
+            <span>
+              20-Stop Route &amp; Cutoff Map
+              {spoilerSafe ? ' (contains later area names — click to expand)' : ''}
+            </span>
+            <ChevronDown className="ff2-details-chevron h-4 w-4 shrink-0" aria-hidden="true" />
+          </summary>
+          <div className="p-3">
+            <RebellionRouteSchematic
+              steps={orderedSteps}
+              checked={checked}
+              activeStepId={currentStep?.id}
+              spoilerSafe={spoilerSafe}
+              onSelectStep={(stepId) => onNavigate('walkthrough', stepId)}
+            />
+          </div>
+        </details>
       </section>
 
       {/* 6-Card Section Ledger */}

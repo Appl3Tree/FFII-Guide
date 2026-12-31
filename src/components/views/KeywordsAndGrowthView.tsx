@@ -54,7 +54,7 @@ const REFERENCE_TABS: readonly {
   label: string;
   icon: typeof Users;
 }[] = [
-  { id: 'guests', label: '6 Guest Dossiers', icon: Users },
+  { id: 'guests', label: '6 Guest Guides', icon: Users },
   { id: 'mint', label: 'Magic Interference Table', icon: Shield },
   { id: 'growth', label: 'Stat Growth & Lv.1–16 XP', icon: TrendingUp },
   { id: 'ultima', label: 'Ultima & Rare Drop Farming', icon: Calculator },
@@ -259,7 +259,7 @@ export function KeywordsAndGrowthView({
               Wild Rose Key Terms &amp; Growth Mechanics
             </h1>
             <p className="text-xs text-rose-100 sm:text-sm">
-              All 15 passwords for Memory Lane (4 missable incl. Cyclone -&gt; Blood Sword &amp; Dragoons -&gt; Excalibur) plus verified FF II PR proficiency, Lv.16 mastery, and Armor Weight rules.
+              All 15 passwords for Memory Lane (4 missable, including Cyclone for Blood Sword and Dragoons for Excalibur) plus FF II Pixel Remaster skill growth, Lv.16 mastery, and Armor Weight rules.
             </p>
           </div>
           <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-amber-200">
@@ -388,26 +388,26 @@ export function KeywordsAndGrowthView({
         </div>
       </section>
 
-      {/* Tabbed GameFAQs Mechanics & Guest Reference */}
+      {/* Tabbed Mechanics & Guest Party Reference */}
       <section
         id="ref-mechanics-workbench"
         className="ff2-window overflow-hidden"
-        aria-label="GameFAQs Mechanics and Guest Reference"
+        aria-label="Mechanics and Guest Party Reference"
       >
         <div className="ff2-window-header px-3.5 py-4 sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="space-y-0.5">
               <h2 className="font-display text-lg font-bold text-white">
-                GameFAQs Mechanics &amp; Guest Reference
+                Mechanics &amp; Guest Party Reference
               </h2>
               <p className="text-xs text-rose-100">
-                Complete PR dossiers for all 6 guests/allies, additive Magic Interference tables, exact Lv.1–16 XP thresholds, Ultima formula, and rare drop farming.
+                See starting stats for six party members, how gear affects magic, how much XP skills need, how Ultima works, and where to find rare drops.
               </p>
             </div>
             <span className="font-mono text-[11px] text-amber-200">
               {platform === 'gba-psp'
-                ? 'Showing PR + GBA/PSP Soul of Rebirth notes'
-                : 'Pixel Remaster Verified Data'}
+                ? 'Showing Pixel Remaster + GBA/PSP Soul of Rebirth notes'
+                : 'Pixel Remaster Reference'}
             </span>
           </div>
 
@@ -454,9 +454,9 @@ export function KeywordsAndGrowthView({
             >
               <div className="ff2-guest-banner rounded-lg p-3.5 text-xs leading-relaxed">
                 <strong className="font-display text-sm">
-                  PR Auto-Return vs. GBA / PSP Soul of Rebirth Rule:
+                  Gear After a Guest Leaves:
                 </strong>{' '}
-                In <strong>Pixel Remaster</strong>, every temporary guest (Minwu, Josef, Gordon, Leila, Ricard) automatically returns all equipped gear to inventory upon leaving — zero risk of permanent item loss. In <strong>GBA Dawn of Souls / PSP 20th Anniversary</strong>, Minwu, Josef, and Ricard carry their equipped gear, stats, and spells into the <em>Soul of Rebirth</em> epilogue (absent from PR). Watch handedness: <strong>Leila and Leon are Left-Handed!</strong>
+                In <strong>Pixel Remaster</strong>, every temporary guest (Minwu, Josef, Gordon, Leila, and Ricard) automatically returns all equipped gear to your inventory when leaving, so you never lose equipment. In <strong>GBA Dawn of Souls / PSP 20th Anniversary</strong>, Minwu, Josef, and Ricard carry their equipped gear, stats, and spells into the <em>Soul of Rebirth</em> epilogue (not in Pixel Remaster). Watch handedness: <strong>Leila and Leon are Left-Handed!</strong>
               </div>
 
               <div className="grid gap-4 lg:grid-cols-2">
@@ -494,7 +494,7 @@ export function KeywordsAndGrowthView({
                                 : 'recovery-revisitable'
                           }`}
                         >
-                          M.Int {guest.defaultMIntPercent}%
+                          Magic Interference {guest.defaultMIntPercent}%
                         </span>
                       </div>
                     </div>
@@ -568,18 +568,18 @@ export function KeywordsAndGrowthView({
                             : 'ff2-panel-muted text-ink-secondary'
                         }`}
                       >
-                        <strong className="text-ink">Default M.Int:</strong> {guest.defaultMIntNote}
+                        <strong className="text-ink">Default Magic Interference:</strong> {guest.defaultMIntNote}
                       </p>
                     </div>
 
                     {/* Build Advice & Edition Rules */}
                     <div className="space-y-2 border-t ff2-divider pt-2.5 text-xs">
                       <p className="leading-relaxed text-ink-secondary">
-                        <strong className="text-ink">Practical Build Advice:</strong>{' '}
+                        <strong className="text-ink">Setup Tips:</strong>{' '}
                         {guest.buildAdvice}
                       </p>
                       <p className="text-ink-muted">
-                        <strong className="text-ink">PR Rule:</strong> {guest.prAutoReturnNote}
+                        <strong className="text-ink">Pixel Remaster Rule:</strong> {guest.prAutoReturnNote}
                       </p>
                       <p
                         className={`rounded-md border px-2.5 py-1.5 text-[11px] ${
@@ -588,7 +588,7 @@ export function KeywordsAndGrowthView({
                             : 'ff2-panel-muted text-ink-muted'
                         }`}
                       >
-                        <strong className="text-ink">GBA / PSP Delta:</strong>{' '}
+                        <strong className="text-ink">GBA / PSP:</strong>{' '}
                         {guest.soulOfRebirthWarning}
                       </p>
                     </div>
@@ -625,18 +625,18 @@ export function KeywordsAndGrowthView({
               >
                 <div className="ff2-panel space-y-1.5 p-3.5 text-xs">
                   <h3 className="font-display text-sm font-bold text-ink">
-                    Optimal PR Caster Kit (0%–6% M.Int)
+                    Best Pixel Remaster Caster Gear (0%–6% Magic Interference)
                   </h3>
                   <p className="leading-relaxed text-ink-secondary">
-                    <strong className="text-ink">M.Int is additive</strong> across both hands, head, body, and gloves, and subtracts directly from INT/SPR (floored at 0). Build casters with <strong className="text-ink">Unarmed (0%)</strong>, <strong className="text-ink">Masamune (0%)</strong>, or <strong className="text-ink">Knives/Staves (5%)</strong> plus <strong className="text-ink">Ribbon / Gold Hairpin / White or Black Robe / Protect Ring (0%)</strong> or <strong className="text-ink">Cuirasses / Black Garb / Power Sash (1%)</strong>.
+                    <strong className="text-ink">Magic Interference adds up</strong> across both hands, head, body, and gloves, reducing your effective Intelligence and Spirit down to a minimum of 0. Give spellcasters <strong className="text-ink">Unarmed (0%)</strong>, <strong className="text-ink">Masamune (0%)</strong>, or <strong className="text-ink">Knives/Staves (5%)</strong> plus <strong className="text-ink">Ribbon, Gold Hairpin, White or Black Robe, or Protect Ring (0%)</strong>, or <strong className="text-ink">Cuirasses, Black Garb, or Power Sash (1%)</strong>.
                   </p>
                 </div>
-                <div className="ff2-ponr-banner space-y-1.5 rounded-lg p-3.5 text-xs">
+                <div className="ff2-cutoff-banner space-y-1.5 rounded-lg p-3.5 text-xs">
                   <h3 className="font-display text-sm font-bold">
-                    Anti-Caster Traps Restored in Pixel Remaster
+                    Gear That Makes Spells Weaker
                   </h3>
                   <p className="leading-relaxed">
-                    Unlike GBA/PSP (which disabled weapon &amp; shield M.Int), PR restores <strong>70% M.Int on ALL Shields and Bows</strong>, <strong>50% on Swords/Axes</strong>, <strong>40% on Thief&apos;s Gloves</strong>, and <strong>100% on Blood Sword, Diamond Gloves, Genji Armor, &amp; Genji Gloves</strong>. Only <strong>Ultima</strong> bypasses M.Int completely!
+                    Unlike GBA and PSP (which disabled weapon and shield penalties), Pixel Remaster restores <strong>70% Magic Interference on all Shields and Bows</strong>, <strong>50% on Swords and Axes</strong>, <strong>40% on Thief&apos;s Gloves</strong>, and <strong>100% on Blood Sword, Diamond Gloves, Genji Armor, and Genji Gloves</strong>. Only <strong>Ultima</strong> ignores Magic Interference completely!
                   </p>
                 </div>
               </div>
@@ -644,7 +644,7 @@ export function KeywordsAndGrowthView({
               {/* Weapons & Shields Table */}
               <div className="space-y-2">
                 <h3 className="font-display text-sm font-bold text-ink">
-                  Weapon &amp; Shield Magic Interference (8 Breakpoints)
+                  Magic Interference: Weapons &amp; Shields
                 </h3>
                 <div className="overflow-x-auto rounded-md border ff2-divider">
                   <table className="w-full min-w-[540px] border-collapse text-left text-xs">
@@ -687,7 +687,7 @@ export function KeywordsAndGrowthView({
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-display text-sm font-bold text-ink">
-                    Armor Magic Interference &amp; Weight Breakpoints ({filteredArmorMInt.length} rows)
+                    Magic Interference &amp; Weight: Armor ({filteredArmorMInt.length} groups)
                   </h3>
                   <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter armor M.Int rows">
                     {(
@@ -773,7 +773,7 @@ export function KeywordsAndGrowthView({
                 }`}
               >
                 <h3 className="font-display text-sm font-bold text-ink">
-                  Exact Pixel Remaster Stat Growth, Evasion Level vs. Evasion % &amp; M.DEF Rules
+                  Pixel Remaster Stat Growth, Evasion Level vs. Evasion % &amp; Magic Defense Rules
                 </h3>
                 <div className="overflow-x-auto rounded-md border ff2-divider">
                   <table className="w-full min-w-[600px] border-collapse text-left text-xs">
@@ -781,8 +781,8 @@ export function KeywordsAndGrowthView({
                       <tr className="border-b ff2-divider bg-black/5 font-mono text-[11px] text-ink dark:bg-white/5">
                         <th scope="col" className="px-3 py-2">Stat / Track</th>
                         <th scope="col" className="px-3 py-2">Battle Trigger</th>
-                        <th scope="col" className="px-3 py-2">PR Threshold / Cap</th>
-                        <th scope="col" className="px-3 py-2">Exact PR Behavior</th>
+                        <th scope="col" className="px-3 py-2">Threshold / Cap</th>
+                        <th scope="col" className="px-3 py-2">Pixel Remaster Behavior</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y ff2-divider">
@@ -871,7 +871,7 @@ export function KeywordsAndGrowthView({
                       </tr>
                       <tr>
                         <th scope="row" className="px-2 py-1.5 text-left text-[11px] text-ink-muted">
-                          Step Delta
+                          XP to Reach This Level
                         </th>
                         {SKILL_MASTERY_THRESHOLDS.slice(0, 8).map((t) => (
                           <td key={`dl-a-${t.level}`} className="px-2 py-1.5 text-[11px] text-gold">
@@ -901,7 +901,7 @@ export function KeywordsAndGrowthView({
                       </tr>
                       <tr>
                         <th scope="row" className="px-2 py-1.5 text-left text-[11px] text-ink-muted">
-                          Step Delta
+                          XP to Reach This Level
                         </th>
                         {SKILL_MASTERY_THRESHOLDS.slice(8).map((t) => (
                           <td key={`dl-b-${t.level}`} className="px-2 py-1.5 text-[11px] text-gold">
@@ -987,9 +987,8 @@ export function KeywordsAndGrowthView({
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-display text-base font-bold text-ink">
-                    10-Target Rare Drop &amp; Unique Endgame Farming Matrix
+                    Where to Find Rare Gear: 10 Targets
                   </h3>
-                  <span className="ff2-pill phase-pandaemonium">Weighted PR Drop Slots</span>
                 </div>
                 <p className="ff2-panel-muted rounded-md p-3 text-xs leading-relaxed text-ink-secondary">
                   {PR_DROP_SYSTEM_NOTE}
@@ -1072,8 +1071,8 @@ export function KeywordsAndGrowthView({
           </div>
           <span className="font-mono text-[11px] text-amber-200">
             {platform === 'gba-psp'
-              ? 'Highlighting PR vs. GBA / PSP differences'
-              : 'Verified Pixel Remaster Formulas'}
+              ? 'Highlighting Pixel Remaster vs. GBA / PSP differences'
+              : 'Pixel Remaster Formulas'}
           </span>
         </div>
 

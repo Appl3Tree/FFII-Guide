@@ -18,10 +18,10 @@ export class ViewBoundary extends Component<ViewBoundaryProps, ViewBoundaryState
     message: '',
   };
 
-  static getDerivedStateFromError(error: Error): ViewBoundaryState {
+  static getDerivedStateFromError(): ViewBoundaryState {
     return {
       hasError: true,
-      message: error.message || 'An unexpected error interrupted this panel.',
+      message: 'Something went wrong while displaying this section. Try reloading the panel.',
     };
   }
 

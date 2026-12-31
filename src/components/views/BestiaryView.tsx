@@ -154,7 +154,7 @@ export function BestiaryView({
           {(stats.remainingMissables.length > 0 || stats.remainingRares.length > 0) && (
             <div className="grid gap-3 lg:grid-cols-2">
               {stats.remainingMissables.length > 0 && (
-                <div className="ff2-gate-ponr rounded-md p-3 text-xs">
+                <div className="ff2-gate-cutoff rounded-md p-3 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="flex items-center gap-1.5 font-bold text-ink">
                       <AlertTriangle
@@ -226,7 +226,9 @@ export function BestiaryView({
                         className="min-h-6 rounded border border-amber-700/50 bg-amber-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-ink hover:bg-amber-500/25 dark:border-amber-300/50 dark:text-amber-100"
                       >
                         #{r.no} {resolveSpoilerText(r.name, r.spoilerName, spoilerSafe, false)}
-                        {r.rareRate ? ` (${r.rareRate})` : ''}
+                        {r.rareRate
+                          ? ` (${spoilerSafe ? r.rareRate.replace(/\bPandaemonium\b/gi, 'Final Citadel') : r.rareRate})`
+                          : ''}
                       </button>
                     ))}
                   </div>
@@ -377,7 +379,12 @@ export function BestiaryView({
                     {entry.isRare && (
                       <span className="ff2-pill recovery-cyclone">
                         <Flame className="h-3 w-3" aria-hidden="true" />
-                        <span>Rare{entry.rareRate ? ` · ${entry.rareRate}` : ''}</span>
+                        <span>
+                          Rare
+                          {entry.rareRate
+                            ? ` · ${spoilerSafe ? entry.rareRate.replace(/\bPandaemonium\b/gi, 'Final Citadel') : entry.rareRate}`
+                            : ''}
+                        </span>
                       </span>
                     )}
                   </span>
