@@ -57,12 +57,12 @@ interface WalkthroughViewProps {
   onNavigate: (view: ActiveView, targetId?: string) => void;
 }
 
-const PHASE_LABELS: Record<WalkthroughStep['phaseTag'], { label: string; className: string }> = {
-  rebellion: { label: 'Wild Rose Rebellion', className: 'phase-rebellion' },
-  dreadnought: { label: 'Dreadnought Arc', className: 'phase-dreadnought' },
-  mysidia: { label: 'Mysidia & Ultima', className: 'phase-mysidia' },
-  cyclone: { label: 'Cyclone & Palamecia', className: 'phase-cyclone' },
-  pandaemonium: { label: 'Final Assault', className: 'phase-pandaemonium' },
+const PHASE_LABELS: Record<WalkthroughStep['phaseTag'], string> = {
+  rebellion: 'Wild Rose Rebellion',
+  dreadnought: 'Dreadnought Arc',
+  mysidia: 'Mysidia & Ultima',
+  cyclone: 'Cyclone & Palamecia',
+  pandaemonium: 'Final Assault',
 };
 
 const PICKUP_CATEGORY_LABELS: Record<RoutePickupCheck['category'], string> = {
@@ -270,7 +270,7 @@ export function WalkthroughView({
               Chronological 100% Walkthrough
             </h1>
             <p className="text-xs text-rose-100 sm:text-sm">
-              20 verified stops · 234 Pixel Remaster chests (48 missable) · live PONR gates, boss cards, and zero-redirect dossiers.
+              20 verified stops · 234 Pixel Remaster chests (48 missable) · live Point of No Return gates, boss cards, and inline details.
             </p>
           </div>
 
@@ -371,7 +371,7 @@ export function WalkthroughView({
                     )}
                     <span className="min-w-0 break-words">
                       {nextOpenGate.gate.isPermanentPonr
-                        ? 'Next PONR Cutoff Gate'
+                        ? 'Next Point of No Return'
                         : 'Next Preparation Gate'}{' '}
                       · {nextOpenGate.remaining} Remaining
                     </span>
@@ -498,7 +498,7 @@ export function WalkthroughView({
                   className={`ff2-btn px-2.5 py-1 text-xs ${ponrOnly ? 'ff2-btn-danger' : ''}`}
                 >
                   <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>PONR / Missables</span>
+                  <span>Final Chance / Missables</span>
                 </button>
               </div>
             </div>
@@ -551,17 +551,17 @@ export function WalkthroughView({
                 {/* Step Header */}
                 <div className="ff2-window-header px-3.5 py-3.5 sm:px-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="min-w-0 space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded bg-black/35 px-2 py-0.5 font-mono text-xs font-bold text-amber-300">
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs tabular-nums text-rose-100/85">
+                        <span className="font-semibold text-amber-200">
                           STOP #{String(step.order).padStart(2, '0')}
                         </span>
-                        <span className="rounded bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-100">
-                          {step.actTitle}
-                        </span>
-                        <span className={`ff2-pill ${phase.className}`}>{phase.label}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{step.actTitle}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{phase}</span>
                         {step.isOneTimeDungeon && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-white">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-red-700/90 px-2 py-0.5 text-[11px] font-semibold uppercase text-white">
                             <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                             <span>One-Time Dungeon</span>
                           </span>
@@ -574,21 +574,21 @@ export function WalkthroughView({
                           spoilerSafe={spoilerSafe}
                         />
                       </h2>
-                      <p className="font-mono text-xs text-rose-100/90">
+                      <p className="font-mono text-xs tabular-nums text-rose-100/85">
                         {step.location} · Recommended: {step.recommendedStats}
                       </p>
                     </div>
 
                     <div className="flex flex-col items-end gap-1.5 text-right">
-                      <div className="rounded bg-black/30 px-2.5 py-1 font-mono text-xs text-amber-200">
-                        <span className="font-bold text-white">
+                      <div className="font-mono text-xs tabular-nums text-rose-100/90">
+                        <span className="font-semibold text-white">
                           {step.cumulativeChests} / 234
                         </span>{' '}
                         chests
                         {step.chestDelta > 0 && <span> (+{step.chestDelta})</span>}
                         {step.missableChestCount > 0 && (
-                          <span className="ml-1.5 rounded bg-red-600/80 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                            {step.missableChestCount} missable
+                          <span className="ml-1.5 font-semibold text-rose-200">
+                            · {step.missableChestCount} missable
                           </span>
                         )}
                       </div>
@@ -755,7 +755,7 @@ export function WalkthroughView({
                               checked={Boolean(checked[loc.id])}
                               onToggle={() => onToggleChecked(loc.id)}
                               compact
-                              monoTag={`${loc.chestCount} ch${loc.missableCount > 0 ? ` · ${loc.missableCount} Miss` : ''}`}
+                              monoTag={`${loc.chestCount} chests${loc.missableCount > 0 ? ` · ${loc.missableCount} missable` : ''}`}
                               label={resolveSpoilerText(loc.name, loc.spoilerName, spoilerSafe, false)}
                               badge={<RecoveryBadge status={loc.recovery} compact />}
                               subtitle={
@@ -851,7 +851,7 @@ export function WalkthroughView({
                                       m.drops.map((d) => (
                                         <span
                                           key={`${step.id}-${m.id}-drop-${d.item}`}
-                                          className="rounded border border-amber-700/40 bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink dark:border-amber-300/40 dark:bg-amber-400/15 dark:text-amber-100"
+                                          className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink dark:bg-amber-400/15 dark:text-amber-100"
                                         >
                                           {d.note ? `${d.item} (${d.note})` : d.item}
                                         </span>
@@ -1002,7 +1002,7 @@ export function WalkthroughView({
                     <div
                       className={`rounded-md border px-3 py-2 text-xs leading-relaxed ${
                         platform === 'gba-psp'
-                          ? 'recovery-bonus border-2'
+                          ? 'recovery-bonus border-purple-700/20 border-l-[3px] border-l-purple-700 dark:border-purple-300/20 dark:border-l-purple-400'
                           : 'ff2-panel-muted text-ink-secondary'
                       }`}
                     >

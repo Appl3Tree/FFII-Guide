@@ -156,7 +156,7 @@ export function RebellionHubView({
       count: `${metrics.stepsDone} / ${orderedSteps.length} stops`,
       value: metrics.stepsDone,
       max: orderedSteps.length,
-      note: '20 verified stops with live PONR gates, boss quick-cards, and inline dossiers.',
+      note: '20 verified stops with live Point of No Return gates, boss quick-cards, and inline details.',
     },
     {
       view: 'chests' as const,
@@ -208,7 +208,7 @@ export function RebellionHubView({
   return (
     <div className="space-y-6">
       {/* Hero Wild Rose Rebellion Ledger */}
-      <section className="ff2-window overflow-hidden">
+      <section className="ff2-window ff2-window-hero overflow-hidden">
         <div className="ff2-window-header px-3.5 py-5 sm:px-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3.5">
@@ -279,7 +279,7 @@ export function RebellionHubView({
                   />
                   {nextGate ? (
                     <span className="ml-2 font-mono text-amber-200">
-                      · {nextGate.isPermanentPonr ? 'Next PONR Gate' : 'Next Gate'}: {nextGate.remaining} remaining
+                      · {nextGate.isPermanentPonr ? 'Next Point of No Return' : 'Next Gate'}: {nextGate.remaining} remaining
                     </span>
                   ) : (
                     <span className="ml-2 font-mono text-emerald-300">· All Cutoff Gates Cleared</span>
@@ -332,7 +332,7 @@ export function RebellionHubView({
                   key={card.key}
                   type="button"
                   onClick={() => onNavigate(card.view)}
-                  className={`flex flex-col gap-2 rounded-lg border-2 p-3.5 text-left transition-colors ${
+                  className={`flex flex-col gap-2 rounded-lg p-3.5 text-left transition-colors ${
                     cleared
                       ? 'ff2-gate-safe'
                       : 'ff2-gate-ponr hover:border-amber-600 dark:hover:border-amber-300'
@@ -393,7 +393,7 @@ export function RebellionHubView({
               Choose Your Completion Playstyle
             </h2>
             <p className="text-xs text-ink-muted">
-              Scopes live PONR cutoff gates and dashboard progress without hiding permanent missable warnings.
+              Scopes live Point of No Return gates and dashboard progress without hiding permanent missable warnings.
             </p>
           </div>
         </div>
