@@ -600,7 +600,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     guestWarning: 'Leila leaves and Gordon rejoins after the Lamia Queen fight. Gordon leaves again when you free Hilda from her cell. In older editions, remove anything you want to keep from Leila before entering Hilda\'s room and from Gordon before opening Hilda\'s cell. Pixel Remaster returns the gear for you.',
     summary: 'Rescue Hilda from the Coliseum and visit Rebel Camp before you retake Castle Fynn. There are four chests in the Coliseum, and Teleport won\'t get you out.',
     directions: [
-      'Sail back to Altair. Bring Sleep Blade and Unicorn Horns or Basuna Lv.6. Save before entering Hilda\'s southeast bedroom if you want to try for a Ribbon from #113 Lamia Queen.',
+      'Sail back to Altair. Bring Sleep Blade and either Unicorn Horns or Basuna Lv.6. If you want a chance at a Ribbon, save before entering Hilda\'s room so you can try the fight again. Enter her southeast bedroom in the rebel hideout and speak to her. Defeat #113 Lamia Queen before sailing to the Coliseum.',
       'Sail through the winding channel, dock on the lower coast, and walk southeast across the desert to the Coliseum. Find #031 Antlion (weak to Ice and Poison) and #054 Land Ray before you go in. Use a Cottage and save.',
       TRAP_ROOM_WARNING,
       'Arena and B2F: Go north and beat #118 Behemoth with Sleep Blade, Blink, and Protect. After you\'re captured, approach the bars on the south side of the cell so Paul frees you. This floor only has battles inside rooms. Follow the bottom corridor east to the wall, then go north for Antidote. The chest is guarded by two #009 Stalagmites, three #018 Dual Deads, and three #017 Dual Heads.',
