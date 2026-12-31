@@ -130,7 +130,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableCount: 0,
     notableLoot: ['White Mask (Key)', 'Orichalcum', 'Aura / Break / Death / Toad Tomes', 'Flame Shield', 'Flame Armor', 'Power Staff', "Giant's Gloves", 'Betrayal Fang'],
     walkthroughStepId: 'step-11-castle-fynn',
-    notes: '1F (3), 2F (4), 3F (3), 1F Secret Exterior (3), B1F (3), B2F (3), B3F (3), B4F (3), B5F (2 incl. White Mask). Use Ekmet Teloess on 4F NE wall. Teleport and Warp are reported disabled in the Fynn basement (not confirmed in Pixel Remaster) — use the B5F purple warp tile to exit.',
+    notes: '1F (3), 2F (4), 3F (3), 1F Secret Exterior (3), B1F (3), B2F (3), B3F (3), B4F (3), B5F (2 incl. White Mask). Use Ekmet Teloess on 4F NE wall. Teleport and Warp are reported disabled in the Fynn basement (not confirmed in Pixel Remaster) — step on the glowing purple warp tile past the White Mask chamber to return directly to the World Map outside Castle Fynn.',
     recovery: 'revisitable',
   },
   {
