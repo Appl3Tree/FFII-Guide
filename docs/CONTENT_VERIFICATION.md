@@ -207,3 +207,22 @@ All data invariants are verified by three Node ESM scripts in `scripts/`:
   - https://ffx.sakura.ne.jp/ff2pr_chart.html
   - https://thewayside.no/guides/trophies/final-fantasy-ii-pixel-remaster
   - https://strategywiki.org/wiki/Final_Fantasy_II/Achievements_and_trophies
+
+---
+
+## T3-02 GameFAQs Deepening Pass — Fenced Legacy Edition Bonus Modes (GBA Soul of Rebirth & PSP Arcane Labyrinth)
+
+- **Live GameFAQs Index Counts Recorded:**
+  - GBA *Final Fantasy I & II: Dawn of Souls* (`https://gamefaqs.gamespot.com/gba/920240-final-fantasy-i-and-ii-dawn-of-souls/faqs`): **337** total guides listed.
+  - PSP *Final Fantasy II: 20th Anniversary Edition* (`https://gamefaqs.gamespot.com/psp/937910-final-fantasy-ii/faqs`): **107** total guides listed.
+- **Primary Authoritative Sources Cross-Checked (≥2 Independent Sources per Claim):**
+  - `Mr_Jingles` — *Arcane Labyrinth Guide* (`#52406`, v1.3, `https://gamefaqs.gamespot.com/psp/937910-final-fantasy-ii/faqs/52406`)
+  - `SneakyHeather` — *Walkthrough (PSP)* (`#82346`, Jan 2026 FAQ of the Month, `https://gamefaqs.gamespot.com/psp/937910-final-fantasy-ii/faqs/82346`)
+  - `jorgom` — *Soul of Rebirth Guide* (`#34081`), `_Young-Gamer_` — *Walkthrough* (`#76935`) & *Bestiary* (`#76936`), `sco412` — *Soul of Rebirth Walkthrough* (`#47014`), `CptnJustc` — *Ultimate Weapon FAQ* (`#49816`)
+  - Final Fantasy Wiki (`Soul of Rebirth`, `Raqia`, `Machanon`, `Chamber of the Seal`, `Arubboth`, `Emperor (Soul of Rebirth)`, `Bracers (Final Fantasy II)`, `Arcane Labyrinth`, `Phrekyos`, `Deumion (boss)`, `Final Fantasy II version differences`), StrategyWiki (`Dawn of Souls / Soul of Rebirth`), and Japanese reference wikis (`cour89.com`, `game8.jp`).
+- **Key Multi-Source Corrections & Discrepancies Resolved:**
+  - **Mobile Port Contrast vs. FF I:** Confirmed across FF Wiki, `cour89.com`, and `game8.jp` that **both** delisted iOS (2010–2021) and delisted Android (2012–2021) ports of *Final Fantasy II* retained *Soul of Rebirth* AND *Arcane Labyrinth* (whereas the 2005 JP Java Mobile release and 2021+ *Pixel Remaster* omitted both).
+  - **Area & Relic Naming Precision:** Clarified *Unknown Cave*'s true name **Raqia** (`B1–B6`, mirrored Jade Passage, distinct from *Chamber of the Seal*), *Unknown Palace*'s true name **Arubboth** (`1F–10F`, mirrored Castle Pandaemonium, correcting StrategyWiki's swapped left/right 4F door directions), Ricard's **Wyvern Lance** (not Brionac), and Josef's **Bracers** (`Defense 30`, `Evasion -5%`, `Magic Defense 34%`, `+99 Accuracy / +99 Strength / +99 Stamina`, Spectral).
+  - **Soul of Rebirth Boss & Formula Corrections:** Verified Roundworm `#168` at **2,000 HP** (`Attack 25`, `Defense 10`, vs. `jorgom` misquoting main-game 2,500 HP), Minwu's exclusive **Spirit-only Ultima formula** (`3 × Ultima Level × (Spirit + 100)`), and Light Emperor `#162` (`25,000 HP`) healing strictly via HP-draining physicals (no Cure/Curaga).
+  - **Arcane Sanctuary Weapon Stats & Post-Deumion Farming:** Cross-checked base weapon Attack values across `cour89.com` & `game8.jp` (`Ragnarok 125`, `Gigantaxe 150 / +99 Stamina`, `Longinus 130`, `Artemis Bow 100`, `Abel's Lance 100`, `Dancing Dagger 70`, `Gungnir 65`, `Staff of Light 60`, `Dragon Claws 50`, noting `CptnJustc` `#49816` displayed Attack + Strength bonus), and verified via FF Wiki + `cour89.com` that **Phrekyos (`#170`) continues awarding all remaining Ultimate Weapons even after claiming `Revive Tome` or defeating Deumion (`30,000 HP`) for `Destroy Tome`**.
+  - **Pixel Remaster Save & Progress Isolation:** `ALL_PROGRESS_IDS.length === 293` (`1:1` True 100% Hub parity), `storage.ts`, `syncEngine.ts`, and `firestore.rules` remain 100% untouched; optional local-only bonus boss checks live strictly in `ff2-guide-legacy-bonus-v1`.

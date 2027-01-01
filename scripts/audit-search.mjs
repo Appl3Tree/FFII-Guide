@@ -20,24 +20,31 @@ async function loadTsModule(relPath) {
   return import(dataUrl);
 }
 
-const [searchMod, walkthroughMod, bestiaryMod, chestsMod] = await Promise.all([
+const [searchMod, walkthroughMod, bestiaryMod, chestsMod, legacyMod] = await Promise.all([
   loadTsModule('src/lib/search.ts'),
   loadTsModule('src/data/walkthrough.ts'),
   loadTsModule('src/data/bestiary.ts'),
   loadTsModule('src/data/chestsAndKeywords.ts'),
+  loadTsModule('src/data/legacyBonusModes.ts'),
 ]);
 
 const { buildSearchIndex, searchGuide } = searchMod;
 const { WALKTHROUGH_STEPS } = walkthroughMod;
 const { BESTIARY } = bestiaryMod;
-const { CHEST_LOCATIONS } = chestsMod;
+const { CHEST_LOCATIONS, RARE_DROP_FARMING_MATRIX } = chestsMod;
+const {
+  SOUL_OF_REBIRTH_AREAS,
+  SOUL_OF_REBIRTH_BOSSES,
+  SOUL_OF_REBIRTH_HEROES,
+  LEGACY_ULTIMATE_GEAR,
+} = legacyMod;
 
 const safeIndex = buildSearchIndex(true);
 const fullIndex = buildSearchIndex(false);
 
 assert.equal(safeIndex.length, fullIndex.length, 'Safe and full search indices must have equal cardinality');
 
-// 1. All 6 categories populated & zero duplicate search IDs
+// 1. All 7 categories populated (6 core PR + fenced Legacy Bonus) & zero duplicate search IDs
 const categories = new Set(safeIndex.map((item) => item.category));
 assert.deepEqual(
   [...categories].sort(),
@@ -46,6 +53,7 @@ assert.deepEqual(
     'Bestiary',
     'Chests & Items',
     'Key Terms & Growth',
+    'Legacy Bonus',
     'Magic & Shops',
     'Walkthrough',
   ],
@@ -53,7 +61,11 @@ assert.deepEqual(
 const seenIds = new Set();
 for (const item of safeIndex) {
   assert.ok(!seenIds.has(item.id), `Duplicate search item id: ${item.id}`);
+  assert.ok(!item.title.includes('##'), `Duplicate # prefix in safe search title '${item.title}'`);
   seenIds.add(item.id);
+}
+for (const item of fullIndex) {
+  assert.ok(!item.title.includes('##'), `Duplicate # prefix in full search title '${item.title}'`);
 }
 
 // 2. Zero spoiler leaks in spoilerSafe=true index
@@ -88,6 +100,9 @@ for (const entry of BESTIARY) {
 for (const loc of CHEST_LOCATIONS) {
   if (loc.spoilerName) redactedTerms.push(loc.spoilerName);
 }
+for (const boss of SOUL_OF_REBIRTH_BOSSES) {
+  if (boss.spoilerName) redactedTerms.push(boss.spoilerName);
+}
 
 for (const item of safeIndex) {
   const combined = `${item.title} ${item.subtitle} ${item.keywords}`.toLowerCase();
@@ -96,6 +111,34 @@ for (const item of safeIndex) {
       !combined.includes(term.toLowerCase()),
       `SPOILER LEAK in spoilerSafe=true item '${item.id}': found '${term}'`,
     );
+  }
+}
+
+// Per-item dynamic spoiler suppression check for Soul of Rebirth & rare-drop spoiler fields
+const safeByTarget = new Map(safeIndex.map((it) => [it.targetId, `${it.title} ${it.subtitle} ${it.keywords}`]));
+for (const hero of SOUL_OF_REBIRTH_HEROES) {
+  const text = safeByTarget.get(hero.id) ?? '';
+  assert.ok(text.length > 0, `Missing search entry for ${hero.id}`);
+  assert.ok(!/\b(Minwu|Scott|Josef|Ricard|Emperor|Borghen)\b/i.test(text), `SoR hero spoiler leak on ${hero.id}`);
+}
+for (const area of SOUL_OF_REBIRTH_AREAS) {
+  const text = safeByTarget.get(area.id) ?? '';
+  assert.ok(!/\b(Minwu|Scott|Josef|Ricard|Emperor|Borghen)\b/i.test(text), `SoR area spoiler leak on ${area.id}`);
+}
+for (const boss of SOUL_OF_REBIRTH_BOSSES) {
+  const text = safeByTarget.get(boss.id) ?? '';
+  assert.ok(!/\b(Minwu|Scott|Josef|Ricard|Emperor|Borghen)\b/i.test(text), `SoR boss spoiler leak on ${boss.id}`);
+}
+for (const gear of LEGACY_ULTIMATE_GEAR) {
+  if (gear.mode === 'Soul of Rebirth') {
+    const text = safeByTarget.get(gear.id) ?? '';
+    assert.ok(!/\b(Minwu|Scott|Josef|Ricard|Emperor|Borghen)\b/i.test(text), `SoR gear spoiler leak on ${gear.id}`);
+  }
+}
+const safeFarmText = safeByTarget.get('ref-rare-drop-farming') ?? '';
+for (const target of RARE_DROP_FARMING_MATRIX) {
+  if (target.spoilerZone && target.spoilerZone !== target.zone) {
+    assert.ok(!safeFarmText.toLowerCase().includes(target.spoilerZone.toLowerCase()), `spoilerZone leak on ${target.id}`);
   }
 }
 
@@ -212,6 +255,44 @@ assert.ok(searchGuide('Rare Drop Farming', true).some((r) => r.targetId === 'ref
 assert.ok(searchGuide('Esuna Lv.8 KO', true).some((r) => r.targetId === 'tome-white-esuna'));
 assert.ok(searchGuide('Dragon Shield', true).some((r) => r.targetId === 'item-armor-dragon-shield'));
 
+// 6. Legacy Edition Bonus Modes search probes (spoiler-safe & full)
+assert.ok(searchGuide('Machanon', true).some((r) => r.targetId === 'sor-machanon'));
+assert.ok(searchGuide('Raqia', true).some((r) => r.targetId === 'sor-unknown-cave'));
+assert.ok(searchGuide('Arubboth', true).some((r) => r.targetId === 'sor-unknown-palace'));
+assert.ok(searchGuide('Ultima Weapon', true).some((r) => r.targetId === 'sor-boss-ultima-weapon'));
+assert.ok(searchGuide('Phrekyos', true).some((r) => r.targetId === 'arcane-boss-phrekyos'));
+assert.ok(searchGuide('Deumion', true).some((r) => r.targetId === 'arcane-boss-deumion'));
+assert.ok(searchGuide('Ragnarok', true).some((r) => r.targetId === 'legacy-gear-ragnarok'));
+assert.ok(searchGuide('Destroy Tome', true).some((r) => r.targetId === 'legacy-gear-destroy-tome'));
+assert.ok(searchGuide('Guardian', true).some((r) => r.targetId === 'arcane-kw-45'));
+assert.ok(searchGuide('Ogrekiller', true).some((r) => r.targetId === 'sor-machanon'));
+assert.ok(searchGuide('Returning Hero', true).some((r) => r.targetId === 'sor-hero-2'));
+for (const legacySecret of [
+  'Zombie Borghen',
+  'Emperor (Light / Heaven)',
+  'Arubboth Emperor',
+  'Stardust Rod Minwu',
+  'Wild Rose Arubboth Scott',
+  'Bracers Josef',
+  'Wyvern Lance Arubboth Ricard',
+]) {
+  assert.equal(
+    searchGuide(legacySecret, true).length,
+    0,
+    `Expected 0 hits for legacy spoiler '${legacySecret}' when spoilerSafe=true`,
+  );
+  assert.ok(
+    searchGuide(legacySecret, false).length >= 1,
+    `Expected >= 1 hit for legacy spoiler '${legacySecret}' when spoilerSafe=false`,
+  );
+}
+const safeSorFinal = safeIndex.find((r) => r.targetId === 'sor-boss-light-emperor');
+assert.ok(safeSorFinal, 'Missing sor-boss-light-emperor in safe index');
+assert.ok(
+  !`${safeSorFinal.title} ${safeSorFinal.subtitle} ${safeSorFinal.keywords}`.toLowerCase().includes('emperor'),
+  'sor-boss-light-emperor leaked Emperor in spoilerSafe=true!',
+);
+
 console.log(
-  `[audit-search] PASS — ${safeIndex.length} indexed items across 6 categories, zero spoiler leaks in spoilerSafe=true, all spoiler & player queries verified.`,
+  `[audit-search] PASS — ${safeIndex.length} indexed items across 7 categories (6 core PR + fenced Legacy Bonus), zero spoiler leaks in spoilerSafe=true, all spoiler & player queries verified.`,
 );

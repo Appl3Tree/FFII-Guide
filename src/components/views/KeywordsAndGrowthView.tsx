@@ -33,6 +33,7 @@ import type {
   MagicInterferenceTier,
 } from '../../types/guide';
 import { CheckBoxRow } from '../ui/CheckBoxRow';
+import { SpoilerText } from '../ui/SpoilerText';
 import { KeywordChainSchematic } from '../ui/KeywordChainSchematic';
 import { RecoveryBadge } from '../ui/RecoveryBadge';
 
@@ -456,7 +457,13 @@ export function KeywordsAndGrowthView({
                 <strong className="font-display text-sm">
                   Gear After a Guest Leaves:
                 </strong>{' '}
-                In <strong>Pixel Remaster</strong>, every temporary guest (Minwu, Josef, Gordon, Leila, and Ricard) automatically returns all equipped gear to your inventory when leaving, so you never lose equipment. In <strong>GBA Dawn of Souls / PSP 20th Anniversary</strong>, Minwu, Josef, and Ricard carry their equipped gear, stats, and spells into the <em>Soul of Rebirth</em> epilogue (not in Pixel Remaster). Watch handedness: <strong>Leila and Leon are Left-Handed!</strong>
+                In <strong>Pixel Remaster</strong>, every temporary guest (Minwu, Josef, Gordon, Leila, and Ricard) automatically returns all equipped gear to your inventory when leaving, so you never lose equipment.{' '}
+                <SpoilerText
+                  safeText="In GBA Dawn of Souls and PSP 20th Anniversary, returning guests carry their equipped gear, stats, and spells into the optional Soul of Rebirth bonus mode (not in Pixel Remaster)."
+                  spoilerText="In GBA Dawn of Souls and PSP 20th Anniversary, Minwu, Josef, and Ricard carry their equipped gear, stats, and spells into the Soul of Rebirth epilogue (not in Pixel Remaster)."
+                  spoilerSafe={spoilerSafe}
+                />{' '}
+                Watch handedness: <strong>Leila and Leon are Left-Handed!</strong>
               </div>
 
               <div className="grid gap-4 lg:grid-cols-2">
@@ -589,7 +596,11 @@ export function KeywordsAndGrowthView({
                         }`}
                       >
                         <strong className="text-ink">GBA / PSP:</strong>{' '}
-                        {guest.soulOfRebirthWarning}
+                        <SpoilerText
+                          safeText="On GBA and PSP (not Pixel Remaster), guests do not auto-return equipped gear when leaving; returning guests keep their equipped items in the optional Soul of Rebirth mode."
+                          spoilerText={guest.soulOfRebirthWarning}
+                          spoilerSafe={spoilerSafe}
+                        />
                       </p>
                     </div>
 

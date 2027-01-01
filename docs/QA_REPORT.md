@@ -16,3 +16,20 @@ Verified against `vite preview` across **Midnight Rebellion (Dark)** and **Altai
 - **Zero horizontal overflow & zero inner-card clipping** across all 8 theme × viewport combinations (including verified `390×844` Mobile Focus Mode screenshot).
 - **Zero runtime `[style]` attributes**, strict production CSP (`style-src 'self'; font-src 'self'; img-src 'self'`), **0 console errors**, **0 uncaught page errors**, **0 failed local asset requests**.
 - **All 3 Bespoke Inline SVGs visually inspected:** `WildRoseCrest`, `RebellionRouteSchematic` (all 9 permanent PONR badges + spoiler-safe `Final Citadel` legend), and `KeywordChainSchematic` (both `#07 Dragoons -> Excalibur` and `#13 Cyclone -> Blood Sword` dashed connectors + `aria-label`s).
+
+---
+
+## 3. T3-02 Fenced Legacy Edition Bonus Modes Verification (Post-Final-Edit)
+- **Automated Checks (All Green):**
+  - `npm run typecheck` (`tsc -b`): **PASS** (`0` errors)
+  - `npm run lint` (`eslint .`): **PASS** (`0` errors, `0` warnings)
+  - `npm test` (`vitest run`): **PASS** — **5 test files, 50/50 tests passed** (including 13 new tests in `tests/legacyBonusModes.test.ts` covering data integrity, 293 PR isolation, spoiler safety, plain 13+ voice, and `legacyBonusStorage` security/resilience)
+  - `npm run audit:data`: **PASS** — `293` untouched Pixel Remaster IDs (`1:1` True 100% parity), `ALLOWED_LEGACY_BOSS_IDS === ALL_LEGACY_BOSS_IDS` (`12`), `4` SoR heroes, `4` SoR areas, `10` SoR bosses, `4` Arcane entrances, `5` zero-encounter pairs, `45` Arcane Key Terms, `2` Arcane bosses, `15` ultimate gear & spell tomes, `0` ID collisions
+  - `npm run audit:missables`: **PASS** (`10` gates verified)
+  - `npm run audit:search`: **PASS** (`540` indexed items across `7` categories, `0` spoiler leaks including all 7 legacy secret-query round-trips)
+  - `npm run build` + `postbuild`: **PASS** (`dist/404.html` verified; `legacy-bonus-modes` `21.41 kB` gz & `LegacyBonusView` `7.11 kB` gz strictly isolated)
+  - `node ff-guides-orchestration/scripts/audit-player-voice.mjs FFII-Guide --check`: **PASS** (`0 copy candidates`)
+- **Real Headless Chromium 4-Viewport QA (`1440×900`, `1024×768`, `768×1024`, `390×844` @ `http://127.0.0.1:4193/FFII-Guide/`):**
+  - **Cold-Load Bundle Isolation:** Confirmed `0` requests for `legacy-bonus-modes-*.js` or `LegacyBonusView-*.js` on initial Hub load.
+  - **19/19 Viewport & Sub-Tab Sweeps:** `overflow: 0`, `leaks: []`, `danglingAriaControls: []` (including 0-match keyword filter), **0 console errors · 0 page errors · 0 failed requests**.
+  - **Interactive Verification:** AchievementsView spoiler-safe guest delta (`achDeltaSafe: true`) + jump to Arcane Labyrinth, Soul of Rebirth roster redaction (`sorRosterHidden: true`), inline `SpoilerText` reveal → global Spoiler-Safe OFF → ON re-hide (`true`), Command Palette jump (`Arcane Word #45: Guardian` → `#arcane-kw-45`), local-only legacy boss tracker reload persistence (`2 / 12 Bosses`) with Pixel Remaster save untouched (`0/293 (0%)`), and Dark/Light screenshots verified across `1440×900` & `390×844`.

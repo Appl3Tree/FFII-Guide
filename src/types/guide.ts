@@ -5,7 +5,8 @@ export type ActiveView =
   | 'magic'
   | 'keywords'
   | 'bestiary'
-  | 'achievements';
+  | 'achievements'
+  | 'legacy-bonus';
 
 export type PlaystyleMode = 'story' | 'platinum' | '100%';
 export type GuideTheme = 'dark' | 'light';
@@ -339,13 +340,134 @@ export interface EditionDeltaEntry {
   editions: string;
   pixelRemasterStatus: string;
   details: string;
+  spoilerDetails?: string;
+}
+
+export interface LegacyEditionMatrixRow {
+  edition: string;
+  soulOfRebirth: boolean;
+  arcaneLabyrinth: boolean;
+  note: string;
+}
+
+export interface LegacyRuleNote {
+  id: string;
+  title: string;
+  detail: string;
+  spoilerDetail?: string;
+}
+
+export interface SoulOfRebirthHeroPrep {
+  id: string;
+  safeName: string;
+  spoilerName: string;
+  joinPointSafe: string;
+  joinPointSpoiler: string;
+  carryOverRuleSafe: string;
+  carryOverRuleSpoiler: string;
+  recommendedPrepSafe: string;
+  recommendedPrepSpoiler: string;
+}
+
+export interface SoulOfRebirthArea {
+  id: string;
+  name: string;
+  trueNameNote: string;
+  spoilerTrueNameNote?: string;
+  floors: string;
+  summarySafe: string;
+  summarySpoiler?: string;
+  routeAndChests: readonly string[];
+  shopsSummary?: readonly { readonly shop: string; readonly inventory: string }[];
+  gotchas: readonly string[];
+}
+
+export interface SoulOfRebirthBoss {
+  id: string;
+  bestiaryNo: string;
+  name: string;
+  spoilerName?: string;
+  areaAndFloor: string;
+  hp: string;
+  statsSummary: string;
+  affinities: string;
+  signatureMoves: string;
+  strategySafe: string;
+  strategySpoiler?: string;
+  rewardOrDrop: string;
+  oneTimeFight: boolean;
+  sourceCaveat?: string;
+}
+
+export interface ArcaneEntranceEntry {
+  id: string;
+  name: string;
+  worldLocation: string;
+  floorsAndSeals: string;
+  bossTierEarly: string;
+  bossTierMid: string;
+  bossTierLate: string;
+}
+
+export type ArcaneKeywordCategory =
+  | 'Life & Nature'
+  | 'Matter & Materials'
+  | 'Magic & Spirits'
+  | 'Locations'
+  | 'No Category';
+
+export interface ArcaneKeywordFloor {
+  id: string;
+  number: number;
+  term: string;
+  kind: 'Main Story' | 'Labyrinth Exclusive';
+  category: ArcaneKeywordCategory;
+  howObtained: string;
+  floorObjective: string;
+  floorReward: string;
+  warning?: string;
+}
+
+export interface ArcaneBossEntry {
+  id: string;
+  bestiaryLabel: string;
+  name: string;
+  whenFought: string;
+  hpAndStats: string;
+  affinitiesAndImmunities: string;
+  scalingOrMoves: readonly string[];
+  strategy: string;
+  rewardRule: string;
+  sourceCaveat?: string;
+}
+
+export interface LegacyUltimateGear {
+  id: string;
+  name: string;
+  characterSafe: string;
+  characterSpoiler?: string;
+  mode: 'Soul of Rebirth' | 'Arcane Sanctuary' | 'Arcane Sanctuary Spell Tome';
+  editionAvailability: 'GBA / PSP / Delisted iOS & Android' | 'PSP / Delisted iOS & Android Only';
+  slotAndType: string;
+  statsAndBonuses: string;
+  howToObtainSafe: string;
+  howToObtainSpoiler?: string;
+  bestKeywords?: string;
+  caveat?: string;
 }
 
 export interface SearchResultItem {
   id: string;
   title: string;
   subtitle: string;
-  category: 'Walkthrough' | 'Bestiary' | 'Magic & Shops' | 'Chests & Items' | 'Key Terms & Growth' | 'Achievements';
+  category:
+    | 'Walkthrough'
+    | 'Bestiary'
+    | 'Magic & Shops'
+    | 'Chests & Items'
+    | 'Key Terms & Growth'
+    | 'Achievements'
+    | 'Legacy Bonus';
   view: ActiveView;
   targetId: string;
   keywords: string;

@@ -767,7 +767,8 @@ export const BESTIARY: readonly BestiaryEntry[] = [
   {
     no: '047',
     id: 'bestiary-047',
-    name: 'Zombie Borghen',
+    name: 'Undead Commander',
+    spoilerName: 'Zombie Borghen',
     hp: '2,500',
     gil: '3,000 Gil',
     attack: 120,

@@ -4,15 +4,18 @@ import { ACHIEVEMENTS, EDITION_DELTAS } from '../../data/achievementsAndEditions
 import type { AchievementEntry, GuidePlatform } from '../../types/guide';
 import { CheckBoxRow } from '../ui/CheckBoxRow';
 import { RecoveryBadge } from '../ui/RecoveryBadge';
+import { SpoilerText } from '../ui/SpoilerText';
 
 interface AchievementsViewProps {
   checked: Record<string, boolean>;
   platform: GuidePlatform;
+  spoilerSafe: boolean;
   highlightId?: string | null;
   highlightNonce?: number;
   onToggleChecked: (id: string, value?: boolean) => void;
   onChangePlatform: (platform: GuidePlatform) => void;
   onJumpToStep: (stepId: string) => void;
+  onOpenLegacyBonus?: (targetId?: string) => void;
 }
 
 type StorefrontMode = 'ps-steam' | 'xbox';
@@ -35,11 +38,13 @@ const CATEGORY_LABELS: Record<AchievementEntry['category'], string> = {
 export function AchievementsView({
   checked,
   platform,
+  spoilerSafe,
   highlightId,
   highlightNonce = 0,
   onToggleChecked,
   onChangePlatform,
   onJumpToStep,
+  onOpenLegacyBonus,
 }: AchievementsViewProps) {
   const [storefront, setStorefront] = useState<StorefrontMode>('ps-steam');
   const [category, setCategory] = useState<'all' | AchievementEntry['category']>('all');
@@ -317,7 +322,36 @@ export function AchievementsView({
               <p className="font-mono text-[11px] font-semibold text-gold">
                 {delta.editions} · Pixel Remaster: {delta.pixelRemasterStatus}
               </p>
-              <p className="text-xs leading-relaxed text-ink-secondary">{delta.details}</p>
+              <p className="text-xs leading-relaxed text-ink-secondary">
+                <SpoilerText
+                  safeText={delta.details}
+                  spoilerText={delta.spoilerDetails}
+                  spoilerSafe={spoilerSafe}
+                />
+              </p>
+              {onOpenLegacyBonus &&
+                (delta.id === 'delta-soul-of-rebirth' || delta.id === 'delta-arcane-labyrinth') && (
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenLegacyBonus(
+                          delta.id === 'delta-soul-of-rebirth'
+                            ? 'soul-of-rebirth'
+                            : 'arcane-labyrinth',
+                        )
+                      }
+                      className="ff2-btn ff2-btn-garnet px-3 py-1.5 text-xs"
+                    >
+                      <span>
+                        {delta.id === 'delta-soul-of-rebirth'
+                          ? 'Open Full Soul of Rebirth Guide'
+                          : 'Open Full Arcane Labyrinth & 45 Words Guide'}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
             </article>
           ))}
         </div>

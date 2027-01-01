@@ -467,6 +467,46 @@ export function RebellionHubView({
           );
         })}
       </section>
+
+      {/* Clearly Fenced Optional GBA / PSP Legacy Bonus Modes Entry */}
+      <section
+        className={`ff2-window p-5 ${
+          platform === 'gba-psp' ? 'border-purple-600/60 dark:border-purple-400/60' : ''
+        }`}
+        aria-label="Optional GBA and PSP legacy bonus modes"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-gold">
+              Optional Legacy Editions · Not in Pixel Remaster
+            </p>
+            <h2 className="font-display text-base font-bold text-ink">
+              Playing GBA Dawn of Souls or PSP 20th Anniversary?
+            </h2>
+            <p className="max-w-2xl text-xs leading-relaxed text-ink-secondary">
+              Open the fenced Legacy Bonus guide for <strong>Soul of Rebirth</strong> (Unknown Cave, Machanon, Chamber of the Seal &amp; Unknown Palace) and the PSP / delisted mobile <strong>Arcane Labyrinth</strong> (all 45 Key Term floors, 9 Ultimate Weapons, Phrekyos &amp; Deumion). Kept completely separate from your 293 Pixel Remaster save.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => onNavigate('legacy-bonus', 'soul-of-rebirth')}
+              className="ff2-btn ff2-btn-garnet px-3 py-2 text-xs"
+            >
+              <span>Soul of Rebirth</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('legacy-bonus', 'arcane-labyrinth')}
+              className="ff2-btn px-3 py-2 text-xs"
+            >
+              <span>Arcane Labyrinth</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -311,14 +311,14 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
   {
     id: 'delta-soul-of-rebirth',
     title: 'Soul of Rebirth Epilogue & Machanon',
-    editions: 'GBA Dawn of Souls · PSP 20th Anniversary · Legacy Mobile',
+    editions: 'GBA Dawn of Souls · PSP 20th Anniversary · Delisted iOS & Android',
     pixelRemasterStatus: 'NOT in Pixel Remaster',
     details: 'After the ending, four returning characters explore the Unknown Cave, Machanon, the Chamber of the Seal (Ultima Weapon), and the Unknown Palace (Arubboth). Machanon shops and exclusive gear such as Wyvern Lance, Wild Rose (sword), Stardust Rod, and Bracers are not in Pixel Remaster.',
   },
   {
     id: 'delta-arcane-labyrinth',
     title: 'Arcane Labyrinth, Arcane Sanctuary & Ultimate Weapons',
-    editions: 'PSP 20th Anniversary · Legacy Mobile',
+    editions: 'PSP 20th Anniversary · Delisted iOS & Android (Not GBA)',
     pixelRemasterStatus: 'NOT in Pixel Remaster',
     details: 'Use 45 Key Terms to explore the bonus dungeon and reach Phrekyos and Deumion. You can choose either Revive Tome or Destroy Tome, not both. The nine character weapons are Ragnarok, Artemis Bow, Gigantaxe, Longinus, Staff of Light, Dragon Claws, Gungnir, Dancing Dagger, and Abel’s Lance. None are in Pixel Remaster.',
   },
@@ -334,7 +334,8 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     title: 'Gear After a Guest Leaves',
     editions: 'Pixel Remaster Exclusive Improvement',
     pixelRemasterStatus: 'Active in Pixel Remaster',
-    details: 'In Pixel Remaster, guests return all equipped gear to your inventory when they leave. In Famicom, PlayStation Origins, GBA, and PSP, remove anything you want to keep. On GBA and PSP, Minwu, Josef, and Ricard bring the gear they are wearing into Soul of Rebirth.',
+    details: 'In Pixel Remaster, guests return all equipped gear to your inventory when they leave. In Famicom, PlayStation Origins, GBA, and PSP, remove anything you want to keep. On GBA and PSP, the three guests who return in Soul of Rebirth bring the gear they are wearing into that bonus mode.',
+    spoilerDetails: 'In Pixel Remaster, guests return all equipped gear to your inventory when they leave. In Famicom, PlayStation Origins, GBA, and PSP, remove anything you want to keep. On GBA and PSP, Minwu, Josef, and Ricard bring the gear they are wearing into Soul of Rebirth.',
   },
   {
     id: 'delta-magic-interference-and-stats',

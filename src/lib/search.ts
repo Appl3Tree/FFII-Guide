@@ -17,6 +17,15 @@ import {
   SKILL_MASTERY_THRESHOLDS,
 } from '../data/chestsAndKeywords';
 import { ITEMS_ENCYCLOPEDIA } from '../data/itemsEncyclopedia';
+import {
+  ARCANE_BOSSES,
+  ARCANE_ENTRANCES,
+  ARCANE_KEYWORDS,
+  LEGACY_ULTIMATE_GEAR,
+  SOUL_OF_REBIRTH_AREAS,
+  SOUL_OF_REBIRTH_BOSSES,
+  SOUL_OF_REBIRTH_HEROES,
+} from '../data/legacyBonusModes';
 import { MAGIC_TOMES, TOWN_SHOPS } from '../data/magicAndShops';
 import { WALKTHROUGH_STEPS } from '../data/walkthrough';
 
@@ -311,7 +320,7 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
         guest.defaultMIntNote,
         guest.buildAdvice,
         guest.prAutoReturnNote,
-        guest.soulOfRebirthWarning,
+        spoilerSafe ? '' : guest.soulOfRebirthWarning,
       ]
         .filter(Boolean)
         .join(' '),
@@ -446,6 +455,7 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
   }
 
   for (const delta of EDITION_DELTAS) {
+    const deltaDetails = pickText(delta.details, delta.spoilerDetails, spoilerSafe);
     items.push({
       id: `search-delta-${delta.id}`,
       title: delta.title,
@@ -453,7 +463,105 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
       category: 'Achievements',
       view: 'achievements',
       targetId: delta.id,
-      keywords: `${delta.title} ${delta.editions} ${delta.pixelRemasterStatus} ${delta.details} gba psp dawn of souls 20th anniversary edition difference`,
+      keywords: `${delta.title} ${delta.editions} ${delta.pixelRemasterStatus} ${deltaDetails} gba psp dawn of souls 20th anniversary edition difference`,
+    });
+  }
+
+  // 7. Fenced Legacy Edition Bonus Modes (GBA Soul of Rebirth + PSP Arcane Labyrinth)
+  for (const hero of SOUL_OF_REBIRTH_HEROES) {
+    const heroName = pickText(hero.safeName, hero.spoilerName, spoilerSafe);
+    const joinPoint = pickText(hero.joinPointSafe, hero.joinPointSpoiler, spoilerSafe);
+    const carryOver = pickText(hero.carryOverRuleSafe, hero.carryOverRuleSpoiler, spoilerSafe);
+    const prep = pickText(hero.recommendedPrepSafe, hero.recommendedPrepSpoiler, spoilerSafe);
+    items.push({
+      id: `search-legacy-${hero.id}`,
+      title: `${heroName} (Soul of Rebirth)`,
+      subtitle: joinPoint,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: hero.id,
+      keywords: `${heroName} ${joinPoint} ${carryOver} ${prep} soul of rebirth party hero prep carry over gba psp`,
+    });
+  }
+
+  for (const area of SOUL_OF_REBIRTH_AREAS) {
+    const note = pickText(area.trueNameNote, area.spoilerTrueNameNote, spoilerSafe);
+    const summary = pickText(area.summarySafe, area.summarySpoiler, spoilerSafe);
+    const shops = (area.shopsSummary ?? [])
+      .map((s) => `${s.shop} ${s.inventory}`)
+      .join(' ');
+    items.push({
+      id: `search-legacy-${area.id}`,
+      title: `${area.name} (${area.floors} · Legacy GBA/PSP)`,
+      subtitle: note,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: area.id,
+      keywords: `${area.name} ${note} ${summary} ${area.routeAndChests.join(' ')} ${shops} soul of rebirth gba psp bonus mode dawn of souls`,
+    });
+  }
+
+  for (const boss of SOUL_OF_REBIRTH_BOSSES) {
+    const bossName = pickText(boss.name, boss.spoilerName, spoilerSafe);
+    const strat = pickText(boss.strategySafe, boss.strategySpoiler, spoilerSafe);
+    items.push({
+      id: `search-legacy-${boss.id}`,
+      title: `#${boss.bestiaryNo} ${bossName} (Soul of Rebirth)`,
+      subtitle: `Legacy GBA/PSP Boss · HP ${boss.hp} · ${boss.areaAndFloor}`,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: boss.id,
+      keywords: `${bossName} ${boss.bestiaryNo} ${boss.areaAndFloor} ${boss.affinities} ${boss.signatureMoves} ${strat} ${boss.rewardOrDrop} soul of rebirth boss gba psp`,
+    });
+  }
+
+  for (const entrance of ARCANE_ENTRANCES) {
+    items.push({
+      id: `search-legacy-${entrance.id}`,
+      title: `${entrance.name} (Legacy PSP/Mobile)`,
+      subtitle: `${entrance.worldLocation} · ${entrance.floorsAndSeals}`,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: entrance.id,
+      keywords: `${entrance.name} ${entrance.worldLocation} ${entrance.floorsAndSeals} ${entrance.bossTierEarly} ${entrance.bossTierMid} ${entrance.bossTierLate} arcane labyrinth sanctuary psp`,
+    });
+  }
+
+  for (const boss of ARCANE_BOSSES) {
+    items.push({
+      id: `search-legacy-${boss.id}`,
+      title: `${boss.name} (${boss.bestiaryLabel} · Arcane Sanctuary)`,
+      subtitle: `Legacy PSP/Mobile Boss · ${boss.whenFought}`,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: boss.id,
+      keywords: `${boss.name} ${boss.bestiaryLabel} ${boss.hpAndStats} ${boss.affinitiesAndImmunities} ${boss.strategy} ${boss.rewardRule} arcane sanctuary boss psp`,
+    });
+  }
+
+  for (const kw of ARCANE_KEYWORDS) {
+    items.push({
+      id: `search-legacy-${kw.id}`,
+      title: `Arcane Word #${kw.number}: ${kw.term}`,
+      subtitle: `Arcane Labyrinth · ${kw.kind} (${kw.category})`,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: kw.id,
+      keywords: `${kw.term} ${kw.kind} ${kw.category} ${kw.howObtained} ${kw.floorObjective} ${kw.floorReward} ${kw.warning ?? ''} arcane labyrinth keyword floor psp`,
+    });
+  }
+
+  for (const gear of LEGACY_ULTIMATE_GEAR) {
+    const charName = pickText(gear.characterSafe, gear.characterSpoiler, spoilerSafe);
+    const obtain = pickText(gear.howToObtainSafe, gear.howToObtainSpoiler, spoilerSafe);
+    items.push({
+      id: `search-legacy-${gear.id}`,
+      title: `${gear.name} (${gear.mode})`,
+      subtitle: `${charName} · ${gear.slotAndType}`,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: gear.id,
+      keywords: `${gear.name} ${charName} ${gear.mode} ${gear.slotAndType} ${gear.statsAndBonuses} ${obtain} ${gear.bestKeywords ?? ''} ${gear.caveat ?? ''} legacy ultimate weapon tome gba psp`,
     });
   }
 

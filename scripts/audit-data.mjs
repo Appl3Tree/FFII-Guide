@@ -28,6 +28,8 @@ const [
   chestsMod,
   achMod,
   progressMod,
+  legacyMod,
+  legacyStorageMod,
 ] = await Promise.all([
   loadTsModule('src/data/walkthrough.ts'),
   loadTsModule('src/data/bestiary.ts'),
@@ -36,6 +38,8 @@ const [
   loadTsModule('src/data/chestsAndKeywords.ts'),
   loadTsModule('src/data/achievementsAndEditions.ts'),
   loadTsModule('src/data/progressIds.ts'),
+  loadTsModule('src/data/legacyBonusModes.ts'),
+  loadTsModule('src/lib/legacyBonusStorage.ts'),
 ]);
 
 const { WALKTHROUGH_STEPS, WALKTHROUGH_BY_ID } = walkthroughMod;
@@ -61,6 +65,18 @@ const {
 } = chestsMod;
 const { ACHIEVEMENTS, ACHIEVEMENT_BY_ID, EDITION_DELTAS } = achMod;
 const { ALL_PROGRESS_IDS, PROGRESS_LABELS, getPlaystyleIds } = progressMod;
+const {
+  LEGACY_EDITION_MATRIX,
+  SOUL_OF_REBIRTH_HEROES,
+  SOUL_OF_REBIRTH_AREAS,
+  SOUL_OF_REBIRTH_BOSSES,
+  ARCANE_ENTRANCES,
+  ARCANE_ZERO_ENCOUNTER_PAIRS,
+  ARCANE_KEYWORDS,
+  ARCANE_BOSSES,
+  LEGACY_ULTIMATE_GEAR,
+  ALL_LEGACY_BOSS_IDS,
+} = legacyMod;
 
 // 1. Bestiary: exact 128 sequential entries (#001 -> #128), exact 12 missables,
 //    separated 4 Direct Elements vs 4 Status Elements, #124 Iron Giant rare, #128 spoiler-safe
@@ -518,7 +534,12 @@ assert.equal(xboxCount, 27, `Expected 27 Xbox achievements (omitting Master of I
 assert.equal(ACHIEVEMENT_BY_ID['ach-master-of-ii'].xboxIncluded, false);
 assert.ok(EDITION_DELTAS.length >= 6, `Expected >= 6 edition deltas, got ${EDITION_DELTAS.length}`);
 
-// 7. Progress IDs uniqueness, 1:1 Hub Parity (TRUE_100_IDS === ALL_PROGRESS_IDS), & playstyle monotonicity
+// 7. Progress IDs uniqueness, exact 293 Pixel Remaster 1:1 Hub Parity, & playstyle monotonicity
+assert.equal(
+  ALL_PROGRESS_IDS.length,
+  293,
+  `Pixel Remaster ALL_PROGRESS_IDS must stay at 293, got ${ALL_PROGRESS_IDS.length}`,
+);
 const uniqueProgressIds = new Set(ALL_PROGRESS_IDS);
 assert.equal(uniqueProgressIds.size, ALL_PROGRESS_IDS.length, 'Duplicate IDs found in ALL_PROGRESS_IDS');
 for (const id of ALL_PROGRESS_IDS) {
@@ -533,6 +554,33 @@ assert.ok(
   `Expected story (${storyIds.length}) < platinum (${platIds.length}) < 100% (${fullIds.length})`,
 );
 
+// 8. Fenced Legacy Edition Bonus Modes (GBA Soul of Rebirth + PSP Arcane Labyrinth) — strictly isolated from 293 PR IDs
+assert.equal(LEGACY_EDITION_MATRIX.length, 6, `Expected 6 edition matrix rows, got ${LEGACY_EDITION_MATRIX.length}`);
+assert.equal(SOUL_OF_REBIRTH_HEROES.length, 4, `Expected 4 Soul of Rebirth heroes, got ${SOUL_OF_REBIRTH_HEROES.length}`);
+assert.equal(SOUL_OF_REBIRTH_AREAS.length, 4, `Expected 4 Soul of Rebirth areas, got ${SOUL_OF_REBIRTH_AREAS.length}`);
+assert.equal(SOUL_OF_REBIRTH_BOSSES.length, 10, `Expected 10 Soul of Rebirth bosses, got ${SOUL_OF_REBIRTH_BOSSES.length}`);
+assert.equal(ARCANE_ENTRANCES.length, 4, `Expected 4 Arcane entrances/sanctuary rows, got ${ARCANE_ENTRANCES.length}`);
+assert.equal(ARCANE_ZERO_ENCOUNTER_PAIRS.length, 5, `Expected 5 zero-encounter pairs, got ${ARCANE_ZERO_ENCOUNTER_PAIRS.length}`);
+assert.equal(ARCANE_KEYWORDS.length, 45, `Expected 45 Arcane Key Terms, got ${ARCANE_KEYWORDS.length}`);
+assert.equal(ARCANE_BOSSES.length, 2, `Expected 2 Arcane Sanctuary bosses (Phrekyos + Deumion), got ${ARCANE_BOSSES.length}`);
+assert.equal(LEGACY_ULTIMATE_GEAR.length, 15, `Expected 15 legacy ultimate weapons & spell tomes, got ${LEGACY_ULTIMATE_GEAR.length}`);
+assert.equal(ALL_LEGACY_BOSS_IDS.length, 12, `Expected 12 optional local legacy boss IDs, got ${ALL_LEGACY_BOSS_IDS.length}`);
+assert.deepEqual(
+  [...legacyStorageMod.ALLOWED_LEGACY_BOSS_IDS].sort(),
+  [...ALL_LEGACY_BOSS_IDS].sort(),
+  'ALLOWED_LEGACY_BOSS_IDS in legacyBonusStorage.ts must match ALL_LEGACY_BOSS_IDS 1:1',
+);
+for (const legacyId of [
+  ...SOUL_OF_REBIRTH_HEROES.map((h) => h.id),
+  ...SOUL_OF_REBIRTH_AREAS.map((a) => a.id),
+  ...ALL_LEGACY_BOSS_IDS,
+  ...ARCANE_ENTRANCES.map((e) => e.id),
+  ...ARCANE_KEYWORDS.map((k) => k.id),
+  ...LEGACY_ULTIMATE_GEAR.map((g) => g.id),
+]) {
+  assert.ok(!uniqueProgressIds.has(legacyId), `Legacy ID '${legacyId}' collided with Pixel Remaster ALL_PROGRESS_IDS`);
+}
+
 console.log(
-  `[audit-data] PASS — 20 steps (234 chests / 48 missable), ${CHEST_LOCATIONS.length} chest locations (234 / 48 missable), 128 bestiary (12 missable, ${totalBestiaryDrops} drops), ${ITEMS_ENCYCLOPEDIA.length} encyclopedia items (54 weapons / 49 armor / 31 consumables / 14 key items), 40 Magic Tomes across 8 PR town shops, 15 Key Terms (4 missable), 6 Guest Dossiers, ${MAGIC_INTERFERENCE_WEAPONS.length}+${MAGIC_INTERFERENCE_ARMOR.length} M.Int breakpoints, 16 Skill XP thresholds, ${REUSABLE_CAST_WEAPONS.length} reusable battle-cast weapons, ${RARE_DROP_FARMING_MATRIX.length} rare drop farming targets, 28 achievements (27 Xbox), ${ALL_PROGRESS_IDS.length} unique progress IDs (1:1 True 100% parity).`,
+  `[audit-data] PASS — 20 steps (234 chests / 48 missable), ${CHEST_LOCATIONS.length} chest locations (234 / 48 missable), 128 bestiary (12 missable, ${totalBestiaryDrops} drops), ${ITEMS_ENCYCLOPEDIA.length} encyclopedia items (54 weapons / 49 armor / 31 consumables / 14 key items), 40 Magic Tomes across 8 PR town shops, 15 Key Terms (4 missable), 6 Guest Dossiers, ${MAGIC_INTERFERENCE_WEAPONS.length}+${MAGIC_INTERFERENCE_ARMOR.length} M.Int breakpoints, 16 Skill XP thresholds, ${REUSABLE_CAST_WEAPONS.length} reusable battle-cast weapons, ${RARE_DROP_FARMING_MATRIX.length} rare drop farming targets, 28 achievements (27 Xbox), ${ALL_PROGRESS_IDS.length} unique progress IDs (1:1 True 100% parity), plus fenced Legacy Bonus (4 SoR areas / 10 bosses + 45 Arcane words / 2 bosses / 15 ultimate gear & tomes).`,
 );
